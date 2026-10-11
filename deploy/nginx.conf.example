@@ -1,0 +1,19 @@
+# Adapt hostname, certificate paths and PHP-FPM socket to the installed host.
+server {
+    listen 443 ssl;
+    server_name cqms.lan;
+    root /srv/cqms/public;
+    index index.php;
+    ssl_certificate /etc/cqms/tls/cqms.lan.crt;
+    ssl_certificate_key /etc/cqms/tls/cqms.lan.key;
+    # Apply the actual LAN allow/deny policy here or at the host firewall.
+    client_max_body_size 2m;
+    location / { try_files $uri $uri/ /index.php?$query_string; }
+    location ~ ^/index\.php$ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+    }
+    location ~ \.php$ { return 404; }
+    location ~ /\. { deny all; }
+}

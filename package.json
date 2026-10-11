@@ -1,0 +1,7 @@
+{
+  "name": "cqms",
+  "private": true,
+  "type": "module",
+  "scripts": {"test:e2e": "playwright test", "test:e2e:headed": "bash scripts/test-e2e.sh"},
+  "devDependencies": {"@playwright/test": "^1.58.0"}
+}

@@ -1,0 +1,8 @@
+<?php
+
+return [
+    'required' => 'حقل :attribute مطلوب.', 'integer' => 'أدخل عددًا صحيحًا في :attribute.', 'numeric' => 'أدخل رقمًا صحيحًا في :attribute.', 'email' => 'أدخل بريدًا إلكترونيًا صحيحًا.', 'unique' => ':attribute مستخدم بالفعل.', 'exists' => 'القيمة المحددة في :attribute غير متاحة.', 'in' => 'اختر قيمة صحيحة في :attribute.', 'boolean' => 'اختر قيمة صحيحة في :attribute.', 'array' => 'راجع القيم المحددة في :attribute.', 'string' => 'أدخل نصًا صحيحًا في :attribute.', 'regex' => 'صيغة :attribute غير صحيحة.', 'timezone' => 'اختر منطقة زمنية صحيحة.', 'date_format' => 'صيغة التاريخ أو الوقت في :attribute غير صحيحة.', 'after_or_equal' => 'يجب أن يكون :attribute بعد :date أو مساويًا له.',
+    'min' => ['string' => 'يجب أن يحتوي :attribute على :min أحرف على الأقل.', 'numeric' => 'يجب ألا يقل :attribute عن :min.', 'array' => 'اختر قيمة واحدة على الأقل.'],
+    'max' => ['string' => 'يجب ألا يتجاوز :attribute عدد :max من الأحرف.', 'numeric' => 'يجب ألا يتجاوز :attribute القيمة :max.', 'array' => 'الاختيارات أكثر من الحد المسموح.'],
+    'attributes' => ['name' => 'الاسم', 'email' => 'البريد الإلكتروني', 'password' => 'كلمة المرور', 'code' => 'الرمز', 'contact' => 'وسيلة التواصل', 'currency' => 'العملة', 'precision' => 'منازل العملة العشرية', 'price' => 'السعر', 'amount' => 'المبلغ', 'policy' => 'طريقة السداد', 'employee_code' => 'رمز الموظف', 'reason' => 'السبب', 'starts_at' => 'بداية الفترة', 'ends_at' => 'نهاية الفترة', 'from' => 'تاريخ البداية', 'to' => 'تاريخ النهاية', 'roles' => 'الأدوار', 'customer_id' => 'العميل', 'organization' => 'اسم المنشأة', 'timezone' => 'المنطقة الزمنية'],
+];

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ -f bootstrap/cache/config.php ]]; then
+  echo "Run E2E from an uncached checkout so production database configuration cannot be reused." >&2
+  exit 1
+fi
+export DB_URL=
+export PHP_CLI_SERVER_WORKERS=5
+export APP_ENV=testing APP_DEBUG=false DB_CONNECTION=sqlite DB_DATABASE="$PWD/storage/cqms-e2e.sqlite" SESSION_DRIVER=file CACHE_STORE=array APP_URL=http://127.0.0.1:8097
+if [[ "${CQMS_REUSE_TEST_DB:-0}" != 1 ]]; then
+  rm -f "$DB_DATABASE" "$DB_DATABASE-wal" "$DB_DATABASE-shm"
+  touch "$DB_DATABASE"
+  php artisan migrate --force --no-interaction >/tmp/cqms-e2e-migrate.log
+  php artisan cqms:test-seed >/tmp/cqms-e2e-seed.log
+fi
+exec php artisan serve --host=127.0.0.1 --port=8097 --no-reload
