@@ -17,6 +17,7 @@ if [[ "${CQMS_REUSE_TEST_DB:-0}" != 1 ]]; then
 fi
 # Cache compiled PHP across requests, as on the production PHP-FPM host.
 # Keep timestamp validation enabled so this remains safe for local development.
+cd public
 exec php -d opcache.enable_cli=1 -d opcache.validate_timestamps=1 -d opcache.revalidate_freq=0 \
-  -S "127.0.0.1:$cqms_test_port" -t public \
-  vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+  -S "127.0.0.1:$cqms_test_port" -t . \
+  ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
