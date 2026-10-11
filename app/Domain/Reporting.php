@@ -61,6 +61,9 @@ SQL);
 
     public static function safeCsv(mixed $value): string
     {
+        if (is_int($value) || is_float($value)) {
+            return (string) $value;
+        }
         $s = (string) $value;
 
         return preg_match('/^[\s]*[=+@\-\t\r]/u', $s) ? "'".$s : $s;

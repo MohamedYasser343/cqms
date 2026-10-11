@@ -99,6 +99,7 @@ class DomainIntegrityTest extends TestCase
 
     public function test_historical_cutoff_omits_later_refund_and_csv_neutralizes_formulas(): void
     {
+        $this->assertSame('-100', Reporting::safeCsv(-100));
         $this->assertSame("'=SUM(A1)", Reporting::safeCsv('=SUM(A1)'));
         $this->assertSame("' +CMD", Reporting::safeCsv(' +CMD'));
         $customer = $this->operations->customer(['name' => '=FORMULA', 'contact' => '010']);
