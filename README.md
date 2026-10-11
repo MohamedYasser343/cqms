@@ -43,6 +43,6 @@ See [acceptance evidence](docs/ACCEPTANCE.md) for AT-01–AT-50 and Arabic/usabi
 
 ## Local trial preview
 
-For this build, a separate testing instance is available at `http://127.0.0.1:8097/admin/login`, with an Arabic sample order and an explicit trial organization. Sign in as `admin@cqms.test` using `CQMS-testing-only-2026!`. It uses the guarded test database, not installation data. Running E2E again resets this trial data; stop the preview server before starting the suite so port 8097 is available.
+For this build, a separate testing instance is available at `http://127.0.0.1:8097/admin/login`, with an Arabic sample order and an explicit trial organization. Sign in as `admin@cqms.test` using `CQMS-testing-only-2026!`. It uses a separate `storage/cqms-preview.sqlite` trial database. Run `CQMS_E2E_PORT=8099 npm run test:e2e:headed` to test alongside the preview, or stop the preview to use the default testing port 8097.
 
 To recreate generic trial fixtures locally, run `bash scripts/e2e-server.sh`. The Arabic sample fixture used in the current preview is a temporary local demonstration; the verified Arabic workflows are reproducible through `tests/e2e/arabic.spec.js`.

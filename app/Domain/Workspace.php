@@ -23,11 +23,8 @@ final class Workspace
             if (Access::allows($u, 'orders') || Access::allows($u, 'reports') || Access::allows($u, 'read')) {
                 $cutoff = $section === 'reports' ? Reporting::filters()['end'] : null;
                 $data['orders'] = DB::table('orders as o')->leftJoin('customers as c', 'c.id', '=', 'o.customer_id')->select('o.*', 'c.name as customer_name')->when($cutoff, fn ($q) => $q->whereNotNull('o.issued_at')->where('o.issued_at', '<=', $cutoff))->when($section === 'orders' && request('search'), fn ($q) => $q->where(fn ($search) => $search->where('o.reference', 'like', '%'.request('search').'%')->orWhere('c.name', 'like', '%'.request('search').'%')->orWhere('c.contact', 'like', '%'.request('search').'%')))->orderByDesc('o.id')->paginate(20, ['*'], 'orders_page')->withQueryString();
-                $data['global_balances'] = Reporting::balances();
-                $data['totals'] = [];
-                foreach ($data['orders'] as $o) {
-                    $data['totals'][$o->id] = Ledger::order($o->id, $cutoff);
-                }
+                $data['global_balances'] = $section === 'dashboard' ? Reporting::balances() : [];
+                $data['totals'] = Ledger::orders($data['orders']->pluck('id')->all(), $cutoff);
                 $data['customers'] = DB::table('customers')->where('active', 1)->orderBy('name')->get();
             } else {
                 $data['orders'] = collect();

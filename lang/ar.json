@@ -704,5 +704,6 @@
     "Reviewed": "تمت المراجعة",
     "Not reviewed": "لم تتم المراجعة",
     "Age in days": "عمر الطلب بالأيام",
-    "Invalid submitted data.": "البيانات المرسلة غير صحيحة. راجع المدخلات ثم أعد المحاولة."
+    "Invalid submitted data.": "البيانات المرسلة غير صحيحة. راجع المدخلات ثم أعد المحاولة.",
+    "Link a named customer before adding unpaid services.": "اربط الطلب بعميل له اسم ووسيلة تواصل قبل إضافة خدمات غير مسددة."
 }

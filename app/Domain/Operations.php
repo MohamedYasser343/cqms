@@ -221,7 +221,7 @@ final class Operations
                 $c = $this->record('customers', $o->customer_id);
                 $this->check(trim($c->name) !== '' && trim($c->contact) !== '', 'A named, contactable customer is required.');
             } else {
-                $this->check($data['policy'] === 'before' && isset($data['checkout']), 'Anonymous orders require atomic full immediate checkout.');
+                $this->check($data['policy'] === 'before' && (isset($data['checkout']) || (int) $lines->sum('quoted') === 0), 'Anonymous orders require atomic full immediate checkout.');
             }
             $kind = $data['deposit_kind'] ?? 'fixed';
             $value = (int) ($data['deposit_value'] ?? 0);
@@ -229,7 +229,7 @@ final class Operations
             DB::table('orders')->where('id', $id)->update(['lifecycle' => 'issued', 'policy' => $data['policy'], 'deposit_kind' => $kind, 'deposit_value' => $value, 'required_deposit' => $threshold, 'currency' => $currency, 'precision' => (int) DB::table('settings')->where('key', 'precision')->value('value'), 'revision' => 1, 'issued_at' => self::now()]);
             DB::table('order_lines')->where('order_id', $id)->update(['issued_at' => self::now()]);
             $this->audit('order.issued', 'orders', $id, null, null, ['policy' => $data['policy'], 'threshold' => $threshold]);
-            if (! $o->customer_id) {
+            if (! $o->customer_id && (int) $lines->sum('quoted') > 0) {
                 $checkout = $data['checkout'];
                 $checkout['amount'] = (int) $lines->sum('quoted');
                 $this->payment($id, $checkout);
@@ -253,6 +253,7 @@ final class Operations
             $policy = $data['policy'] ?? $o->policy;
             $this->check(in_array($policy, ['before', 'after', 'deposit', 'flexible']), 'Invalid policy.');
             $this->check($o->customer_id !== null || $policy === 'before', 'A named customer is required for deferred policy.');
+            $this->check($o->customer_id !== null || Ledger::order($id)['due'] === 0, 'Link a named customer before adding unpaid services.');
             $kind = $data['deposit_kind'] ?? $o->deposit_kind;
             $value = (int) ($data['deposit_value'] ?? $o->deposit_value);
             $threshold = $policy === 'deposit' ? $this->threshold(Ledger::order($id)['charge'], $kind, $value) : 0;
