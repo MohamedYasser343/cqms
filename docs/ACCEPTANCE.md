@@ -52,7 +52,7 @@ Final execution summary and representative screenshots are under `docs/evidence/
 | AT-44 | operations: online backup/isolate/restore/login/balances |
 | AT-45 | capacity: actual-host five-browser load |
 | AT-46 | extended: inactive login and manager resolution |
-| AT-47 | operations: zero charge and issuance revision |
+| AT-47 | operations: zero charge and issuance revision + extended: complimentary anonymous checkout and named-customer requirement before later debt |
 | AT-48 | extended: native DST validation + DomainIntegrity: 23/25-hour date boundaries |
 | AT-49 | operations: CSV + DomainIntegrity: later refund cutoff/formula neutralization |
 | AT-50 | operations: threshold capped after credit/revision |
@@ -70,6 +70,6 @@ Final execution summary and representative screenshots are under `docs/evidence/
 
 The browser/PDF layout and repeatable receipt identity were validated. No physical thermal printer was available; paper feed, margins and printer-driver failure recovery remain installation checks. Generated screenshots verify the implemented workflow; they are not a claim that the business owner has personally completed a usability trial.
 
-The five-user performance measurements belong to this Ubuntu 26.04.1 local host running the PHP development server with five workers and SQLite WAL. They measure selected screens and a posting action, not sustained unlimited load. Repeat on the production host. Capacity evidence includes 10,000 orders, 30,000 lines and 20,000 payments; mutations reconcile after the load test.
+The five-user performance measurements identify the executing host running the PHP development server with five workers and SQLite WAL. The server enables opcode caching with timestamp validation, matching the compiled-code caching used by production PHP-FPM. Measurements cover selected screens and a posting action, not sustained unlimited load. Repeat on the production host. Capacity evidence includes 10,000 orders, 30,000 lines and 20,000 payments; mutations reconcile after the load test.
 
-CI is configured to run the same headed suite on Xvfb and retain output. Local execution and hosted CI execution are separate evidence; do not infer hosted CI success from local results. Production deployment, physical printer checks, LAN certificates/DNS and actual business currency/account choices belong to installation rather than this code build.
+CI runs the same headed suite on Xvfb and retains output. NFR-02/AT-45 define a provisional two-second sizing target on the actual LAN host. Local runs enforce that target. CI sets `CQMS_CAPACITY_ENFORCE_TARGET=0` because its shared runner is not the deployment host: it records all timings and warns when the target is exceeded, while still enforcing successful responses and persisted financial invariants. A green CI run does not imply its host achieved the sizing target. Production deployment, physical printer checks, LAN certificates/DNS and actual business currency/account choices belong to installation rather than this code build.

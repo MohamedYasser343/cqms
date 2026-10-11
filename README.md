@@ -35,7 +35,7 @@ npm run test:e2e:headed
 
 E2E refuses a cached application configuration; run it from a separate, uncached checkout rather than a deployed production directory.
 
-The headed runner uses the current X Server or starts Xvfb automatically. Playwright runs sequentially against a real Laravel server and isolated `storage/cqms-e2e.sqlite`, recreating fixtures for each test. No financial API is mocked. Financial and attendance races use separate PHP processes and SQLite connections. Five browser users measure a 10,000-order dataset on the executing host.
+The headed runner uses the current X Server or starts Xvfb automatically. Playwright runs sequentially against a real Laravel server and isolated `storage/cqms-e2e.sqlite`, recreating fixtures for each test. The server uses five workers and PHP opcode caching with timestamp validation. No financial API is mocked. Financial and attendance races use separate PHP processes and SQLite connections. Five browser users measure a 10,000-order dataset on the executing host.
 
 Known credentials exist **only in the guarded testing seed**; do not run testing fixtures against live data. Test output includes HTML/JSON, screenshots, a print PDF, capacity measurements, and failure videos/traces in ignored `test-results/` and `playwright-report/`. CI runs the same headed suite on Xvfb and uploads evidence. Hosted CI results must be checked separately after push.
 
