@@ -1,5 +1,15 @@
 name: Verify CQMS
-on: [push, pull_request]
+on:
+  push:
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'Cyber_Queen_Management_System_BRD_PRD.md'
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'Cyber_Queen_Management_System_BRD_PRD.md'
 permissions:
   contents: read
 jobs:
