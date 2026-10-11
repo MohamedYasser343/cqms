@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-11",
+  "dataset": {
+    "orders": 10000,
+    "lines": 30000,
+    "payments": 20000
+  },
+  "browserUsers": 5,
+  "server": "PHP development server, 5 workers, opcode cache, SQLite WAL",
+  "host": "GitHub hosted runner",
+  "targetMilliseconds": 2000,
+  "targetEnforced": false,
+  "targetAchieved": false,
+  "samples": [
+    {
+      "role": "admin",
+      "route": "/admin/orders",
+      "milliseconds": 1848,
+      "status": 200
+    },
+    {
+      "role": "manager",
+      "route": "/admin/orders",
+      "milliseconds": 1896,
+      "status": 200
+    },
+    {
+      "role": "cashier",
+      "route": "/admin/orders",
+      "milliseconds": 1889,
+      "status": 200
+    },
+    {
+      "role": "cashier2",
+      "route": "/admin/orders",
+      "milliseconds": 1858,
+      "status": 200
+    },
+    {
+      "role": "reviewer",
+      "route": "/admin/reports",
+      "milliseconds": 2018,
+      "status": 200
+    },
+    {
+      "role": "admin",
+      "route": "payment posting",
+      "milliseconds": 52,
+      "status": 200
+    }
+  ]
+}

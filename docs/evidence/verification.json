@@ -2,18 +2,18 @@
   "executed": "2026-10-11",
   "environment": "Ubuntu 26.04.1, PHP 8.4.26, Playwright 1.64.0, Chromium, DISPLAY=:0",
   "headed": true,
-  "browser_tests": 31,
+  "browser_tests": 32,
   "stats": {
-    "startTime": "2026-10-11T03:23:07.136Z",
-    "duration": 412131.81799999997,
-    "expected": 31,
+    "startTime": "2026-10-11T03:55:35.807Z",
+    "duration": 423233.098,
+    "expected": 32,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
   },
   "phpunit": {
     "tests": 7,
-    "assertions": 204,
+    "assertions": 205,
     "status": "passed"
   },
   "cases": [
@@ -21,187 +21,193 @@
       "title": "AT-01 and AT-02 server authorization and own-record restrictions",
       "file": "acceptance.spec.js",
       "status": "passed",
-      "milliseconds": 13484
+      "milliseconds": 13776
     },
     {
       "title": "AT-03 AT-04 dynamic service UI, duplicate rejection and issued snapshots",
       "file": "acceptance.spec.js",
       "status": "passed",
-      "milliseconds": 10815
+      "milliseconds": 11429
     },
     {
       "title": "AT-05 AT-06 anonymous atomic checkout and price override authorization",
       "file": "acceptance.spec.js",
       "status": "passed",
-      "milliseconds": 12543
+      "milliseconds": 12666
     },
     {
       "title": "AT-07 AT-08 AT-09 AT-10 before, after and rounded deposit gates",
       "file": "acceptance.spec.js",
       "status": "passed",
-      "milliseconds": 13558
+      "milliseconds": 13924
     },
     {
       "title": "AT-11 AT-12 AT-14 atomic allocations, overpayment and request replay",
       "file": "acceptance.spec.js",
       "status": "passed",
-      "milliseconds": 9529
+      "milliseconds": 9366
     },
     {
       "title": "AT-16 cash requires session while noncash remains independent",
       "file": "acceptance.spec.js",
       "status": "passed",
-      "milliseconds": 9904
+      "milliseconds": 9711
     },
     {
       "title": "AT-19 AT-20 AT-21 AT-22 AT-23 real cancellation and refund with drawer funding",
       "file": "acceptance.spec.js",
       "status": "passed",
-      "milliseconds": 16481
+      "milliseconds": 16933
     },
     {
       "title": "AR-01 AR-02 UX-01 UX-02 UX-03 Arabic-first full customer workflow with normal amounts",
       "file": "arabic.spec.js",
       "status": "passed",
-      "milliseconds": 22969
+      "milliseconds": 23445
     },
     {
       "title": "AR-02 UX-04 mobile Arabic attendance and locally hosted fonts",
       "file": "arabic.spec.js",
       "status": "passed",
-      "milliseconds": 11315
+      "milliseconds": 11189
     },
     {
       "title": "AT-45 actual-host headed five-user load at 10000 orders 30000 lines 20000 payments",
       "file": "capacity.spec.js",
       "status": "passed",
-      "milliseconds": 19495
+      "milliseconds": 19023
     },
     {
       "title": "AT-22 old cash receipt is refunded in a new drawer without rewriting closed history",
       "file": "extended.spec.js",
       "status": "passed",
-      "milliseconds": 9858
+      "milliseconds": 9992
     },
     {
       "title": "AT-34 AT-38 attendance across midnight and schedule edits leave an open cash session intact",
       "file": "extended.spec.js",
       "status": "passed",
-      "milliseconds": 10152
+      "milliseconds": 10208
     },
     {
       "title": "AT-46 deactivation prevents login while managers resolve abandoned records with reasons",
       "file": "extended.spec.js",
       "status": "passed",
-      "milliseconds": 14131
+      "milliseconds": 14449
     },
     {
       "title": "AT-48 native DST validation rejects skipped time and requires an offset for repeated time",
       "file": "extended.spec.js",
       "status": "passed",
-      "milliseconds": 9940
+      "milliseconds": 9967
     },
     {
       "title": "AT-43 failures during refund and session close leave no partial reconciliation",
       "file": "extended.spec.js",
       "status": "passed",
-      "milliseconds": 10227
+      "milliseconds": 9897
     },
     {
       "title": "AT-39 AR-01 reviewer search, cutoff balances and report breakdowns preserve read-only access",
       "file": "extended.spec.js",
       "status": "passed",
-      "milliseconds": 14562
+      "milliseconds": 14568
+    },
+    {
+      "title": "AT-05 AT-47 anonymous complimentary checkout creates no receipt and requires contact before later debt",
+      "file": "extended.spec.js",
+      "status": "passed",
+      "milliseconds": 9163
     },
     {
       "title": "AT-15 separate PHP connections serialize competing payments",
       "file": "invariants.spec.js",
       "status": "passed",
-      "milliseconds": 9948
+      "milliseconds": 9886
     },
     {
       "title": "AT-26 AT-28 AT-29 session uniqueness and cash-post/close race",
       "file": "invariants.spec.js",
       "status": "passed",
-      "milliseconds": 12886
+      "milliseconds": 12874
     },
     {
       "title": "AT-33 parallel self clock-in creates one open interval",
       "file": "invariants.spec.js",
       "status": "passed",
-      "milliseconds": 9744
+      "milliseconds": 9842
     },
     {
       "title": "AT-41 AT-43 protected history and injected write failure fully roll back",
       "file": "invariants.spec.js",
       "status": "passed",
-      "milliseconds": 10567
+      "milliseconds": 10619
     },
     {
       "title": "AT-24 AT-25 AT-47 AT-50 error return, explicit closure, zero charge and order revision",
       "file": "operations.spec.js",
       "status": "passed",
-      "milliseconds": 10724
+      "milliseconds": 11443
     },
     {
       "title": "AT-21 concurrent refund approvals reserve only available receipt funds",
       "file": "operations.spec.js",
       "status": "passed",
-      "milliseconds": 10937
+      "milliseconds": 10430
     },
     {
       "title": "AT-13 AT-27 EX-03 exact drawer reconciliation and variance explanation",
       "file": "operations.spec.js",
       "status": "passed",
-      "milliseconds": 10905
+      "milliseconds": 10844
     },
     {
       "title": "AT-35 EX-04 report planned 450, actual 520 and outside 70 minutes",
       "file": "operations.spec.js",
       "status": "passed",
-      "milliseconds": 9052
+      "milliseconds": 9194
     },
     {
       "title": "AT-39 AT-40 AT-49 reports, cutoff, safe export and repeatable print layouts",
       "file": "operations.spec.js",
       "status": "passed",
-      "milliseconds": 10461
+      "milliseconds": 10513
     },
     {
       "title": "AT-42 main workflow and assets operate with external network blocked",
       "file": "operations.spec.js",
       "status": "passed",
-      "milliseconds": 9624
+      "milliseconds": 10081
     },
     {
       "title": "AT-44 consistent online snapshot restores into isolated deployment and permits login",
       "file": "operations.spec.js",
       "status": "passed",
-      "milliseconds": 15862
+      "milliseconds": 16194
     },
     {
       "title": "AT-30 AT-31 weekly template generation, explicit publication and overlaps",
       "file": "staffing.spec.js",
       "status": "passed",
-      "milliseconds": 15498
+      "milliseconds": 15276
     },
     {
       "title": "AT-32 AT-33 AT-34 AT-36 AT-37 AT-38 self clocks and approved correction preserve original events",
       "file": "staffing.spec.js",
       "status": "passed",
-      "milliseconds": 16734
+      "milliseconds": 16819
     },
     {
       "title": "AT-18 real deposit across sessions, completion, final collection and closure",
       "file": "workflows.spec.js",
       "status": "passed",
-      "milliseconds": 25290
+      "milliseconds": 25501
     },
     {
       "title": "all role-visible operational pages render without server errors",
       "file": "workflows.spec.js",
       "status": "passed",
-      "milliseconds": 12513
+      "milliseconds": 12612
     }
   ],
   "isolated_restore_recheck": {
@@ -210,5 +216,47 @@
     "cash_sessions": 1,
     "cash_movement_minor_units": 100,
     "login_and_due_checked": true
+  },
+  "application_commit": "1645ba24c8aa09c215bd11f68e9cdb4a701b9908",
+  "capacity_recheck": {
+    "status": "passed",
+    "target_milliseconds": 2000,
+    "enforced": true,
+    "commit": "56f0c243d54ffc831af36acfdba252e08e80e840",
+    "evidence": "host-capacity.json"
+  },
+  "github_ci": {
+    "run_id": 38110360944,
+    "url": "https://github.com/MohamedYasser343/cqms/actions/runs/38110360944",
+    "commit": "56f0c243d54ffc831af36acfdba252e08e80e840",
+    "status": "success",
+    "headed": true,
+    "display": "Xvfb",
+    "performance_policy": "Record provisional sizing target on hosted runner; enforce two seconds on local validation host.",
+    "stats": {
+      "startTime": "2026-10-11T04:04:10.337Z",
+      "duration": 247803.13400000002,
+      "expected": 32,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "phpunit": {
+      "tests": 7,
+      "assertions": 205,
+      "status": "passed"
+    },
+    "capacity_evidence": "github-host-capacity.json",
+    "capacity_target_achieved": false
+  },
+  "artifact_refresh": {
+    "status": "passed",
+    "tests": 3,
+    "commit": "56f0c243d54ffc831af36acfdba252e08e80e840",
+    "coverage": [
+      "Arabic desktop workflow",
+      "390px mobile attendance",
+      "report/export/receipt PDF"
+    ]
   }
 }

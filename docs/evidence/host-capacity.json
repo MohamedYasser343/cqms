@@ -6,42 +6,46 @@
     "payments": 20000
   },
   "browserUsers": 5,
-  "server": "PHP development server, 5 workers, local SQLite WAL",
+  "server": "PHP development server, 5 workers, opcode cache, SQLite WAL",
+  "host": "local validation host",
+  "targetMilliseconds": 2000,
+  "targetEnforced": true,
+  "targetAchieved": true,
   "samples": [
     {
       "role": "admin",
       "route": "/admin/orders",
-      "milliseconds": 1524,
+      "milliseconds": 1394,
       "status": 200
     },
     {
       "role": "manager",
       "route": "/admin/orders",
-      "milliseconds": 1477,
+      "milliseconds": 1375,
       "status": 200
     },
     {
       "role": "cashier",
       "route": "/admin/orders",
-      "milliseconds": 1507,
+      "milliseconds": 1382,
       "status": 200
     },
     {
       "role": "cashier2",
       "route": "/admin/orders",
-      "milliseconds": 1479,
+      "milliseconds": 1387,
       "status": 200
     },
     {
       "role": "reviewer",
       "route": "/admin/reports",
-      "milliseconds": 1598,
+      "milliseconds": 1526,
       "status": 200
     },
     {
       "role": "admin",
       "route": "payment posting",
-      "milliseconds": 89,
+      "milliseconds": 103,
       "status": 200
     }
   ]
