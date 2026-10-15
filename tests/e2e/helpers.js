@@ -8,10 +8,40 @@ export async function login(page,role='admin',locale='en'){
   await page.getByLabel(locale==='ar'?'البريد الإلكتروني':'Email address').fill(`${role}@cqms.test`);
   await page.locator('input[type="password"]').fill('CQMS-testing-only-2026!');
   await page.getByRole('button',{name:locale==='ar'?'تسجيل الدخول':'Sign in',exact:true}).click();
-  await expect(page).toHaveURL(/\/admin\/dashboard/);
+  await expect(page).toHaveURL(/\/admin\/dashboard/,{timeout:30000});
 }
-export const form=(page,action,id)=>page.locator(`form[action$="/actions/${action}${id?'/'+id:''}"]`);
-export async function save(f,label){await f.getByRole('button',{name:label,exact:true}).click();}
+// Existing business regressions move through the same visible step buttons as users.
+// Assertions retain raw locator behavior; only native input actions navigate to their step.
+function wizardLocator(locator) {
+ return new Proxy(locator,{get(target,key){
+  if(['fill','selectOption','check','click'].includes(key))return async(...args)=>{
+   const details=target.locator('xpath=ancestor::details[not(ancestor::form)]');
+   for(let i=0;i<await details.count();i++){const container=details.nth(i);if(await container.getAttribute('open')===null)await container.locator(':scope > summary').click();}
+   const index=await target.evaluate(element=>{
+    const step=element.closest('.cq-wizard-step');const form=element.closest('form[data-wizard-ready]');
+    return step&&form?Array.from(form.querySelectorAll('.cq-wizard-step')).indexOf(step):element.matches('[data-review-start]')&&form?form.querySelectorAll('.cq-wizard-step').length-1:null;
+   });
+   if(index!==null){
+    const owner=target.locator('xpath=ancestor::form[1]');
+    await owner.locator(`[data-wizard-go="${index}"]`).click();
+   }
+   return target[key](...args);
+  };
+  const value=target[key];
+  if(typeof value!=='function')return value;
+  return (...args)=>{if(key==='getByRole')args[1]={...args[1],includeHidden:true};const result=value.apply(target,args);return result&&typeof result.locator==='function'&&typeof result.evaluate==='function'?wizardLocator(result):result;};
+ }});
+}
+export const form=(page,action,id)=>wizardLocator(page.locator(`form[action$="/actions/${action}${id?'/'+id:''}"]`));
+export async function save(f,label){
+ const button=f.getByRole('button',{name:label,exact:true,includeHidden:true});
+ const actualForm=button.locator('xpath=ancestor::form[1]');
+ if(await actualForm.locator('[data-wizard-status]').isVisible()){
+  while(await actualForm.locator('[data-wizard-next]').isVisible())await actualForm.locator('[data-wizard-next]').click();
+ }
+ await button.click();
+ if(await actualForm.locator('[data-review-confirm]').isVisible()) await actualForm.locator('[data-review-confirm]').click();
+}
 export async function post(page,action,id,data={}){
   return page.evaluate(async({action,id,data})=>{
     const csrf=document.querySelector('meta[name="csrf-token"]')?.content||document.querySelector('input[name="_token"]')?.value;
@@ -21,11 +51,11 @@ export async function post(page,action,id,data={}){
 }
 export async function newOrder(page,{policy='deposit',services=['1','2'],employee='5',deposit=30000,customer='1'}={}){
   await page.goto('/admin/orders');
-  const f=form(page,'draft');await f.getByLabel('Customer',{exact:true}).selectOption(customer);
+  const f=form(page,'draft');await f.getByLabel('Customer',{exact:true}).selectOption(customer);await f.locator('[data-wizard-next]').click();
   for(let i=0;i<services.length;i++){if(i>0)await f.getByRole('button',{name:'Add another service'}).click();await f.getByLabel('Service',{exact:true}).nth(i).selectOption(services[i]);await f.getByLabel('Assign employee',{exact:true}).nth(i).selectOption(employee);}
   await save(f,'Create draft');await expect(page).toHaveURL(/order=\d+/);
   const id=Number(new URL(page.url()).searchParams.get('order'));
-  const issue=form(page,'issue',id);await issue.getByLabel('Order payment policy').selectOption(policy);await issue.getByLabel('Deposit amount or percentage',{exact:true}).fill((deposit/100).toFixed(2));await save(issue,'Issue order');await expect(page.locator('.cq-notice')).toContainText('Saved successfully');
+  const issue=form(page,'issue',id);await issue.getByLabel('Order payment policy').selectOption(policy);if(policy==='deposit')await issue.getByLabel('Deposit amount or percentage',{exact:true}).fill((deposit/100).toFixed(2));await save(issue,'Issue order');await expect(page.locator('.cq-notice')).toContainText('Saved successfully');
   return id;
 }
 

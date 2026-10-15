@@ -2,10 +2,12 @@
 
 namespace App\Filament\Pages;
 
+use App\Domain\Reporting;
 use App\Domain\Workspace;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\QueryException;
 
 class Reports extends Page
 {
@@ -38,6 +40,12 @@ class Reports extends Page
 
     protected function getViewData(): array
     {
-        return Workspace::data(auth()->user(), 'reports');
+        try {
+            return array_merge(Workspace::data(auth()->user(), 'reports'), Reporting::viewData());
+        } catch (QueryException $exception) {
+            report($exception);
+
+            return ['section' => 'reports', 'user' => auth()->user(), 'settings' => [], 'report_error' => true];
+        }
     }
 }

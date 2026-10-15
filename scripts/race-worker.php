@@ -1,6 +1,8 @@
 <?php
 
 use App\Domain\Operations;
+use App\Domain\ProductSales;
+use App\Domain\Purchasing;
 use App\Domain\Staffing;
 use App\Models\User;
 use Illuminate\Contracts\Console\Kernel;
@@ -20,6 +22,8 @@ try {
     $op = new Operations($user);
     $staff = new Staffing($user);
     $result = match ($payload['action']) {
+        'product-sale' => (new ProductSales($user))->create($payload['data']),
+        'purchase-receive' => (new Purchasing($user))->receive($payload['id'], $payload['data']),
         'payment' => $op->payment($payload['id'], $payload['data']),'close' => $op->closeSession($payload['id'], $payload['data']),'open' => $op->openSession($payload['data']),'clock' => $staff->clock('in', $payload['data']),'approve' => $op->reviewRefund($payload['id'], 'approve', $payload['data'])
     };
     echo json_encode(['ok' => true, 'id' => $result]);

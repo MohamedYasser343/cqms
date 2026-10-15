@@ -9,8 +9,8 @@ final class Access
 {
     private const GRANTS = [
         'admin' => ['*'],
-        'manager' => ['catalog', 'orders', 'work', 'approve', 'cash', 'schedule', 'attendance', 'reports', 'audit', 'staff'],
-        'cashier' => ['orders', 'cash', 'attendance'],
+        'manager' => ['catalog', 'orders', 'work', 'approve', 'cash', 'schedule', 'attendance', 'reports', 'audit', 'staff', 'inventory', 'purchasing', 'product_sales'],
+        'cashier' => ['orders', 'cash', 'attendance', 'product_sales'],
         'employee' => ['work', 'attendance'],
         'reviewer' => ['read', 'reports', 'audit'],
     ];

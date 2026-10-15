@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Ledger;
+use App\Domain\PrintLayout;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -27,6 +28,13 @@ final class PrintController
             $drawerName = DB::table('drawers')->where('id', $record->drawer_id)->value('name');
             $review = DB::table('cash_reviews')->where('session_id', $id)->first();
             $rows = DB::table('cash_movements')->where('session_id', $id)->get();
+            $commerce = DB::table('commerce_settlements')->whereIn('movement_id', $rows->pluck('id'))->get()->keyBy('movement_id');
+            foreach ($rows as $row) {
+                if ($transaction = $commerce->get($row->id)) {
+                    $row->name = __($transaction->document_type === 'sale' ? ($transaction->original_id ? 'Product refund paid' : 'Product collection') : ($transaction->original_id ? 'Supplier refund received' : 'Supplier payment'));
+                    $row->reference = $transaction->reference;
+                }
+            }
             $totals = ['Opening float' => $record->opening_float, 'Expected' => $record->closed_at ? $record->expected : Ledger::expected($id), 'Counted' => $record->counted, 'Variance' => $record->variance];
         } else {
             $table = ['order' => 'orders', 'payment' => 'payments', 'refund' => 'refunds'][$kind];
@@ -57,6 +65,8 @@ final class PrintController
         $actorName = DB::table('users')->where('id', $record->actor_id ?? $record->cashier_id ?? $record->created_by ?? 0)->value('name');
         $methodName = isset($record->method_id) ? DB::table('payment_methods')->where('id', $record->method_id)->value('name') : null;
 
-        return view('print', compact('kind', 'record', 'order', 'rows', 'totals', 'settings', 'customer', 'actorName', 'methodName', 'refundReason', 'drawerName', 'review'));
+        $layout = PrintLayout::fromRequest($request, $settings);
+
+        return view('print', compact('layout', 'kind', 'record', 'order', 'rows', 'totals', 'settings', 'customer', 'actorName', 'methodName', 'refundReason', 'drawerName', 'review'));
     }
 }

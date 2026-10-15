@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Domain\Administration;
+use App\Domain\Inventory;
 use App\Domain\Ledger;
 use App\Domain\LocalTime;
 use App\Domain\Money;
 use App\Domain\Operations;
+use App\Domain\ProductSales;
 use App\Domain\Recovery;
 use App\Domain\Reporting;
 use App\Domain\Staffing;
@@ -173,5 +175,37 @@ class DomainIntegrityTest extends TestCase
         $this->assertSame(0, $hours['late_arrival']);
         $this->assertSame(60, $hours['late_finish']);
         $this->assertSame(0, Staffing::hours(1, '2026-10-10 00:00:00', '2026-10-10 23:59:59')['actual']);
+    }
+
+    public function test_inventory_and_commerce_history_restore_into_an_isolated_database(): void
+    {
+        $inventory = new Inventory($this->administrator);
+        $item = $inventory->item(['code' => 'RESTORE', 'name' => 'Retail', 'kind' => 'retail', 'unit' => 'piece', 'price' => 1000, 'active' => 1, 'request_key' => (string) Str::uuid()]);
+        $inventory->adjust($item, ['direction' => 'in', 'quantity' => '2', 'unit_cost' => 200, 'reason' => 'Opening stock', 'request_key' => (string) Str::uuid()]);
+        $sales = new ProductSales($this->administrator);
+        $customer = $this->operations->customer(['name' => 'Buyer', 'contact' => '010']);
+        $sale = $sales->create(['customer_id' => $customer, 'lines' => [['item_id' => $item, 'quantity' => '1']], 'request_key' => (string) Str::uuid()]);
+        $sales->collect($sale, ['amount' => 1000, 'method_id' => 1, 'external_reference' => 'BANK-RESTORE', 'request_key' => (string) Str::uuid()]);
+        $directory = sys_get_temp_dir().'/cqms-stock-restore-'.bin2hex(random_bytes(6));
+        try {
+            $snapshot = Recovery::backup($directory);
+            Recovery::restore($snapshot, $directory.'/restored.sqlite');
+            $restored = new \SQLite3($directory.'/restored.sqlite', SQLITE3_OPEN_READONLY);
+            $this->assertSame(1000, $restored->querySingle('SELECT quantity FROM stock_items'));
+            $this->assertSame(200, $restored->querySingle('SELECT stock_value FROM stock_items'));
+            $this->assertSame(1000, $restored->querySingle('SELECT SUM(quantity) FROM stock_movements'));
+            $this->assertSame(1000, $restored->querySingle('SELECT amount FROM commerce_settlements'));
+            $this->assertSame('ok', $restored->querySingle('PRAGMA integrity_check'));
+            $this->assertSame(0, $restored->querySingle('SELECT COUNT(*) FROM pragma_foreign_key_check'));
+            $restored->close();
+            $this->assertSame(1000, (int) DB::table('stock_items')->where('id', $item)->value('quantity'));
+        } finally {
+            foreach (glob($directory.'/*') ?: [] as $file) {
+                unlink($file);
+            }
+            if (is_dir($directory)) {
+                rmdir($directory);
+            }
+        }
     }
 }

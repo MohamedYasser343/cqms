@@ -1,8 +1,9 @@
 # Cyber Queen Management System — Closed-Loop BRD and PRD
 
 **Document ID:** CQMS-BRD-PRD-001  
-**Version:** 1.0 — self-contained implementation baseline  
+**Version:** 1.2 — Inventory, purchasing and product sales required for delivery\
 **Prepared:** 10 October 2026  
+**Updated:** 14 October 2026\
 **Audience:** Business owner, implementer, reviewer, and Codex  
 **Deployment:** One local host computer serving authorized browsers on the local network
 
@@ -21,30 +22,78 @@ This document consolidates the recoverable decisions from the ChatGPT conversati
 - Provide employee schedules; employees can work beyond their scheduled shifts.
 - Employees clock themselves in and out.
 - Printing is required; the earlier decision says **“both”**, without exposing the options to which it referred.
-- Deliver complete business rules, workflows, roles, data model, edge cases, implementation plan, and traceable MVP acceptance tests.
+- Deliver complete business rules, workflows, roles, data model, edge cases, implementation plan, and traceable delivery acceptance tests.
+- Inventory, purchasing and product sales are mandatory Phase 6 scope. Reports, printing, final usability acceptance, deployment and recovery move to Phase 7.
+- Deliver the complete system only after Phase 6 and Phase 7 are complete and accepted; the service-only build is not a separate delivery milestone.
 
-### 0.2 Explicit implementation defaults
+### 0.2 Owner updates required before Phase 7 closure
 
-The detailed rules below resolve gaps so Codex can implement a consistent MVP. They are **specified defaults**, not claims about the unavailable earlier writeup. Use them unless the owner supplies a replacement decision.
+**Recorded:** 11 October 2026. **Status:** Implemented locally; automated verification passed (40 headed Playwright tests on X Server and 11 PHP tests, 240 assertions). Owner/staff usability acceptance remains pending. These updates must be completed before final delivery and Phase 7 closure; they do not block the newly inserted Phase 6. Current implementation and verification evidence is recorded in `docs/ACCEPTANCE.md` and `docs/evidence/step-workflow-verification.json`. Earlier results remain historical evidence for the prior scope.
+
+The owner reports that schedules and attendance are presented as lists, workflows are too complex for staff with minimal computer experience, and analysis lacks essential graphs and charts. The system must use appropriate visual controls and guidance to help staff understand what is happening, what to do next, and whether their action succeeded.
+
+- **CHG-01 — Visual schedules and attendance:** Present shifts as a usable calendar/timetable and actual attendance as a time-based comparison with the plan. Managers must be able to understand and manage shifts from that view.
+- **CHG-02 — Simpler guided workflows:** Reduce unnecessary typing; use suitable dropdowns and selection controls, short explanations, accessible tooltips/info icons, and guided steps throughout existing daily workflows.
+- **CHG-03 — Visual analysis:** Add meaningful charts and graphs to operational analysis, with understandable labels, matching filters, and reconciled underlying figures.
+
+Arabic remains the primary/default language, with right-to-left layouts and optional English, as recorded in `docs/REQUIREMENTS-ADDENDUM.md`. The new interactions, help, validation, charts, and print output must follow those requirements. Sections 2.4, 7.4, 11, and tests AT-51–AT-58 define the delivery and closure criteria. These are business requirements; routine implementation choices remain autonomous.
+
+### 0.3 Explicit implementation defaults
+
+The detailed rules below resolve gaps so Codex can implement the established service workflows consistently. Section 0.4 records the owner-approved Phase 6 decisions. They are **specified defaults**, not claims about the unavailable earlier writeup. Use them unless the owner supplies a replacement decision.
 
 | Topic | Implementation baseline |
 | --- | --- |
-| Business scope | Customer service orders and their fulfillment, collections, refunds, cash reconciliation, scheduling, attendance, and operational reports. No assumption about the particular service industry. |
+| Business scope | Customer service orders and their fulfillment, collections, refunds, cash reconciliation, scheduling, attendance, and operational reports, plus inventory, purchasing and product sales in Phase 6. No assumption about the particular service industry. |
 | Printing interpretation | Provide both receipt-sized and A4 printable layouts, covering customer receipts/order summaries and internal work orders/reports. This is a provisional interpretation of “both”; keep layouts configurable. |
 | Currency/timezone | One configurable currency, integer minor-unit amounts, and one configured business timezone. Initial timezone: `Africa/Cairo`; owner must select currency during setup. |
 | Customers | Named customers are required for any order with a deposit, deferred balance, or refund. Anonymous walk-ins are permitted only through an immediate checkout that issues and fully pays the order atomically. |
 | Cash drawers | One physical drawer by default; optionally configure more. One open cash session per drawer and per cashier. |
-| Payments | Cash and manually recorded noncash methods, such as card or bank transfer; no payment gateway in MVP. |
-| Credit balances | Do not accept payments beyond the current order balance. No customer wallet or transferable credit in MVP. |
-| Pricing | Fixed service price with authorized order-level price adjustments; no tax engine, packages, subscriptions, commission, or stock costing in MVP. |
+| Payments | Cash and manually recorded noncash methods, such as card or bank transfer; no payment gateway in delivery baseline. |
+| Credit balances | Do not accept payments beyond the current order balance. No customer wallet or transferable credit in delivery baseline. |
+| Pricing | Fixed service price with authorized order-level price adjustments; no tax engine, packages, subscriptions or commission. Product pricing and stock valuation rules must be defined for Phase 6 before implementing dependent behavior. |
 | Deposit policy | Store a service's default policy, but explicitly select the actual policy for each order. No automatic deposit forfeiture. |
 | Scheduling | Weekly view built from optional shift templates and individually dated assignments, including split shifts and overnight shifts. |
 | Attendance | Self clock-in/out using each employee's authenticated account. Overtime/late arrival are reported for review, not automatically paid or deducted. |
-| Service delivery | Orders may contain multiple service lines, each with its own status and optional assigned employee. No appointment calendar or capacity reservation in MVP. |
+| Service delivery | Orders may contain multiple service lines, each with its own status and optional assigned employee. No appointment calendar or capacity reservation in delivery baseline. |
 
 Treat this document as the build specification. Implement confirmed decisions and specified defaults; do not silently introduce business policies or additional modules. Record any necessary deviation in a decision log and identify affected requirement/test IDs. Routine technical choices can be made autonomously. If a business decision cannot be resolved from this baseline, present a concrete proposal with its impact before implementing the dependent behavior.
 
 The application is an operational system, not a statutory accounting, tax, or payroll system. Distinguish service value, cash collected, and customer balances throughout the UI and reports.
+
+### 0.4 Owner-approved delivery expansion — 14 October 2026
+
+**CHG-04 — Inventory, purchasing and product sales:** The owner requires these capabilities in the delivered system. Insert them as Phase 6 and renumber the former Phase 6 to Phase 7. The project is no longer described as an MVP; a service-only build is not sufficient for delivery.
+
+**Status:** Scope, phase order and the detailed baseline below were approved by the owner on 14 October 2026 in the implementation chat. Inventory includes both products sold to customers and materials consumed while providing services. Local implementation and automated verification are complete: 50 headed Playwright cases on Xvfb/X11 and 24 PHP tests, 311 assertions. Evidence: `docs/evidence/inventory-commerce-verification.json`. Owner/staff and deployment acceptance remain Phase 7. Existing AT-01–AT-58 and their results cover the established service/finance/staffing/visual workflows only; they do not verify the new modules.
+
+Required outcomes:
+
+- **Inventory (BR-14 / FR-18):** Maintain retail products and service materials; trace stock quantities to authorized receipts, product sales, service consumption and adjustments, preserving movement history.
+- **Purchasing (BR-15 / FR-19):** Maintain suppliers and purchasing records, receive purchased goods into inventory, and distinguish receipt of goods from actual supplier payment.
+- **Product sales (BR-16 / FR-20):** Sell stocked products with traceable prices, quantities, customer collections, stock effects and permitted returns/refunds. Integrate actual cash collections/refunds with the cashier session in which they occur, without rewriting existing service or cash history.
+
+The owner approved this Phase 6 baseline on 14 October 2026:
+
+| Decision | Approved behavior |
+| --- | --- |
+| Stock organization | One shared stock location. Configurable stock units; exact quantities up to three decimal places. Each variant is a separate item. No batch or expiry tracking. Item code and unit are permanent; retire items instead of deleting history. |
+| Stock availability | No negative stock, reservations or implicit replenishment. A confirmed product sale immediately deducts available stock. Concurrent actions serialize and recheck availability before writing. |
+| Service materials | Manually record actual consumption against an issued service line that has started or completed. Record waste separately. Return unused material against its original consumption, bounded by the unreturned quantity. Waste cannot be returned. Employees may record materials only for their assigned services; managers may record for any eligible service. Closed service orders require reopening before further material changes. |
+| Purchasing | Maintain active suppliers and multi-item purchasing records with original item/unit/price snapshots. Purchase creation changes neither stock nor cash. Partial goods receipts increase stock and the supplier obligation. Payments are separate and may be partial, limited to received-goods balance; advance payments are outside this baseline. Goods returned to a supplier reduce stock and the obligation. Actual supplier refunds are separate and linked to original payments. Returned goods do not increase the original order's remaining receipt allowance; replacements need another purchase. |
+| Product orders | Separate multi-item product orders, with full, partial or deferred collection. Named customer required for debt. An anonymous checkout must fully collect in the same transaction as the sale; failed payment leaves stock and the order unchanged. Standard price comes from the active catalog; manager-only overrides require a reason. No tax engine or mixed service/product order. |
+| Customer returns | A manager confirms the product return and explicitly selects restock or discard. The return credits the original sold price and quantity, retaining snapshots and bounded by what was sold. This is manager approval, without a separate request queue. Refunds are distinct actual disbursements, linked to an original collection and its method, bounded by both the original unrefunded collection and the current refund obligation. |
+| Valuation | Weighted-average inventory cost; exact integer minor-unit values and quantities in thousandths. Incoming stock uses purchase/opening cost; outgoing goods use the current weighted cost. Restocked product/material returns restore the proportional original cost. Cumulative proportional rounding preserves original line totals on complete receipts/returns. Supplier-return valuation uses the current stock average; supplier credit uses original purchase price. |
+| Cash responsibility | Cash product collections/refunds and supplier payments/refunds affect the acting user's current open cash session. Outgoing cash requires actual available drawer funds. Noncash records require the configured method's external reference. Tender and change are distinct from net cash collected. Existing service receipts and closed sessions are preserved. |
+| Roles | Admin/manager manage inventory, adjustments, suppliers, purchasing and product-return approvals. Cashiers sell, collect and disburse approved product credits. Employees record assigned-service consumption/waste/unused returns only. Reviewers read stock, purchasing, sales, reports and prints, with no mutations. Multi-role permissions union. |
+| Guided use | Arabic is primary, with English optional. Short explanations distinguish goods from money. Forms use searchable selections when appropriate, Next/Back, final review, retained-input error recovery and idempotent confirmation. Stock quantities and monetary inputs use normal units; server arithmetic is authoritative. |
+| History and reporting | Append-only stock movements, goods receipt/return records, issued product/purchase lines and settlements. Cached stock balances must reconcile to the immutable movement ledger. Stock valuation and debt use a selected historical cutoff; activity uses posting dates. Product collections, supplier cash and service collections stay separately labeled. Receipts retain posting-time balances and the same reference on reprint. |
+
+Data extensions: `stock_items`, `suppliers`, `purchases`, `purchase_lines`, `purchase_receipts`, `purchase_returns`, `product_sales`, `product_sale_lines`, `product_returns`, `stock_movements`, `commerce_settlements`, and `commerce_requests`. Every posted movement/document includes its actor/time and source; sensitive actions include a reason. Requests bind a unique key to actor, action, document and submitted details. Duplicate identical confirmation returns the prior result; changed details or actors cannot reuse the key. Stock balances are projections of movement history. Settlement cash links reconcile to existing `cash_movements` instead of rewriting service payments.
+
+Workflow: add stock item/supplier → create purchase → receive actual quantities → separately record actual supplier payment → confirm available product sale or manually record service material use → record authorized returns/adjustments → separately collect/refund actual money → review stock/debt/cash history and print/export. Remaining product debt and supplier debt remain visible; an outstanding refund is shown as the next action.
+
+AT-01–AT-58 remain stable. New Phase 6 acceptance criteria are AT-59–AT-74 below. The complete-system owner/staff walkthrough and deployment acceptance remain Phase 7.
 
 ## 1. Business Requirements Document (BRD)
 
@@ -61,6 +110,7 @@ Cyber Queen needs a compact system that connects customer requests, work perform
 5. Plan weekly employee work and record actual attendance, including work beyond a schedule.
 6. Provide understandable operational reports, printable documents, and an auditable correction history.
 7. Run reliably on one modest computer without mandatory internet access or heavyweight infrastructure.
+8. Connect purchasing, inventory and product sales so goods and money remain traceable through receipt, sale and supported corrections.
 
 ### 1.3 Closed-loop definition
 
@@ -72,7 +122,7 @@ An attendance interval is closed by recording clock-out or a manager-approved co
 
 Closure never deletes history. Reprints, refunds, corrections, cancellations, and later reopening remain traceable.
 
-### 1.4 MVP scope
+### 1.4 Required delivery scope
 
 | Requirement | Business capability | Success condition |
 | --- | --- | --- |
@@ -88,12 +138,16 @@ Closure never deletes history. Reprints, refunds, corrections, cancellations, an
 | BR-10 | Printing and visibility | Print documents and view reconciled operational reports. |
 | BR-11 | Lightweight deployment | Operate on a local host with browsers, SQLite, and no compulsory cloud service. |
 | BR-12 | Recovery and verification | Restore backups and demonstrate the traceable acceptance tests. |
+| BR-13 | Ease of use for inexperienced staff | Staff complete daily tasks using clear choices, guided steps, and contextual help without technical knowledge. |
+| BR-14 | Inventory | Retail product and service-material quantities reconcile to receipts, sales, service consumption and authorized adjustments. |
+| BR-15 | Purchasing | Supplier purchases and goods receipts are traceable; receiving goods does not fabricate payment. |
+| BR-16 | Product sales | Product sales, stock effects, collections and supported returns/refunds reconcile. |
 
-### 1.5 Out of scope for MVP
+### 1.5 Out of scope for delivery
 
-Online booking, appointment capacity, customer mobile apps, public internet access, inventory/purchasing, equipment tracking, subscriptions/packages, loyalty wallets, automatic payment processing, full general ledger, statutory tax calculation, payroll, commissions, biometric devices, geolocation enforcement, messaging integrations, multiple branches, and offline browser synchronization.
+Online booking, appointment capacity, customer mobile apps, public internet access, equipment tracking, subscriptions/packages, loyalty wallets, automatic payment processing, full general ledger, statutory tax calculation, payroll, commissions, biometric devices, geolocation enforcement, messaging integrations, multiple branches, and offline browser synchronization.
 
-Do not add any of these merely because the framework supports them. The database should allow future expansion without requiring their implementation now.
+Do not add any of these merely because the framework supports them. Inventory, purchasing and product sales are explicitly in scope under section 0.4; the remaining exclusions above are unchanged.
 
 ### 1.6 Roles and accountability
 
@@ -139,12 +193,18 @@ Dashboards must separate **service value**, **money collected**, **balance due**
 | FR-12 | Append audit events; protect historical records; require reasons for sensitive actions. | BR-01, BR-09 |
 | FR-13 | Provide modest single-host deployment, local access controls, and bounded SQLite transactions. | BR-11 |
 | FR-14 | Perform consistent backups, restore verification, and acceptance-test evidence capture. | BR-12 |
+| FR-15 | Provide an interactive visual shift planner and planned/actual attendance timeline, retaining all existing schedule and attendance rules. | BR-07, BR-08 |
+| FR-16 | Simplify existing role-specific workflows with appropriate selection controls, contextual help, and guided steps. | BR-13 |
+| FR-17 | Provide filtered operational charts with accessible explanations and drill-through to the reconciled report records. | BR-10, BR-13 |
+| FR-18 | Maintain retail products, service materials, stock balances and audited receipt/sale/consumption/adjustment movements under the owner-approved Phase 6 rules in section 0.4. | BR-14, BR-09 |
+| FR-19 | Maintain suppliers, purchases and goods receipts, with separate supplier payments and refunds under section 0.4. | BR-15, BR-06, BR-09 |
+| FR-20 | Record product sales and their stock/collection/return effects under approved Phase 6 policies. | BR-16, BR-04, BR-05, BR-06, BR-09 |
 
 ### 2.3 Core concepts
 
 - **Service catalog item:** A configurable reusable service definition, not an order's historical description.
 - **Order:** A customer's request containing one or more service lines and a selected payment policy.
-- **Service line:** One unit of requested work with a quoted price, assignment, and delivery state. For MVP, separate units are separate lines; default quantity is one.
+- **Service line:** One unit of requested work with a quoted price, assignment, and delivery state. For this baseline, separate units are separate lines; default quantity is one.
 - **Payment:** An immutable successful receipt of money. A promised or failed collection is not a payment.
 - **Allocation:** The portion of a payment applied to a specific service line in its order.
 - **Deposit:** Money allocated before delivery. It reduces balance due and is not a second charge or separate product.
@@ -154,6 +214,18 @@ Dashboards must separate **service value**, **money collected**, **balance due**
 - **Shift template:** A reusable planned timing pattern.
 - **Schedule entry:** An employee's dated planned interval, possibly created from a template.
 - **Attendance interval:** Actual clock-in/out interval. It is independent of the schedule and of cash sessions.
+
+### 2.4 Usability requirements for staff with minimal computer experience
+
+Apply these requirements across customer/order intake, service selection and assignment, collections, refunds, cash-session opening/closing, shift planning, self attendance, correction review, and reports. Improving only a new page is insufficient.
+
+- Use dropdowns, searchable selectors, date/time pickers, and clear choices for existing customers, employees, services, templates, payment methods, policies, and statuses. Display recognizable names; do not ask staff to type record IDs, codes, or internal values. Keep free text where it is needed for names, contact details, notes, and meaningful exception/correction reasons. Keep amounts as normal currency inputs.
+- Show only relevant fields and permitted actions for the current role and task. Reuse known information and safe defaults, make required fields clear, and reveal optional/advanced fields when needed. Defaults must remain visible and must not silently authorize financial or attendance changes.
+- Break complex tasks into short, named steps: choose the record, enter necessary details, review the effect, and confirm. Show an actual step form with one named task group visible at a time, numbered progress, Back/Next controls, and a final review/confirmation for every multi-step workflow (new order is one example, not the scope limit); show the next required action; returning to a previous step or encountering validation must retain entered values. Keep simple tasks such as clock-in/out direct.
+- Provide short help beside unfamiliar concepts and a labeled info icon/tooltip for further explanation. Help must work by touch and keyboard as well as pointer, use plain Arabic by default, and remain understandable in English. Essential instructions and blocking reasons must be visible without opening a tooltip. Opening help must keep the info icon in place and show the explanation below the heading without squeezing it.
+- Before money posting, refunds, publication, or corrections, show a concise review of the record, amount/times, and consequence. After completion, show a clear success state, resulting status, receipt/reference where applicable, and next action. Failures explain what to fix and where; prevent repeated submissions without weakening server-side safeguards.
+- Use visual hierarchy, spacing, status labels, and a small set of relevant primary actions. Do not communicate meaning only through color or unexplained icons. Use readable responsive layouts and accessible focus/labels throughout. Dropdown arrows need a consistent inset and reserved text space in RTL/LTR; field validation must explain the issue and recovery in the selected language, inline beside the field, rather than relying on an English browser popup.
+
 
 ## 3. Detailed business rules and invariants
 
@@ -173,7 +245,7 @@ Dashboards must separate **service value**, **money collected**, **balance due**
 
 **RULE-06 — Prices and adjustments.** Draft price changes are permitted only by an authorized role, with a reason when overriding the catalog. After issuance, reductions use approved credit adjustments. No negative line totals and no automatic rewriting of payments. Post-issuance increases require an additional issued service line accepted by the customer and approved by a manager; increase the order's issuance revision. Zero-value service lines are allowed with a recorded reason and need no payment. No hidden fee or tax is inferred.
 
-**RULE-07 — Customer linkage.** Require a named customer with at least one usable contact method for deposits or deferred balances. Collect only needed contact details. An anonymous walk-in cannot issue under an after/deposit policy. For an anonymous immediate checkout, issue and collect the full amount in one transaction; if collection fails, leave only an unissued draft. Otherwise require a named customer before issuance. Do not merge customers or move payments between orders in MVP.
+**RULE-07 — Customer linkage.** Require a named customer with at least one usable contact method for deposits or deferred balances. Collect only needed contact details. An anonymous walk-in cannot issue under an after/deposit policy. For an anonymous immediate checkout, issue and collect the full amount in one transaction; if collection fails, leave only an unissued draft. Otherwise require a named customer before issuance. Do not merge customers or move payments between orders in delivery baseline.
 
 ### 3.3 Flexible payment policy
 
@@ -218,7 +290,7 @@ For an order, sum each metric over its lines. Display **amount due** and **refun
 
 **RULE-14 — Methods and evidence.** One payment has one method; split tender means separate payments. For cash, require the collecting cashier's open session and store tender/change. `cash retained = tendered - change = payment amount`. For manually recorded noncash, require method and reference where available; distinguish manual recording from gateway verification. Never store card numbers, CVV, or online banking credentials. Noncash payments need not have a cash session and do not affect expected drawer cash.
 
-**RULE-15 — Reallocation.** MVP does not reassign posted allocations. Before posting, the cashier may choose allocations. Correct a posted allocation through an approved actual refund (or externally verified noncash reversal) followed by a genuine replacement collection with linked references. Do not fabricate money movement to fix a label. If money will remain with the business and only attribution is wrong, record a manager correction note; purely administrative reallocation is outside this MVP and requires an explicit extension design rather than editing history.
+**RULE-15 — Reallocation.** This baseline does not reassign posted allocations. Before posting, the cashier may choose allocations. Correct a posted allocation through an approved actual refund (or externally verified noncash reversal) followed by a genuine replacement collection with linked references. Do not fabricate money movement to fix a label. If money will remain with the business and only attribution is wrong, record a manager correction note; purely administrative reallocation is outside this delivery baseline and requires an explicit extension design rather than editing history.
 
 ### 3.5 Cancellation, refunds, and closure
 
@@ -228,7 +300,7 @@ For an order, sum each metric over its lines. Display **amount due** and **refun
 
 **RULE-18 — Error correction.** An incorrectly posted receipt follows a manager-approved correction workflow: record the erroneous payment reference, return the affected funds or record a verified external noncash reversal under the payment-error-return exception, then post a replacement only if money is genuinely collected again. If no return/recollection occurs, annotate the discrepancy for manager review rather than inventing ledger events. Keep all links and reasons. Do not permit arbitrary signed payments, historical session edits, or a direct “mark paid” button.
 
-**RULE-19 — Closure.** An issued order can close only when all lines are completed/canceled, `amount_due = 0`, `refund_due = 0`, and no pending refund/correction remains. Free orders satisfy financial closure without a receipt. A canceled unpaid order may close with zero charge. A closed order cannot accept new work/payment. A manager may reopen with reason for a legitimate later adjustment; revalidate closure afterward. Outstanding balances cannot be written off in MVP; retain the receivable unless an approved price credit reflects a real business adjustment.
+**RULE-19 — Closure.** An issued order can close only when all lines are completed/canceled, `amount_due = 0`, `refund_due = 0`, and no pending refund/correction remains. Free orders satisfy financial closure without a receipt. A canceled unpaid order may close with zero charge. A closed order cannot accept new work/payment. A manager may reopen with reason for a legitimate later adjustment; revalidate closure afterward. Outstanding balances cannot be written off in delivery baseline; retain the receivable unless an approved price credit reflects a real business adjustment.
 
 ### 3.6 Cash sessions and reconciliation
 
@@ -262,7 +334,7 @@ Money is measured in minor units. Changes already reduce a payment's retained am
 
 **RULE-27 — Self clock-in.** The employee must be authenticated and active. One open attendance interval per employee, enforced in the database. Server timestamp is authoritative; the browser cannot submit an alternative time. Permit early, late, unscheduled, and extended attendance. Link a unique schedule match when clear; otherwise store null and flag review. Lack of a schedule does not block clock-in.
 
-**RULE-28 — Self clock-out.** Close the employee's open interval using server time; end must be after start. Duplicate/retried actions return the existing result when identifiable. No forced clock-out at planned shift end or midnight. Multiple work intervals in a day are allowed if they do not overlap. For MVP, an unpaid actual break is represented by clock-out and later clock-in; a planned break is never automatically subtracted from actual time.
+**RULE-28 — Self clock-out.** Close the employee's open interval using server time; end must be after start. Duplicate/retried actions return the existing result when identifiable. No forced clock-out at planned shift end or midnight. Multiple work intervals in a day are allowed if they do not overlap. For this baseline, an unpaid actual break is represented by clock-out and later clock-in; a planned break is never automatically subtracted from actual time.
 
 **RULE-29 — Hours and exceptions.** Actual duration is the sum of closed attendance intervals. Display any currently open interval separately as provisional time. Calculate planned paid minutes as scheduled elapsed minutes minus planned break minutes; actual minutes use recorded intervals. Calculate gross early/late, unscheduled work, and outside-schedule minutes from interval overlap with published schedules. Planned breaks have no exact timing, so outside-schedule minutes do not attempt to place those breaks. Report total actual minus planned as a separate net difference. These indicators do not authorize pay, wage deductions, or statutory overtime.
 
@@ -370,17 +442,17 @@ Money is measured in minor units. Changes already reduce a payment's retained am
 
 ### WF-10 — Plan and publish weekly schedules
 
-1. Manager chooses week/employees and optionally generates entries from templates.
-2. Preview dated start/end values, overnight work, breaks, and overlap warnings.
-3. Resolve overlaps; publish selected entries.
-4. Employees view their own week.
-5. Edit dated exceptions with reason; retain template and change history.
+1. Manager opens the visual weekly planner, chooses the week/employees, and selects an employee/day or shift template to add planned work.
+2. Preview shifts as dated time blocks with start/end values, overnight work, breaks, and visible overlap warnings.
+3. Resolve overlaps through the affected shift details; review and explicitly publish selected entries.
+4. Employees view their own published week and open a shift for details.
+5. Manager edits dated exceptions from the planner with reason; retain template and change history.
 
 **Outcome:** A published plan that does not constrain actual working hours.
 
 ### WF-11 — Employee attendance and corrections
 
-1. Employee opens own attendance page; sees current open interval and own published schedule.
+1. Employee opens own attendance page; sees the current open interval, a clear clock action, and own published schedule alongside the actual attendance timeline.
 2. Clock in/out using server time, including unscheduled or extended work.
 3. For an unpaid break, clock out and later clock in.
 4. Employee requests correction for a missed/incorrect event.
@@ -435,7 +507,7 @@ Use one SQLite database, migrations, foreign keys, explicit indexes, and applica
 | `payment_allocations` | id, payment_id, order_line_id, amount_minor | Positive; same order as payment; unique payment/line; sums equal payment. |
 | `refund_requests` | id, order_id, purpose, amount_minor, method_id, reason, status, requested_by, approved_by/at, disbursed_at | Reservation lifecycle; authorization and no self approval by cashier-only role. |
 | `refund_request_lines` | id, request_id, payment_allocation_id, amount_minor | Reservations against actual original allocations; amount cap enforced transactionally. |
-| `refunds` | id, refund_reference, request_id, amount_minor, method_id, cash_session_id, external_reference, disbursed_by, posted_at, idempotency_key, correction_group_id | Unique request for MVP one full disbursement/request; immutable. |
+| `refunds` | id, refund_reference, request_id, amount_minor, method_id, cash_session_id, external_reference, disbursed_by, posted_at, idempotency_key, correction_group_id | Unique request; one full disbursement/request under the established service rules; immutable. |
 | `refund_allocations` | id, refund_id, payment_allocation_id, amount_minor | Original line/order derived through original allocation; positive and capped. |
 | `financial_corrections` | id, reference, type, reason, requested_by, approved_by, state, created_at | Links erroneous records, reversing records, and replacements; no direct mutation. |
 | `payment_methods` | id, code, label, kind(cash/noncash), active, reference_required | Deactivation preserves historical use. |
@@ -480,7 +552,7 @@ Business action → Audit Event
 
 ## 7. Screens, reports, and printing
 
-### 7.1 MVP navigation
+### 7.1 Delivery navigation
 
 1. **Dashboard:** role-specific outstanding balances, active work, refund obligations, cash sessions, and attendance exceptions.
 2. **Customers / Orders:** search, draft/issue, line details, delivery history, policy, ledger, allocations, receipts, close/reopen.
@@ -488,8 +560,8 @@ Business action → Audit Event
 4. **Payments / Refunds:** collections, approval queue, disbursement evidence, linked receipts.
 5. **Cash Sessions:** own active session, movements, close count; manager all-session view and variance review.
 6. **Service Catalog:** editable catalog, categories, active status, default policies.
-7. **Weekly Schedule:** manager planner and employee own schedule.
-8. **My Attendance:** self clock action, own history, correction request.
+7. **Weekly Schedule:** interactive visual manager planner and employee own published calendar/timetable.
+8. **My Attendance:** self clock action, own planned/actual timeline, history, and guided correction request.
 9. **Attendance Review:** manager exception and correction queue.
 10. **Reports / Administration:** restricted reports, users, settings, backup status, and audit search.
 
@@ -518,6 +590,36 @@ All date-filtered reports state their basis: issuance, completion, posting, or c
 
 Support receipt-sized and A4 CSS print layouts through browser printing, without requiring a printer SDK. Printer widths/margins are configurable and require testing on the actual printer. A preview or print failure never rolls back or duplicates a payment. Reprint the same reference with a **Reprint** label; printing is not financial posting. The exact original meaning of “both” remains an interpretation note, not an invented historical decision.
 
+### 7.4 Visual planning, attendance, and analysis
+
+**Visual shift planner (FR-15 / CHG-01)**
+
+- The primary manager view is a Monday–Sunday timetable/calendar with employee rows or lanes and dated shift blocks; list views remain available for detailed records. Provide previous/next week, Today, employee filters, and clear date/time context in the business timezone.
+- Shift blocks show employee, start/end, template where used, and labeled draft/published/exception states. Make split shifts and overnight continuations visible, including shifts crossing the week boundary. Provide a legend; color is supplementary to labels.
+- Selecting an empty employee/day location starts a short shift form with that context prefilled. Selecting a block opens details and permitted edit/cancel actions. Template generation, preview, and publication are accessible from the planner. All mutations retain overlap checks, explicit publication, and audited reasons. Drag-and-drop is optional; every action must also work through ordinary buttons/forms.
+- Employees see only their own published shifts. On narrow screens provide a readable day agenda or equivalent time-based view with the same detail/actions; do not force a compressed desktop grid.
+
+**Planned versus actual attendance (FR-15 / CHG-01)**
+
+- Show planned shifts and actual work intervals as distinct, labeled timeline tracks for the selected employee/date range. Show open intervals as provisional, approved corrections as corrected with history access, and early/late, unscheduled, or outside-schedule work as review indicators.
+- State planned paid time, closed actual time, outside-schedule time, and actual-minus-planned separately using RULE-29. A missing clock event remains unresolved rather than being filled from the schedule. Manager exception review links to the interval and correction workflow; employees can request their own corrections.
+- Timelines are presentations of independent records. Viewing or changing a plan must never create clock events, alter attendance, open/close a cash session, or authorize payroll deductions.
+
+**Operational charts (FR-17 / CHG-03)**
+
+| Business question | Required visualization | Interpretation |
+| --- | --- | --- |
+| How are collections changing? | Time-series chart of gross receipts, actual refunds, and net collections. | Uses posting dates and the collection report; excludes float, paid-in/out, and safe drops. |
+| Where is work or collection pending? | Labeled bar charts for service delivery states and payment states, shown separately. | Includes completed-but-unpaid orders; shows balance due and refund obligations separately. |
+| Which services account for completed work? | Bar chart of delivered service value by service. | Operational delivered value follows the completion/credit cutoff rules; it is distinct from money received. |
+| How does attendance compare with the plan? | Grouped bars of planned paid and closed actual hours by day/employee, with separate exception indicators. | Open time is provisional and excluded from final actual totals; no payroll inference. |
+| Which cash sessions need review? | Diverging bar chart of counted-minus-expected cash variance by session. | Matches reconciliation records, including forced closures; never mixes noncash receipts into drawer cash. |
+
+Use suitable date/period and role-permitted filters shared with the corresponding reports. Each chart states its metric, units/currency, period, date basis, and a short explanation. Data-point details must be accessible by touch/keyboard, with a table/text equivalent; selecting a point/category opens the matching permitted records with the same filters. Distinguish zero from unavailable/loading/error states. Provide readable legends and empty-state guidance, and keep financial/attendance definitions visible.
+
+Charts must reconcile to the underlying filtered tables/exports and obey historical cutoffs and own-record permissions. Do not silently truncate categories or hide omitted values. Keep assets local for LAN use without internet and provide a readable A4 chart/report presentation with the applied filters. Arabic/RTL, optional English, and narrow-screen use are mandatory.
+
+
 ## 8. Lightweight local-network architecture
 
 ### 8.1 Deployment topology
@@ -540,7 +642,7 @@ Clients access the application through the host's LAN address or local hostname.
 - Laravel monolith, Filament resources/custom pages, Eloquent, server-side policies, and dedicated business action services.
 - Pick mutually compatible maintained Laravel/Filament/PHP versions at implementation time; pin actual versions in dependency lockfiles and installation notes. This specification does not assert a particular latest version.
 - SQLite with foreign keys and local-disk WAL mode where deployment supports it, a configured bounded busy timeout, short transactions, and one host serving all requests.
-- Avoid Redis, Docker, microservices, mandatory Node runtime in production, WebSockets, external auth, and separate frontend hosting for MVP. Build frontend assets once and serve locally.
+- Avoid Redis, Docker, microservices, mandatory Node runtime in production, WebSockets, external auth, and separate frontend hosting for delivery baseline. Build frontend assets once and serve locally.
 - Use synchronous posting for finance/attendance. Use the scheduler for backups/maintenance; no permanent queue worker is required unless a later feature justifies one.
 - Keep custom domain logic out of Filament button callbacks. Filament calls tested actions for posting, cancellation, closure, and attendance corrections.
 - Use server-rendered paginated lists, indexed queries, limited dashboard queries, and on-demand exports. Avoid rapid polling and large eager-loaded histories.
@@ -556,7 +658,7 @@ WAL files are part of live database operation. Do not copy only the main databas
 
 ### 8.4 Security and host operations
 
-- Bind LAN access to the intended private interface; restrict host firewall access to the trusted subnet. Do not expose this MVP directly to the internet.
+- Bind LAN access to the intended private interface; restrict host firewall access to the trusted subnet. Do not expose this delivery baseline directly to the internet.
 - Keep database/backups outside the public web root and restrict filesystem access to the application/backup operator.
 - Use hashed passwords, session expiry, CSRF protection, server-side policies, and login throttling. No secrets in repository or reports; use production environment settings with debug disabled.
 - Use HTTPS on LAN where feasible; document the certificate/trust setup. If a deployment temporarily uses plain HTTP, explicitly document that credentials/data can be observed on that network and restrict access accordingly.
@@ -580,7 +682,7 @@ Back up the consistent database, necessary storage, configuration inventory, and
 | NFR-04 | Reconciliation uses exact amounts with no floating-point drift. | Minor-unit calculations, randomized allocation sums, and reference examples. |
 | NFR-05 | Authorization applies beyond UI controls. | Direct request tests for each restricted action and own-record access. |
 | NFR-06 | Recovery is demonstrated before use. | Isolated restore reproduces financial totals, users, and representative orders/attendance. |
-| NFR-07 | Nontechnical staff can execute principal flows. | Owner walkthrough of order/deposit/completion/collection/session close/self attendance. |
+| NFR-07 | Staff with minimal computer experience can execute principal flows and understand visual planning/analysis. | Owner and representative staff walkthrough of order/deposit/completion/collection/refund/session close/scheduling/self attendance/correction/report interpretation using on-screen guidance; record any assistance, confusion, failures, and follow-up verification. |
 
 If the actual host cannot meet the provisional latency/load target, document measurements and discuss reduced concurrency or a future database migration. Do not silently add a second database/server or claim capacity without testing.
 
@@ -687,13 +789,27 @@ Published schedule 09:00–17:00, planned unpaid break 30 minutes: planned paid 
 
 **Exit:** EX-04 and attendance constraints pass, with original events preserved.
 
-### Phase 6 — Reports, printing, deployment, and recovery
+### Phase 6 — Inventory, purchasing and product sales
 
-- Build role-filtered dashboards, report/export queries, receipt/A4 layouts, backup/status tooling, production setup and restore runbook.
+**Status:** Implemented locally under the approved section 0.4 baseline; AT-59–AT-74 automated evidence is recorded in `docs/evidence/inventory-commerce-verification.json`. Full Phase 7 business/deployment acceptance remains pending.
+
+- Implement the owner-approved rules in section 0.4, preserving the defined permissions, history, money/quantity arithmetic and FR-18–FR-20 boundaries.
+- Build the retail-product and service-material catalogs, stock balances and auditable inventory movements, including material consumption during services under the agreed recording rules.
+- Build supplier purchasing and goods receipt workflows with the approved supplier payment and return rules.
+- Build product sales and supported returns/refunds, integrating stock effects and customer collections with existing financial and cashier-session safeguards.
+- Verify real persisted purchase-to-stock-to-sale and service-material consumption workflows, authorized adjustments/returns, stock and money reconciliation, duplicate submissions and concurrent mutations. Regress the established service, cash, schedule and attendance flows.
+
+**Exit:** Inventory, purchasing and product sales are implemented under the agreed rules, their new acceptance tests pass, and stock/financial effects reconcile without altering protected history. Only then proceed to final Phase 7 acceptance and delivery. No service-only delivery is permitted.
+
+### Phase 7 — Reports, printing, deployment, and recovery
+
+- Complete role-filtered dashboards, reports/exports, receipt/A4 layouts, backup/status tooling, production setup and restore runbook for the complete scope, including Phase 6 inventory, purchasing and product sales. Retain and extend the existing implementation.
+- Complete CHG-01–CHG-03: visual scheduling/attendance, simpler guided existing workflows, and reconciled operational charts (FR-15–FR-17). Review each affected role and daily workflow against section 2.4.
+- Capture AT-51–AT-58 evidence in Arabic/RTL and optional English, on desktop and narrow screens, with real persisted records. Obtain owner acceptance through a walkthrough with representative staff who have minimal computer experience.
 - Execute traceable tests below, race tests using file-backed SQLite, actual-host load measurements, and owner walkthrough.
 - Package the runnable application, lockfiles, migrations, environment example without secrets, setup notes, backup/restore instructions, and test evidence.
 
-**Exit:** All mandatory acceptance tests pass or any business-approved scope change is explicitly documented. Do not call MVP complete with unexplained ledger differences or untested restore.
+**Exit:** All mandatory acceptance tests pass or any business-approved scope change is explicitly documented. CHG-01–CHG-03 remain pending until implementation, AT-51–AT-58 evidence, and the owner/staff usability walkthrough are complete. Do not finalize Phase 7 or deliver while these requirements or the new Phase 6 scope remain unaccepted. Do not call the system complete with unexplained ledger differences or untested restore.
 
 ### Implementation discipline
 
@@ -701,9 +817,10 @@ Use integration tests for domain invariants, authorization, transactions, and co
 
 Deliver a short decision log listing actual dependency versions, OS/server choice, printing interpretation, currency, transaction implementation, backup mechanism, and measured host limits. Preserve project `sources/` as read-only reference material.
 
-## 12. Traceable MVP acceptance tests
 
-All tests are mandatory for this baseline. “Authorized” means the server grants the corresponding permission, not merely that a button is shown. Use persisted file-backed SQLite for concurrency/durability scenarios. Record pass/fail, evidence, build revision, tester, and date in an implementation test-results file.
+## 12. Traceable delivery acceptance tests
+
+All defined tests are mandatory for this baseline. AT-01–AT-58 cover the established scope. Phase 6 acceptance scenarios AT-59–AT-74 are defined below and are mandatory for delivery; AT-01–AT-58 alone do not cover FR-18–FR-20. “Authorized” means the server grants the corresponding permission, not merely that a button is shown. Use persisted file-backed SQLite for concurrency/durability scenarios. Record pass/fail, evidence, build revision, tester, and date in an implementation test-results file.
 
 | Test ID | Requirement / rules | Given / When / Then |
 | --- | --- | --- |
@@ -757,6 +874,37 @@ All tests are mandatory for this baseline. “Authorized” means the server gra
 | AT-48 | FR-11/13; RULE-02 | Given overnight/DST-adjacent records, then UTC storage and business-local dates produce correct durations/filters; ambiguous/nonexistent local schedule times require resolution rather than silent shifting. |
 | AT-49 | FR-11; RULE-03 | Given report cutoff before a later refund, then historical collections omit later refund and current report includes it; export equals screen filters/totals and neutralizes formula-like customer text. |
 | AT-50 | FR-05/07; RULE-08/09 | Given credit reducing charge below deposit threshold, then effective threshold is capped at charge; a policy change/addition records revision/approval and cannot rewrite earlier receipts. |
+| AT-51 | FR-09/15; RULE-25/26 | Given draft, published, split, and overnight shifts crossing a week boundary, when a manager uses the weekly timetable, then blocks show the correct employee/date/times/status; adding/editing/canceling, template preview, overlap resolution, and explicit publication work from the planner and persist audited records. |
+| AT-52 | FR-01/15; RULE-01/25 | Given different employees and unpublished shifts, when each opens their own calendar on desktop/narrow screens, then only their published shifts appear with readable time context; direct requests still deny coworker and draft access. |
+| AT-53 | FR-10/15; RULE-27–31 | Given EX-04 plus open, unscheduled, and approved corrected intervals, when viewing planned/actual timelines, then independent tracks, provisional/corrected labels, exception indicators, and duration totals match records; plan changes and timeline interactions do not fabricate attendance or alter cash sessions. |
+| AT-54 | FR-16; NFR-07 | Given existing daily workflows and staff with minimal computer experience, when completing order/service selection, collection/refund, cash opening/closing, shift planning, self attendance/corrections, and report interpretation, then suitable selectors replace avoidable typing, visible guidance explains steps, and users complete permitted tasks; record assistance/confusion and resolve acceptance issues before owner sign-off. |
+| AT-55 | FR-16; FR-01/06/08/10 | Given a guided complex task, when moving Back/Next, failing validation, reviewing, confirming, or retrying submission, then entered values remain available, errors explain a recovery action, the effect is clear before confirmation, and one authorized persisted operation produces a clear success/next step without duplicate posting. |
+| AT-56 | FR-15/16/17; NFR-01/07 | Given Arabic/default and optional English on desktop/narrow screens, when operating schedules, guidance/info icons, and charts by pointer, touch, or keyboard, then labels/help/focus/RTL and legends are usable; essential instructions do not depend on hover/color, equivalent chart data is readable, and assets work without internet. |
+| AT-57 | FR-11/17; RULE-02/11/22/29 | Given collections/refunds, unpaid completed work, delivered values, attendance exceptions, and cash variance, when filtering each required chart and opening its records, then chart values, tables, exports, and drill-through filters agree; units/date basis are explicit and amounts owed, refunds, service value, and drawer cash remain distinct. |
+| AT-58 | FR-11/17; FR-01; RULE-03 | Given an empty period, a cutoff before a later refund, restricted records, and report load failure, when viewing charts or printing A4 reports, then zero/empty/error states are distinct, cutoff and permissions are enforced, and readable print output shows the same values and applied filters. |
+
+### Phase 6 acceptance criteria — owner-approved baseline
+
+| ID | Required acceptance |
+| --- | --- |
+| AT-59 | Maintain/retire retail, material and dual-use items; quantities use immutable stock units and exact three-decimal input. Preserve snapshots on catalog edits. |
+| AT-60 | Create multi-item purchases without changing cash or stock; accept bounded partial receipts and preserve original supplier/item/unit/price snapshots. |
+| AT-61 | Supplier partial payments and returns reconcile to received-goods obligation. Goods receipt/return never fabricates payment. Actual supplier refunds link to original payments. |
+| AT-62 | Confirm separate multi-product sales with stock deduction; retain catalog-price snapshots. Named customer for partial/deferred debt. Anonymous checkout atomically collects full payment or rolls back. |
+| AT-63 | Product partial/full collections reject overpayment; cash tender/change and current-session movements reconcile. Noncash requires its configured reference. |
+| AT-64 | Manager-approved partial returns are bounded by original sale quantities and prices; explicit restock/discard; duplicate return does not post again. |
+| AT-65 | Product refunds require original eligible collection, original method and actual current-session funds; repeated/replayed disbursement cannot overrefund. Closed original sessions remain immutable. |
+| AT-66 | Weighted-average stock costs, proportional return costs and complete receipt/return rounding reconcile exactly, including large supported values. |
+| AT-67 | Duplicate requests bind actor/action/payload; changed requests are rejected. Concurrent stock deductions cannot oversell. Failed multi-line sale rolls back all lines/stock/money. |
+| AT-68 | Consumption/waste/unused returns are linked to an eligible service. Employees can act only on assigned services; unused returns are bounded and waste cannot be returned. |
+| AT-69 | Native Arabic multi-item checkout shows the total, uses guided selection/review/Back and saves once. RTL and optional English work at 360/768/1440 pixels. |
+| AT-70 | Insufficient-stock/server rejection preserves item rows, quantities, customer and request key; correcting the input succeeds once. |
+| AT-71 | Role navigation, page access, server mutations, exports and prints enforce the approved matrix. Reviewer is read only; cashier cannot approve stock/product returns; employee cannot purchase/sell. |
+| AT-72 | Stock balances match append-only movements; posted purchases/sales/receipts/returns/settlements and original units cannot be edited/deleted. Existing service/cash history remains protected. |
+| AT-73 | Product/purchase receipts and actual-payment snapshots reprint consistently; Arabic A4/receipt presentation shows quantities, money, tender/change and references. |
+| AT-74 | Period reports separate service/product collections and supplier payments; stock/debt cutoff excludes later returns/payments; CSV reconciles and neutralizes formula-looking item names. |
+
+
 
 ### 12.1 Coverage matrix
 
@@ -768,20 +916,26 @@ All tests are mandatory for this baseline. “Authorized” means the server gra
 | BR-04 Flexible collections | AT-07–AT-16, AT-18, AT-50 |
 | BR-05 Allocations/settlement | AT-11–AT-15, AT-17–AT-25, AT-47, AT-50 |
 | BR-06 Cash sessions | AT-13, AT-16, AT-18, AT-22, AT-23, AT-26–AT-29 |
-| BR-07 Weekly schedules | AT-30, AT-31, AT-38, AT-48 |
-| BR-08 Self attendance | AT-32–AT-38, AT-46, AT-48 |
+| BR-07 Weekly schedules | AT-30, AT-31, AT-38, AT-48, AT-51, AT-52, AT-56 |
+| BR-08 Self attendance | AT-32–AT-38, AT-46, AT-48, AT-53, AT-56 |
 | BR-09 Corrections/audit | AT-06, AT-10, AT-19–AT-24, AT-29, AT-36, AT-37, AT-41 |
-| BR-10 Reports/printing | AT-39, AT-40, AT-49 |
+| BR-10 Reports/printing | AT-39, AT-40, AT-49, AT-56–AT-58 |
 | BR-11 Local architecture | AT-15, AT-28, AT-33, AT-42, AT-43, AT-45, AT-48 |
 | BR-12 Recovery/verification | AT-14, AT-43–AT-45 |
+| BR-13 Ease of use | AT-54–AT-58 |
+| BR-14 Inventory | AT-59–AT-74; local automated evidence in `docs/evidence/inventory-commerce-verification.json`. |
+| BR-15 Purchasing | AT-59–AT-74; local automated evidence in `docs/evidence/inventory-commerce-verification.json`. |
+| BR-16 Product sales | AT-59–AT-74; local automated evidence in `docs/evidence/inventory-commerce-verification.json`. |
 
 ## 13. Definition of done and handoff checklist
 
-The MVP is ready when:
+The complete system is ready for delivery when:
 
 - All confirmed decisions and functional requirements are implemented under this baseline or documented owner-approved changes.
-- Tests AT-01 through AT-50 have evidence; arithmetic, concurrency, access control, cash closure, and restore checks pass.
-- Owner walkthrough demonstrates new dynamic service, deposit, completion, later collection in a different session, cancellation/refund, cash reconciliation, weekly scheduling, self clock events, and approved attendance correction.
+- Phase 6 inventory, purchasing and product sales are implemented and accepted; Phase 7 final acceptance, deployment and recovery are complete.
+- Tests AT-01 through AT-58 and all new Phase 6 acceptance tests have evidence; arithmetic, concurrency, access control, cash closure, and restore checks pass.
+- CHG-01–CHG-03 are implemented and accepted; representative staff demonstrate the daily workflows and interpret schedules/charts with on-screen guidance, with recorded usability issues resolved.
+- Owner walkthrough demonstrates purchasing, receiving stock, product sales, service-material consumption and supported stock/financial corrections, as well as new dynamic service, deposit, completion, later collection in a different session, cancellation/refund, cash reconciliation, weekly scheduling, self clock events, and approved attendance correction.
 - Production configuration has no default passwords/debug exposure; SQLite/storage/backups are outside web root; startup and LAN access are documented.
 - Actual currency, printer layout interpretation, OS/server, compatible dependency versions, and measured host capacity are recorded.
 - A consistent backup is restored successfully into an isolated copy and the operational runbook is delivered.
@@ -789,8 +943,8 @@ The MVP is ready when:
 
 ### Suggested instruction when giving this file to Codex
 
-> Implement Cyber Queen Management System using this document as the self-contained BRD/PRD baseline. Preserve all confirmed decisions and implement the specified defaults. Build a single lightweight Laravel Filament application using local SQLite, with dynamic service orders, flexible before/after/deposit/partial payments and allocations, separate cashier cash sessions, weekly schedules, and employee self clock-in/out. Follow the phased plan, enforce invariants server-side and in database constraints where applicable, and capture evidence against AT-01 through AT-50. Keep synchronized project reference files read-only. Record any proposed business deviation before implementing it; choose routine technical details autonomously. Deliver runnable code, installation and recovery instructions, and test results.
+> Implement Cyber Queen Management System using this document as the self-contained BRD/PRD baseline. Preserve all confirmed decisions and implement the specified defaults. Build a single lightweight Laravel Filament application using local SQLite, with dynamic service orders, flexible before/after/deposit/partial payments and allocations, separate cashier cash sessions, weekly schedules, employee self clock-in/out, and mandatory inventory, purchasing and product sales in Phase 6. Apply the approved section 0.4 business decisions and AT-59–AT-74 acceptance criteria; final reports, deployment and acceptance are Phase 7. Do not deliver a service-only build. Follow the phased plan, enforce invariants server-side and in database constraints where applicable, and capture evidence against AT-01 through AT-58 and the new Phase 6 acceptance tests. Keep synchronized project reference files read-only. Record any proposed business deviation before implementing it; choose routine technical details autonomously. Deliver runnable code, installation and recovery instructions, and test results.
 
 ---
 
-**End of specification.** This Markdown file is intended to stand alone; no earlier chat response is required to understand or implement its baseline.
+**End of specification.** This Markdown file records the established rules and the approved expanded delivery scope. Phase 6 business rules are owner-approved in section 0.4 and acceptance criteria are AT-59–AT-74. Implementation evidence is recorded separately; full Phase 7 owner/staff/deployment acceptance is still required.

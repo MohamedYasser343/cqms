@@ -1,0 +1,331 @@
+{
+  "executed": "2026-10-11",
+  "scope": "Actual step forms for every multi-step operational workflow; one task group visible, numbered progress, Next/Back, current-step validation, preserved values and final confirmation",
+  "headed": true,
+  "display": ":0",
+  "environment": "PHP 8.4.26; Playwright 1.64.0; Chromium on X Server; isolated persisted SQLite; no mocked business endpoints",
+  "source": {
+    "base_commit": "5ccfbdb26290323b7b6553e46bf9f93b619e7519",
+    "uncommitted_changes": true,
+    "final_source_sha256": "b2e0c293d1f5fb3efeb68cecbc2ecc6bfcd7a756de74aab2ce711e86dbd16b02",
+    "fingerprint_scope": "Sorted paths and contents in app/public/resources/lang/tests/config/scripts/routes, dependency manifests/locks, Playwright and PHPUnit configs; excludes documents/evidence"
+  },
+  "stats": {
+    "startTime": "2026-10-11T08:35:56.165Z",
+    "duration": 581184.783,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "AT-01 and AT-02 server authorization and own-record restrictions",
+      "file": "acceptance.spec.js",
+      "status": "expected",
+      "milliseconds": 13568
+    },
+    {
+      "title": "AT-03 AT-04 dynamic service UI, duplicate rejection and issued snapshots",
+      "file": "acceptance.spec.js",
+      "status": "expected",
+      "milliseconds": 11721
+    },
+    {
+      "title": "AT-05 AT-06 anonymous atomic checkout and price override authorization",
+      "file": "acceptance.spec.js",
+      "status": "expected",
+      "milliseconds": 12335
+    },
+    {
+      "title": "AT-07 AT-08 AT-09 AT-10 before, after and rounded deposit gates",
+      "file": "acceptance.spec.js",
+      "status": "expected",
+      "milliseconds": 14181
+    },
+    {
+      "title": "AT-11 AT-12 AT-14 atomic allocations, overpayment and request replay",
+      "file": "acceptance.spec.js",
+      "status": "expected",
+      "milliseconds": 9070
+    },
+    {
+      "title": "AT-16 cash requires session while noncash remains independent",
+      "file": "acceptance.spec.js",
+      "status": "expected",
+      "milliseconds": 9363
+    },
+    {
+      "title": "AT-19 AT-20 AT-21 AT-22 AT-23 real cancellation and refund with drawer funding",
+      "file": "acceptance.spec.js",
+      "status": "expected",
+      "milliseconds": 22840
+    },
+    {
+      "title": "AR-01 AR-02 UX-01 UX-02 UX-03 Arabic-first full customer workflow with normal amounts",
+      "file": "arabic.spec.js",
+      "status": "expected",
+      "milliseconds": 27484
+    },
+    {
+      "title": "AR-02 UX-04 mobile Arabic attendance and locally hosted fonts",
+      "file": "arabic.spec.js",
+      "status": "expected",
+      "milliseconds": 11433
+    },
+    {
+      "title": "AT-45 actual-host headed five-user load at 10000 orders 30000 lines 20000 payments",
+      "file": "capacity.spec.js",
+      "status": "expected",
+      "milliseconds": 18188
+    },
+    {
+      "title": "AT-22 old cash receipt is refunded in a new drawer without rewriting closed history",
+      "file": "extended.spec.js",
+      "status": "expected",
+      "milliseconds": 9382
+    },
+    {
+      "title": "AT-34 AT-38 attendance across midnight and schedule edits leave an open cash session intact",
+      "file": "extended.spec.js",
+      "status": "expected",
+      "milliseconds": 10303
+    },
+    {
+      "title": "AT-46 deactivation prevents login while managers resolve abandoned records with reasons",
+      "file": "extended.spec.js",
+      "status": "expected",
+      "milliseconds": 14531
+    },
+    {
+      "title": "AT-48 native DST validation rejects skipped time and requires an offset for repeated time",
+      "file": "extended.spec.js",
+      "status": "expected",
+      "milliseconds": 10817
+    },
+    {
+      "title": "AT-43 failures during refund and session close leave no partial reconciliation",
+      "file": "extended.spec.js",
+      "status": "expected",
+      "milliseconds": 9514
+    },
+    {
+      "title": "AT-39 AR-01 reviewer search, cutoff balances and report breakdowns preserve read-only access",
+      "file": "extended.spec.js",
+      "status": "expected",
+      "milliseconds": 14027
+    },
+    {
+      "title": "AT-05 AT-47 anonymous complimentary checkout creates no receipt and requires contact before later debt",
+      "file": "extended.spec.js",
+      "status": "expected",
+      "milliseconds": 8834
+    },
+    {
+      "title": "AT-15 separate PHP connections serialize competing payments",
+      "file": "invariants.spec.js",
+      "status": "expected",
+      "milliseconds": 9549
+    },
+    {
+      "title": "AT-26 AT-28 AT-29 session uniqueness and cash-post/close race",
+      "file": "invariants.spec.js",
+      "status": "expected",
+      "milliseconds": 12855
+    },
+    {
+      "title": "AT-33 parallel self clock-in creates one open interval",
+      "file": "invariants.spec.js",
+      "status": "expected",
+      "milliseconds": 9523
+    },
+    {
+      "title": "AT-41 AT-43 protected history and injected write failure fully roll back",
+      "file": "invariants.spec.js",
+      "status": "expected",
+      "milliseconds": 10063
+    },
+    {
+      "title": "AT-24 AT-25 AT-47 AT-50 error return, explicit closure, zero charge and order revision",
+      "file": "operations.spec.js",
+      "status": "expected",
+      "milliseconds": 10891
+    },
+    {
+      "title": "AT-21 concurrent refund approvals reserve only available receipt funds",
+      "file": "operations.spec.js",
+      "status": "expected",
+      "milliseconds": 10084
+    },
+    {
+      "title": "AT-13 AT-27 EX-03 exact drawer reconciliation and variance explanation",
+      "file": "operations.spec.js",
+      "status": "expected",
+      "milliseconds": 10930
+    },
+    {
+      "title": "AT-35 EX-04 report planned 450, actual 520 and outside 70 minutes",
+      "file": "operations.spec.js",
+      "status": "expected",
+      "milliseconds": 9009
+    },
+    {
+      "title": "AT-39 AT-40 AT-49 reports, cutoff, safe export and repeatable print layouts",
+      "file": "operations.spec.js",
+      "status": "expected",
+      "milliseconds": 10400
+    },
+    {
+      "title": "AT-42 main workflow and assets operate with external network blocked",
+      "file": "operations.spec.js",
+      "status": "expected",
+      "milliseconds": 10047
+    },
+    {
+      "title": "AT-44 consistent online snapshot restores into isolated deployment and permits login",
+      "file": "operations.spec.js",
+      "status": "expected",
+      "milliseconds": 16016
+    },
+    {
+      "title": "AT-30 AT-31 weekly template generation, explicit publication and overlaps",
+      "file": "staffing.spec.js",
+      "status": "expected",
+      "milliseconds": 17550
+    },
+    {
+      "title": "AT-32 AT-33 AT-34 AT-36 AT-37 AT-38 self clocks and approved correction preserve original events",
+      "file": "staffing.spec.js",
+      "status": "expected",
+      "milliseconds": 18762
+    },
+    {
+      "title": "AT-55 step form keeps multi-service order values through Back and server rejection in mobile Arabic",
+      "file": "step-workflows.spec.js",
+      "status": "expected",
+      "milliseconds": 11603
+    },
+    {
+      "title": "AT-55 payment steps validate the current task and preserve evidence before one posting",
+      "file": "step-workflows.spec.js",
+      "status": "expected",
+      "milliseconds": 13501
+    },
+    {
+      "title": "AT-55 every guided operation renders step controls and native account and shift creation follows them",
+      "file": "step-workflows.spec.js",
+      "status": "expected",
+      "milliseconds": 15203
+    },
+    {
+      "title": "AT-51 AT-52 AT-55 Arabic calendar edits, publication, overlap recovery and overnight continuity",
+      "file": "visual-management.spec.js",
+      "status": "expected",
+      "milliseconds": 23089
+    },
+    {
+      "title": "AT-53 AT-56 timeline reconciles EX-04, approved corrections and provisional open work",
+      "file": "visual-management.spec.js",
+      "status": "expected",
+      "milliseconds": 23774
+    },
+    {
+      "title": "AT-54 AT-55 guided payment review retains fields, records once and simplifies choices",
+      "file": "visual-management.spec.js",
+      "status": "expected",
+      "milliseconds": 15077
+    },
+    {
+      "title": "AT-57 AT-58 charts reconcile receipts, refunds, service value and cash variance with drill-through",
+      "file": "visual-management.spec.js",
+      "status": "expected",
+      "milliseconds": 29010
+    },
+    {
+      "title": "AT-56 AT-58 empty charts, local assets and real report read failure recover without invented zeroes",
+      "file": "visual-management.spec.js",
+      "status": "expected",
+      "milliseconds": 11716
+    },
+    {
+      "title": "AT-18 real deposit across sessions, completion, final collection and closure",
+      "file": "workflows.spec.js",
+      "status": "expected",
+      "milliseconds": 31010
+    },
+    {
+      "title": "all role-visible operational pages render without server errors",
+      "file": "workflows.spec.js",
+      "status": "expected",
+      "milliseconds": 12775
+    }
+  ],
+  "phpunit": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 11,
+    "passed": 11,
+    "assertions": 240,
+    "duration_ms": 2006
+  },
+  "formatting": "Pint and git diff --check passed",
+  "capacity": {
+    "date": "2026-10-11",
+    "dataset": {
+      "orders": 10000,
+      "lines": 30000,
+      "payments": 20000
+    },
+    "browserUsers": 5,
+    "server": "PHP development server, 5 workers, opcode cache, SQLite WAL",
+    "host": "local validation host",
+    "targetMilliseconds": 2000,
+    "targetEnforced": true,
+    "targetAchieved": true,
+    "samples": [
+      {
+        "role": "admin",
+        "route": "/admin/orders",
+        "milliseconds": 1276,
+        "status": 200
+      },
+      {
+        "role": "manager",
+        "route": "/admin/orders",
+        "milliseconds": 1273,
+        "status": 200
+      },
+      {
+        "role": "cashier",
+        "route": "/admin/orders",
+        "milliseconds": 1295,
+        "status": 200
+      },
+      {
+        "role": "cashier2",
+        "route": "/admin/orders",
+        "milliseconds": 1285,
+        "status": 200
+      },
+      {
+        "role": "reviewer",
+        "route": "/admin/reports",
+        "milliseconds": 1744,
+        "status": 200
+      },
+      {
+        "role": "admin",
+        "route": "payment posting",
+        "milliseconds": 92,
+        "status": 200
+      }
+    ]
+  },
+  "screenshots": [
+    "arabic-order-steps.png",
+    "arabic-order-step-recovery.png",
+    "english-order-steps.png"
+  ],
+  "native_step_tests": "step-workflows.spec.js uses raw locators and visible Next/Back/Review/Confirm actions for multi-service draft error recovery, payments, account creation and shift templates. Existing business helpers navigate visible progress buttons before editing a field; server invariants unchanged.",
+  "phase6_closure": "Owner/representative inexperienced-staff usability walkthrough/sign-off remains pending (AT-54)."
+}

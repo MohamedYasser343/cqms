@@ -16,10 +16,10 @@ final class Administration
         validator($data, ['organization' => 'required|string|max:120', 'currency' => 'required|regex:/^[A-Z]{3}$/', 'precision' => 'required|integer|min:0|max:3', 'timezone' => 'required|timezone', 'receipt_width' => 'required|integer|min:58|max:100'])->validate();
 
         return WriteTransaction::run(function () use ($data) {
-            if (DB::table('payments')->exists() || DB::table('orders')->whereNotNull('issued_at')->exists()) {
+            if (DB::table('payments')->exists() || DB::table('orders')->whereNotNull('issued_at')->exists() || DB::table('stock_items')->exists()) {
                 foreach (['currency', 'precision'] as $key) {
                     if ((string) $data[$key] !== DB::table('settings')->where('key', $key)->value('value')) {
-                        throw ValidationException::withMessages(['currency' => __('Currency and precision are locked after the first order is issued.')]);
+                        throw ValidationException::withMessages(['currency' => __(DB::table('stock_items')->exists() ? 'Currency and precision are locked after stock pricing or an issued order.' : 'Currency and precision are locked after the first order is issued.')]);
                     }
                 }
             }foreach (['organization', 'currency', 'precision', 'timezone', 'receipt_width'] as $key) {
@@ -80,7 +80,11 @@ final class Administration
             }if ($id && $table === 'drawers' && ! $data['active'] && DB::table('cash_sessions')->where('drawer_id', $id)->whereNull('closed_at')->exists()) {
                 throw ValidationException::withMessages(['active' => __('Close the drawer session before deactivation.')]);
             }if ($id) {
-                abort_unless(DB::table($table)->find($id), 404);
+                $existing = DB::table($table)->find($id);
+                abort_unless($existing, 404);
+                if ($table === 'payment_methods' && $existing->kind !== $data['kind'] && (DB::table('payments')->where('method_id', $id)->exists() || DB::table('refunds')->where('method_id', $id)->exists() || DB::table('commerce_settlements')->where('method_id', $id)->exists())) {
+                    throw ValidationException::withMessages(['kind' => __('Payment method kind is locked after the first posting.')]);
+                }
                 DB::table($table)->where('id', $id)->update($row);
             } else {
                 $id = DB::table($table)->insertGetId($row);

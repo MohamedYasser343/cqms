@@ -1,0 +1,107 @@
+{
+  "executed": "2026-10-11",
+  "headed": true,
+  "display": ":0",
+  "scope": [
+    "Consistent native-select arrow inset and text clearance in RTL/LTR",
+    "Help icon/heading positions remain stable when details expand, with the explanation below the title",
+    "Localized inline validation for required/select/email/url/range/length constraints, accessible field links, input correction clears errors",
+    "Preserved Back/Next/retry semantics and one authorized posting"
+  ],
+  "source": {
+    "base_commit": "5ccfbdb26290323b7b6553e46bf9f93b619e7519",
+    "uncommitted_changes": true,
+    "final_source_sha256": "f66280ec4ff2b997a523711219ba571ab4ba1e9697cf930045f6711c873ee627",
+    "fingerprint_scope": "Sorted paths and contents in app/public/resources/lang/tests/config/scripts/routes, dependency manifests/locks, Playwright and PHPUnit configs; excludes documents/evidence"
+  },
+  "focused_passed": 11,
+  "cases": [
+    {
+      "title": "shared dropdown spacing and stable help panels on desktop and mobile ar",
+      "file": "component-layout.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "shared dropdown spacing and stable help panels on desktop and mobile en",
+      "file": "component-layout.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-55 step form keeps multi-service order values through Back and server rejection in mobile Arabic",
+      "file": "step-workflows.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-55 payment steps validate the current task and preserve evidence before one posting",
+      "file": "step-workflows.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-55 every guided operation renders step controls and native account and shift creation follows them",
+      "file": "step-workflows.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-51 AT-52 AT-55 Arabic calendar edits, publication, overlap recovery and overnight continuity",
+      "file": "visual-management.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-53 AT-56 timeline reconciles EX-04, approved corrections and provisional open work",
+      "file": "visual-management.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-54 AT-55 guided payment review retains fields, records once and simplifies choices",
+      "file": "visual-management.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-57 AT-58 charts reconcile receipts, refunds, service value and cash variance with drill-through",
+      "file": "visual-management.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "AT-56 AT-58 empty charts, local assets and real report read failure recover without invented zeroes",
+      "file": "visual-management.spec.js",
+      "status": "expected"
+    },
+    {
+      "title": "Arabic field errors explain required and email inputs, clear after edits and never post before confirmation",
+      "file": "component-layout.spec.js",
+      "status": "expected"
+    }
+  ],
+  "initial_run": {
+    "stats": {
+      "startTime": "2026-10-11T09:13:36.138Z",
+      "duration": 246108.451,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "failure": "New test used the wrong Arabic account-name label; corrected to the existing translation. Application assertions and the other 10 tests passed."
+  },
+  "corrected_validation_rerun": {
+    "stats": {
+      "startTime": "2026-10-11T09:18:58.109Z",
+      "duration": 21528.451999999997,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "added_checks": "Password minimum length and receipt-width minimum/maximum errors in Arabic."
+  },
+  "viewports": [
+    "888x710",
+    "390x844"
+  ],
+  "languages": [
+    "Arabic RTL",
+    "English LTR"
+  ],
+  "database": "Real isolated persisted SQLite; no business endpoint mocks",
+  "phase6_closure": "Owner and representative staff usability acceptance still pending."
+}

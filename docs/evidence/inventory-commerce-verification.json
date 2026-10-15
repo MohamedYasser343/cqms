@@ -1,0 +1,808 @@
+{
+  "date": "2026-10-14T06:03:14.450987+03:00",
+  "scope": "Phase 6 inventory, purchasing, product sales and manual service materials under owner-approved BRD section 0.4",
+  "acceptance_ids": "AT-59–AT-74; regression AT-01–AT-58",
+  "source": {
+    "base_commit": "5ccfbdb26290323b7b6553e46bf9f93b619e7519",
+    "branch": "main",
+    "uncommitted": true,
+    "fingerprint_sha256": "a20c891c0b63a1b8238ef1dc6c49af8cb2488501ac0f0e115a8a9378c155999a",
+    "files": {
+      "app/Domain/Access.php": "bfb3334e8e5a5d580c8e444e92d1066b7b32302a263d39b7e8f92e6f56d2ddf2",
+      "app/Domain/Administration.php": "50d30e3c2d6da1dd0f1f5c6d2ffb5846373edc05d001fadcf8ed93e79e6d6fae",
+      "app/Domain/CommerceAction.php": "351f993a652378a111fceeac9fd355338dde19d58d295191613111aabb7f5dd9",
+      "app/Domain/CommerceReporting.php": "1c6e576bee1486445ab4d1ac6e5e6f35b4f3be60261c22554d474e691998f00c",
+      "app/Domain/CommerceSettlement.php": "86244e1bef1c2f1fd2bf66a1259fa21182fbe0eeb5a25f7ed4213e4a35aa18fd",
+      "app/Domain/CommerceWorkspace.php": "94350b8b010869af7c45251cc64272e0f2b1749d05d86229f862aca92904bbe5",
+      "app/Domain/Corrections.php": "ea50c416c4898f5f52a23ebd456a3cdaae78a163d55599d157b482e1be2cf110",
+      "app/Domain/Inventory.php": "1dfb445b5fe5c26f9065718cbfb9971cbe04b1cdb672fcdba9680f28c8702119",
+      "app/Domain/Ledger.php": "4eeb9b185dce807a91cfe7be0bc366a54df3137a4670302c4c00b2689db5a022",
+      "app/Domain/LocalTime.php": "a7ec1eca66738968ad4a4e05d85629cb869b7bb6acad2f63d7408a56284665ce",
+      "app/Domain/Money.php": "ee5ae0102745304e87a703727c020e5b8a4299a1f02c487b2813997a57391eb2",
+      "app/Domain/Operations.php": "ce8d324192005b683d87e91f60850dca21fff4a781c565939ae58d5c295ad9b7",
+      "app/Domain/ProductSales.php": "7d246c6780af83242754aa6f3abe834ca1184c851b1db0f031f757626b7ee501",
+      "app/Domain/Purchasing.php": "c32bc700a749525880355f1bb2a4b1f55fd37b7b85b58668f0e943b70c676a8d",
+      "app/Domain/Recovery.php": "63826361351c1f0c34a366e6a73f3b004741a08a693ca801d7016971e40789e1",
+      "app/Domain/Reporting.php": "1d889128ed4d6b481083da8ab814b849912277895ffb603e0c3aee16a82d1a9e",
+      "app/Domain/Staffing.php": "7266b01e8cb845d8625d8a64fab89b682cba0457901cafdd0d60322fc45df339",
+      "app/Domain/VisualPlanning.php": "9e3c2668ef1d636180ba978fc4e36efa63c7fa37bbf32042ad7c8b92294fe80c",
+      "app/Domain/Workspace.php": "44a57f2aeba181236b8039aaa0a3b7829d9cb97d926390a89cb7dc67e4de31fd",
+      "app/Domain/WriteTransaction.php": "1b67d7218fedac3e204abc5f815548b54f7f57fa5c458e6e16859617b6fde740",
+      "app/Filament/Pages/Administration.php": "cf54c62fea6f83e0fab8371fba094ea197429652e7aaa106d4425957995ff85f",
+      "app/Filament/Pages/AttendanceReview.php": "502a98fe8a7a713d9cdfacc1e6f33c9c14405f631281aa29138e07f704bf1584",
+      "app/Filament/Pages/AuditTrail.php": "1ccec1e07f532ecf5dcf4a538701c4f12778007994c36da2978d54d9a7bfae36",
+      "app/Filament/Pages/CashSessions.php": "6cda1ee7e6297bfe90861d500371fa20db3ec8821e8635948ea22e0c5c4d2b7c",
+      "app/Filament/Pages/Inventory.php": "e9f658c1265ce566295e7af2d12b2efa0e1bd5785018201e68bbe394b54596aa",
+      "app/Filament/Pages/MyAttendance.php": "d7e0c89dcc478d38e99b242d2ee1ab11cd1210af650c088d39f97ff5ffc071e3",
+      "app/Filament/Pages/MyWork.php": "99b6f68d26b5c71676d6074098929da4af5ddf7da0d9ca43c467cbcb2a8c93c4",
+      "app/Filament/Pages/Orders.php": "cd647d7eab4b9bfc3cdafadc55297411025924fc2c506a962d42466fc1a2869d",
+      "app/Filament/Pages/Overview.php": "c7e27c88e6678b54d6b1126a76a1d619f84b250d3733b633cf9e37e677468ae3",
+      "app/Filament/Pages/ProductSales.php": "266605784e338031d95307791d33dcd7230149e6fe10f86eb7c450f8f54daa06",
+      "app/Filament/Pages/Purchasing.php": "e11ed2a5597b73fa731890c1907d28c4d15697728a1587ef184826a0f19e8082",
+      "app/Filament/Pages/Reports.php": "e36eaa21315c70d7956a38d16f93d405c99e2bfa5d64268bf17ec8262a9f7aaa",
+      "app/Filament/Pages/ServiceCatalog.php": "b4f0a9fabb002d52375689c952e705e96763f08c9006e769e057af1950e2d917",
+      "app/Filament/Pages/WeeklySchedule.php": "00dcbf5b36acad6a05ee12efefd30c2a64c6def876719b9999c5aca7a712f082",
+      "app/Http/Controllers/ActionController.php": "45781c18886ce6edf0cbd590869480e45fe49d7009b24c50841883b15b340492",
+      "app/Http/Controllers/CommercePrintController.php": "dc07731161c4eaf3de82b52c0346905077d3d0aa9cf72a817da3ec7bf50dc243",
+      "app/Http/Controllers/Controller.php": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1",
+      "app/Http/Controllers/PrintController.php": "1cf0d63bcca8ac73f80629c67b15d90c1bcdd2793ebe6dd98c147e7fdfbed432",
+      "app/Http/Middleware/ActiveUser.php": "e8f9a155be28f4c341bcbbd439f492cbc1287c7c1be86ff2916739a73bcc4fac",
+      "app/Http/Middleware/SetLocale.php": "3adeca6dc4ff5f64fac3b738afff29bd17ebe3f79a640773ce7decb416e82897",
+      "app/Models/User.php": "d0fc0e08eb85e5245bd3ba1a45967078fa6a1082f1b6eb4a248f8d933cdd10d9",
+      "app/Providers/AppServiceProvider.php": "3ab45eab2923863813e136d7f433bc3ae696312c9275e1aaa7062539ac5e927d",
+      "app/Providers/Filament/AdminPanelProvider.php": "5f2ef743b78fa453e9e22005dee43d2af1f22c6b18dc456b4f63d610eb2834f3",
+      "composer.lock": "a8e406357e63edacca3013737634ad0dc911aeb4f5654095d8155a8e8d8be331",
+      "config/app.php": "46160adbdcc98ce46a4160ac45af6cd096bbab17a09b4fdbd2dfc35d244774ab",
+      "config/auth.php": "c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f",
+      "config/cache.php": "5030cdf171704e58b96f2cf17f1c6d5921b27d5c63c2cefb730eeb2da49a8240",
+      "config/cqms.php": "d911aa3dd84fc63b13b04130ee9fda6e399652216cab58840eaafd030bc923c4",
+      "config/database.php": "64e46bccf2c9937bf9e5e63008426ba51067b591205923efe9e12b1d6582eb75",
+      "config/filesystems.php": "ba7060d7a23e490c3ce830656f6d24ad3ccf5b868e3293f2a12e411959dc5635",
+      "config/logging.php": "beb1ffd0db910f6f0b4f75214c3d5aa385d692733ece8a450f4c169d2c99ce38",
+      "config/mail.php": "c43ff49a31c5f32ce21eb7159f2a4b3cd2f4074eaed5838d265646dbfedd3474",
+      "config/queue.php": "6101774da7c8b79af46d0028f2b8b31a484c3f7eda10b76e5b27b6093ad364a4",
+      "config/services.php": "b7ee786ea1adbc92db9f229f479431c94503527c47051da3862eb0e4d7db70aa",
+      "config/session.php": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "database/factories/UserFactory.php": "50bdc543f1b09d1a57260be55ad0e1a68aee4b34f63e1109dc94d9bcd3080526",
+      "database/migrations/0001_01_01_000000_create_users_table.php": "10d79883bc08ce46510f9ad8b1830b4d06d586dc56ae2c8bac3b3e491f69a90f",
+      "database/migrations/0001_01_01_000001_create_cache_table.php": "fbb4665e5a977e71df4e74ec75b3c06ca4f17ad0de7138fe9786639189978e77",
+      "database/migrations/0001_01_01_000002_create_jobs_table.php": "df4910687180313a14a3f96a8bddd808ae145ed1b107cd772caf865c0dc2b746",
+      "database/migrations/2026_10_11_000001_create_operations.php": "25dac2c1b7d4a78cbc2df029bcc42397b9a00f0c5f998c86076112c8fd0f63f6",
+      "database/migrations/2026_10_11_000002_harden_history.php": "197e23d6a1dbb9ca2c81398d571260ae6609933ddcd14f9060f6f9ca7358b431",
+      "database/migrations/2026_10_11_025314_add_correction_workflows.php": "eaad3934587c5169c5630e75b23af35613fb7de57b4327539ba5d27dcb654730",
+      "database/migrations/2026_10_11_030219_add_receipt_snapshots.php": "40f2956179d935a9206a2fcb0f679403a434bb84240222c09e529938c594bd26",
+      "database/migrations/2026_10_11_030315_add_reference_sequences.php": "f3851adccf8e872a5de83e0f28f9a8b6c2eb397bbcc21d9da94ae39beb75610e",
+      "database/migrations/2026_10_11_030605_add_line_history_times.php": "0c922a8964bc3eda148917677be6190dc76069c9f72714b18eae6741be352d98",
+      "database/migrations/2026_10_11_031824_add_collection_classification.php": "899dfdfe10d343971dbcd0fb3d63327bce404384407e83bb8cbd35ae893f3954",
+      "database/migrations/2026_10_14_015151_create_inventory_commerce.php": "3dd11eb4b97b1aea59e9992109f325fe6938eb85443e310b6aa9a574fb4ade0c",
+      "database/seeders/DatabaseSeeder.php": "48458ab0043dc0c336a3775e9d5f39d365b29d5cc817cd926d8aa79fd64a672f",
+      "lang/ar.json": "82cc0b9bfd8d9ac101f44bcace9a6a01a0359a72a066b10b463fb244511794f6",
+      "package-lock.json": "ef21393fde45cf5c4f3255d6f72d325d77bd95c546fdc16928f244ded9ccc516",
+      "package.json": "e76b598987abeb9c488a9aaf44f0610677192e242c21bbfd7da8d2b366a6649f",
+      "playwright.config.js": "b582fb3f32fa23847dfb972d20e2d9eb3c8a94dce74bedcfb572a58b1b5a0b0a",
+      "public/cqms.css": "a41b8a21a1c849c26dbe0031a0d70d943f931a2b5f16822e9e0c68799c48b646",
+      "public/cqms.js": "091cdf4354142889819ea56a0bf8470818c31c0ecd7633cbda73c784dd9c50b8",
+      "resources/views/commerce-print.blade.php": "046659650923421b1ae097a7b5ede160804a958dbd631fdb1eba8014ea0661ac",
+      "resources/views/components/bar-chart.blade.php": "e2e00c0d70e23f15280cf12c34488fa70c7032539d8a210372f6c34c0549c5e0",
+      "resources/views/components/commerce-payment.blade.php": "7ba214c2990035264b8b92a3980f7903c3657e965a8d8eb575caf80bc386f36c",
+      "resources/views/components/field.blade.php": "7df76b2a96edc43d67f5a64d3491e8ae5690934fe8b5e46d4c182eaf869b3775",
+      "resources/views/components/help.blade.php": "b32ec9d0e34df6d8800c2059087d74d8bb82b3997843416e7e13bf4271b1ea69",
+      "resources/views/components/language-switch.blade.php": "ff449c760f7bacba20ef125d5345a6a510f025a409904d7992838f806efd90be",
+      "resources/views/components/op.blade.php": "bc421d95d83487a4db99f9b81e362a9ed10d74b07ac9edfea4bbe03feb85a84b",
+      "resources/views/components/select.blade.php": "0c74313d3a95ef764ac655e13d68416227fea34b83d73a33bfc31a93eaa32b20",
+      "resources/views/components/stock-lines.blade.php": "54ee766e56ff92786033056061c65991aff623332e321099cd12a51c7681796b",
+      "resources/views/filament/pages/administration.blade.php": "11f612f11815d234d3db592b3ea3cc90235389fae08adc26976e429bee37b3e4",
+      "resources/views/filament/pages/attendance-timeline.blade.php": "0f28b9ec6b549b887da14bcc22083d5815cd684756e5d10abccf385d0a5fb6c9",
+      "resources/views/filament/pages/calendar.blade.php": "be7a964e3a4027233d975171ace4dc8babfccc3f4096fd1adc8bc4dcf42255e3",
+      "resources/views/filament/pages/commerce-document.blade.php": "fb6ab886f9c2385bb5e9a7a4221edbc305def0333216bcda0a4ef73903777e46",
+      "resources/views/filament/pages/commerce-header.blade.php": "ca77c27983807c241a2f616b117e41fb56f55ba69c65570877f3cc54fe971e36",
+      "resources/views/filament/pages/commerce-report.blade.php": "fd931e7c287e7641cad686d27f27ccfaf07c6ceff65288d62445bef37c416241",
+      "resources/views/filament/pages/inventory.blade.php": "49417ecba976109b30445a1195b92eeedf87874e0341f69c8d4454c82a71cf45",
+      "resources/views/filament/pages/order-detail.blade.php": "6475d8f672b344f8ce1e9031ffacb4360e0ac923b18530a5e25022109395cde6",
+      "resources/views/filament/pages/order-readonly.blade.php": "c8206b7ccd0362e4e5b05a0f952d05befeb380992a5efcaba35f9cbebd51f321",
+      "resources/views/filament/pages/order-table.blade.php": "f7e65cd45304e9769cdb1bb4a9d826abebe587b8267b5b66b942180e3615083e",
+      "resources/views/filament/pages/product-sales.blade.php": "126f05b59ed1c77bc2a629be8f36fcd44ed66d903b3dd5a150d03c4700ab79e2",
+      "resources/views/filament/pages/purchasing.blade.php": "abaa0956fafddbbc90a8bdb91f349b5af557bbc4f1da0d22f2574acc3bf7d4d1",
+      "resources/views/filament/pages/report-charts.blade.php": "8f12e32399ca0ea75e5707fa9bea96f9c12dee17b1f280f3891c651d9d2019af",
+      "resources/views/filament/pages/reports.blade.php": "cd0c95ab4651832338371981d72b1f9cc6c23da849c854ef676e73f149388965",
+      "resources/views/filament/pages/staffing.blade.php": "44d39edd985e50071e54e7adda1a85b99d60468085f3dd7fd7db88786591392e",
+      "resources/views/filament/pages/workspace.blade.php": "80085ec7192a3898aa406d769d71fcfa50dd6cf4078018414db0bb66a03c249d",
+      "resources/views/print.blade.php": "eebfd3f8a3a7456e5942bb0e891e83d62e2321b72a65356662e62b12ab4f6e77",
+      "routes/console.php": "5e055d31a6c0fce3e21fb59b155fc44a0bd7227f6b8e0303fff40c9c1300c60d",
+      "routes/web.php": "6664eab1a71ee9e742bf1c968eac82a9b46e69d593e5987ba7b278cd61d05cdb",
+      "scripts/e2e-server.sh": "b28074e69bc90a68288720e8c6505c0b1e4efcd2f73786b8d33580adff827bbf",
+      "scripts/load-fixtures.py": "fa2feae435534cd7ca0ce8a39e8181e6d18381b4ee74f0c5eb731e7357173da0",
+      "scripts/race-worker.php": "2b25045e8ec1e7caa8f58e8c19defe3d75c40eae1690ea44e0ef3be82bddc9de",
+      "scripts/test-e2e.sh": "fc980f19009345ae55e0db178733f612ec8a700088e70f82e6c147b9054407cd",
+      "tests/Feature/DomainIntegrityTest.php": "05c0606ddacdd45781028d53e11c0a4d957f1a7894cd1db098d01b4bde94abdf",
+      "tests/Feature/InstallationTest.php": "870a2312aab14c043904cc447d3101ae3d61133ef649d1ea682efcdc20da5684",
+      "tests/Feature/InventoryCommerceTest.php": "f638e1cd47cd0ab74eeff29c3e52d2fd5baea9dcc9af181b1c0e115e05c981dd",
+      "tests/Feature/VisualManagementTest.php": "0e529a994bd87f888a4c947878fb904ca77a58d040e2b39a5c94fcc8a5a573c9",
+      "tests/TestCase.php": "c7c209f5579c42647c1f7b2a79ac828e8b54ac62a98442045a6e94fa2c0d0ebc",
+      "tests/e2e/acceptance.spec.js": "1d9f98ce4901f31760d92d24f9269530a4172ae4cd05ca3972009fd88d20e667",
+      "tests/e2e/arabic.spec.js": "a05959d0847a7fb4121c53714849bcc8d270fa70791ff3eacad4423438329b2d",
+      "tests/e2e/capacity.spec.js": "e77734b191e32b0e0e7ee7195355ec94afa9a0d4a86c2019c2207222aaebc6ba",
+      "tests/e2e/component-layout.spec.js": "82d7046d1f08b1f54973622c9917c482c02e02284d828820569db066c2dc9a17",
+      "tests/e2e/extended.spec.js": "6b3f2cd65ed3a8d03b410d3ccc1b7a222c9523226500b9a57d73cb5d00a84e89",
+      "tests/e2e/helpers.js": "a73a1471a1d26f5a1ecfcd4923d5f8cd1e61c5a7b3ce288a087d4526032ac773",
+      "tests/e2e/invariants.spec.js": "ab5ec8c44a356ca4af230a6cd5bddfcca76e39b05e0901242b9afb2b440016ef",
+      "tests/e2e/inventory-commerce.spec.js": "4eb56baac3f8095210bd8de14fb7115343a5b1f7c6c8698fbff326d46d035051",
+      "tests/e2e/operations.spec.js": "037a5e7a9b7411b1a3f91cc356aca58d32e367071563458a438f60518da12cf7",
+      "tests/e2e/staffing.spec.js": "9951b4871dab56053c133917eefd67d40b9f6a67dec6ac359a714ce29e262654",
+      "tests/e2e/step-workflows.spec.js": "70d8c4d08f1276a2b52817c6f30ef89b29b7df81fd914e8e7163a64d2a2fb49c",
+      "tests/e2e/visual-management.spec.js": "eb904923d2837508df7249c48bf94508b569cb44d111c3171e669f0fc50b3a7e",
+      "tests/e2e/workflows.spec.js": "9ea43ced48805ced6a3675613bed32894c1477ea8f495cab56de8a634831ead5"
+    }
+  },
+  "stack": {
+    "php": "8.4.26",
+    "laravel": "13.35.0",
+    "filament": "5.10.1",
+    "playwright": "1.64.0"
+  },
+  "e2e": {
+    "command": "env -u DISPLAY -u WAYLAND_DISPLAY bash scripts/test-e2e.sh",
+    "display": "Xvfb with Chromium forced onto X11",
+    "stats": {
+      "startTime": "2026-10-14T02:45:04.407Z",
+      "duration": 796414.122,
+      "expected": 50,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "file": "acceptance.spec.js",
+        "title": "AT-01 and AT-02 server authorization and own-record restrictions",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 13989
+          }
+        ]
+      },
+      {
+        "file": "acceptance.spec.js",
+        "title": "AT-03 AT-04 dynamic service UI, duplicate rejection and issued snapshots",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 11755
+          }
+        ]
+      },
+      {
+        "file": "acceptance.spec.js",
+        "title": "AT-05 AT-06 anonymous atomic checkout and price override authorization",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 12417
+          }
+        ]
+      },
+      {
+        "file": "acceptance.spec.js",
+        "title": "AT-07 AT-08 AT-09 AT-10 before, after and rounded deposit gates",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 14289
+          }
+        ]
+      },
+      {
+        "file": "acceptance.spec.js",
+        "title": "AT-11 AT-12 AT-14 atomic allocations, overpayment and request replay",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10019
+          }
+        ]
+      },
+      {
+        "file": "acceptance.spec.js",
+        "title": "AT-16 cash requires session while noncash remains independent",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 9764
+          }
+        ]
+      },
+      {
+        "file": "acceptance.spec.js",
+        "title": "AT-19 AT-20 AT-21 AT-22 AT-23 real cancellation and refund with drawer funding",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 24565
+          }
+        ]
+      },
+      {
+        "file": "arabic.spec.js",
+        "title": "AR-01 AR-02 UX-01 UX-02 UX-03 Arabic-first full customer workflow with normal amounts",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 30447
+          }
+        ]
+      },
+      {
+        "file": "arabic.spec.js",
+        "title": "AR-02 UX-04 mobile Arabic attendance and locally hosted fonts",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 11573
+          }
+        ]
+      },
+      {
+        "file": "capacity.spec.js",
+        "title": "AT-45 actual-host headed five-user load at 10000 orders 30000 lines 20000 payments",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 17976
+          }
+        ]
+      },
+      {
+        "file": "component-layout.spec.js",
+        "title": "shared dropdown spacing and stable help panels on desktop and mobile ar",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 13591
+          }
+        ]
+      },
+      {
+        "file": "component-layout.spec.js",
+        "title": "shared dropdown spacing and stable help panels on desktop and mobile en",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 13744
+          }
+        ]
+      },
+      {
+        "file": "component-layout.spec.js",
+        "title": "Arabic field errors explain required and email inputs, clear after edits and never post before confirmation",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 12419
+          }
+        ]
+      },
+      {
+        "file": "extended.spec.js",
+        "title": "AT-22 old cash receipt is refunded in a new drawer without rewriting closed history",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10299
+          }
+        ]
+      },
+      {
+        "file": "extended.spec.js",
+        "title": "AT-34 AT-38 attendance across midnight and schedule edits leave an open cash session intact",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10950
+          }
+        ]
+      },
+      {
+        "file": "extended.spec.js",
+        "title": "AT-46 deactivation prevents login while managers resolve abandoned records with reasons",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 14962
+          }
+        ]
+      },
+      {
+        "file": "extended.spec.js",
+        "title": "AT-48 native DST validation rejects skipped time and requires an offset for repeated time",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 12002
+          }
+        ]
+      },
+      {
+        "file": "extended.spec.js",
+        "title": "AT-43 failures during refund and session close leave no partial reconciliation",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 9833
+          }
+        ]
+      },
+      {
+        "file": "extended.spec.js",
+        "title": "AT-39 AR-01 reviewer search, cutoff balances and report breakdowns preserve read-only access",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 14268
+          }
+        ]
+      },
+      {
+        "file": "extended.spec.js",
+        "title": "AT-05 AT-47 anonymous complimentary checkout creates no receipt and requires contact before later debt",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 9141
+          }
+        ]
+      },
+      {
+        "file": "invariants.spec.js",
+        "title": "AT-15 separate PHP connections serialize competing payments",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 9808
+          }
+        ]
+      },
+      {
+        "file": "invariants.spec.js",
+        "title": "AT-26 AT-28 AT-29 session uniqueness and cash-post/close race",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 12741
+          }
+        ]
+      },
+      {
+        "file": "invariants.spec.js",
+        "title": "AT-33 parallel self clock-in creates one open interval",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 9714
+          }
+        ]
+      },
+      {
+        "file": "invariants.spec.js",
+        "title": "AT-41 AT-43 protected history and injected write failure fully roll back",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10439
+          }
+        ]
+      },
+      {
+        "file": "inventory-commerce.spec.js",
+        "title": "AT-59–AT-66 native purchase stock sale return and money reconciliation",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 31632
+          }
+        ]
+      },
+      {
+        "file": "inventory-commerce.spec.js",
+        "title": "AT-67 stock duplicate replay oversale and reviewer restrictions",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 14920
+          }
+        ]
+      },
+      {
+        "file": "inventory-commerce.spec.js",
+        "title": "AT-68 Arabic guided material consumption and mobile inventory",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 14208
+          }
+        ]
+      },
+      {
+        "file": "inventory-commerce.spec.js",
+        "title": "AT-69 Arabic immediate multi-product checkout calculates total and review preserves inputs",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 25499
+          }
+        ]
+      },
+      {
+        "file": "inventory-commerce.spec.js",
+        "title": "AT-70 native oversale recovery retains multiple lines and request key",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 14783
+          }
+        ]
+      },
+      {
+        "file": "inventory-commerce.spec.js",
+        "title": "AT-67 separate-process stock and receipt races reconcile",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 14105
+          }
+        ]
+      },
+      {
+        "file": "inventory-commerce.spec.js",
+        "title": "AT-71 employee native assigned consumption returns and restricted roles",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 23304
+          }
+        ]
+      },
+      {
+        "file": "operations.spec.js",
+        "title": "AT-24 AT-25 AT-47 AT-50 error return, explicit closure, zero charge and order revision",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 11010
+          }
+        ]
+      },
+      {
+        "file": "operations.spec.js",
+        "title": "AT-21 concurrent refund approvals reserve only available receipt funds",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10531
+          }
+        ]
+      },
+      {
+        "file": "operations.spec.js",
+        "title": "AT-13 AT-27 EX-03 exact drawer reconciliation and variance explanation",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 11992
+          }
+        ]
+      },
+      {
+        "file": "operations.spec.js",
+        "title": "AT-35 EX-04 report planned 450, actual 520 and outside 70 minutes",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10478
+          }
+        ]
+      },
+      {
+        "file": "operations.spec.js",
+        "title": "AT-39 AT-40 AT-49 reports, cutoff, safe export and repeatable print layouts",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10741
+          }
+        ]
+      },
+      {
+        "file": "operations.spec.js",
+        "title": "AT-42 main workflow and assets operate with external network blocked",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 10360
+          }
+        ]
+      },
+      {
+        "file": "operations.spec.js",
+        "title": "AT-44 consistent online snapshot restores into isolated deployment and permits login",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 15996
+          }
+        ]
+      },
+      {
+        "file": "staffing.spec.js",
+        "title": "AT-30 AT-31 weekly template generation, explicit publication and overlaps",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 18815
+          }
+        ]
+      },
+      {
+        "file": "staffing.spec.js",
+        "title": "AT-32 AT-33 AT-34 AT-36 AT-37 AT-38 self clocks and approved correction preserve original events",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 20072
+          }
+        ]
+      },
+      {
+        "file": "step-workflows.spec.js",
+        "title": "AT-55 step form keeps multi-service order values through Back and server rejection in mobile Arabic",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 12045
+          }
+        ]
+      },
+      {
+        "file": "step-workflows.spec.js",
+        "title": "AT-55 payment steps validate the current task and preserve evidence before one posting",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 16155
+          }
+        ]
+      },
+      {
+        "file": "step-workflows.spec.js",
+        "title": "AT-55 every guided operation renders step controls and native account and shift creation follows them",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 15680
+          }
+        ]
+      },
+      {
+        "file": "visual-management.spec.js",
+        "title": "AT-51 AT-52 AT-55 Arabic calendar edits, publication, overlap recovery and overnight continuity",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 25588
+          }
+        ]
+      },
+      {
+        "file": "visual-management.spec.js",
+        "title": "AT-53 AT-56 timeline reconciles EX-04, approved corrections and provisional open work",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 25847
+          }
+        ]
+      },
+      {
+        "file": "visual-management.spec.js",
+        "title": "AT-54 AT-55 guided payment review retains fields, records once and simplifies choices",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 16401
+          }
+        ]
+      },
+      {
+        "file": "visual-management.spec.js",
+        "title": "AT-57 AT-58 charts reconcile receipts, refunds, service value and cash variance with drill-through",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 35105
+          }
+        ]
+      },
+      {
+        "file": "visual-management.spec.js",
+        "title": "AT-56 AT-58 empty charts, local assets and real report read failure recover without invented zeroes",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 13063
+          }
+        ]
+      },
+      {
+        "file": "workflows.spec.js",
+        "title": "AT-18 real deposit across sessions, completion, final collection and closure",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 32715
+          }
+        ]
+      },
+      {
+        "file": "workflows.spec.js",
+        "title": "all role-visible operational pages render without server errors",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "duration_ms": 13062
+          }
+        ]
+      }
+    ],
+    "browser_proof": {
+      "launch": "env -u DISPLAY -u WAYLAND_DISPLAY bash scripts/test-e2e.sh",
+      "display_server": "Xvfb",
+      "browser_processes": [
+        {
+          "browser": "Chromium",
+          "platform": "x11",
+          "headless": false
+        }
+      ]
+    },
+    "lifecycle_smoke": {
+      "tests_passed": 1,
+      "exit_code": 0,
+      "command": "env -u DISPLAY -u WAYLAND_DISPLAY bash scripts/test-e2e.sh tests/e2e/workflows.spec.js --grep all-role-visible --reporter=list"
+    }
+  },
+  "php": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 24,
+    "passed": 24,
+    "assertions": 311,
+    "duration_ms": 4717
+  },
+  "format": {
+    "tool": "pint",
+    "result": "passed"
+  },
+  "capacity": {
+    "date": "2026-10-14",
+    "dataset": {
+      "orders": 10000,
+      "lines": 30000,
+      "payments": 20000
+    },
+    "browserUsers": 5,
+    "server": "PHP development server, 5 workers, opcode cache, SQLite WAL",
+    "host": "local validation host",
+    "targetMilliseconds": 2000,
+    "targetEnforced": true,
+    "targetAchieved": true,
+    "samples": [
+      {
+        "role": "admin",
+        "route": "/admin/orders",
+        "milliseconds": 1275,
+        "status": 200
+      },
+      {
+        "role": "manager",
+        "route": "/admin/orders",
+        "milliseconds": 1276,
+        "status": 200
+      },
+      {
+        "role": "cashier",
+        "route": "/admin/orders",
+        "milliseconds": 1311,
+        "status": 200
+      },
+      {
+        "role": "cashier2",
+        "route": "/admin/orders",
+        "milliseconds": 1291,
+        "status": 200
+      },
+      {
+        "role": "reviewer",
+        "route": "/admin/reports",
+        "milliseconds": 1787,
+        "status": 200
+      },
+      {
+        "role": "admin",
+        "route": "payment posting",
+        "milliseconds": 100,
+        "status": 200
+      }
+    ]
+  },
+  "review": "Independent scoped correctness review found no actionable findings.",
+  "visual_review": [
+    "Arabic/English at 360,768,1440 pixels; no page overflow",
+    "Arabic A4 PDF and 80mm receipt preview rendered and visually inspected",
+    "Arabic material consumption on mobile"
+  ],
+  "artifacts": [
+    "phase6-sale-ar-360.png",
+    "phase6-sale-ar-1440.png",
+    "phase6-material-ar-360.png",
+    "phase6-arabic-receipt.pdf",
+    "phase6-arabic-thermal-receipt.png",
+    "phase6-commerce.csv",
+    "inventory-commerce-host-capacity.json"
+  ],
+  "local_database": "Configured local database migrated after cqms:backup. Isolated restore regression includes stock and commerce records; no production deployment.",
+  "remaining_phase7": [
+    "Owner/representative inexperienced-staff usability walkthrough and acceptance",
+    "Production installation, full-workload host sizing and physical printer calibration"
+  ],
+  "execution_note": "The complete suite reported 50 passes with no skips/flaky/unexpected results. The outer command session returned signal status 143 after test completion. A separate Xvfb/server lifecycle smoke check passed and exited 0; no application or test failures remained."
+}

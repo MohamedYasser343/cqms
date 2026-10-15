@@ -24,7 +24,7 @@ test('AT-13 AT-27 EX-03 exact drawer reconciliation and variance explanation',as
  await login(page);let r=await post(page,'open-session',null,{drawer_id:1,opening_float:20000});expect(r.status).toBe(200);const session=r.body.id;const id=await issued(page,100000);expect((await pay(page,id,100000,{method_id:1,tendered:110000,change:9000})).status).toBe(422);expect((await pay(page,id,100000,{method_id:1,tendered:110000,change:10000})).status).toBe(200);
  const l=db(`SELECT id FROM order_lines WHERE order_id=${id}`)[0].id,a=db('SELECT id FROM payment_allocations')[0].id;await post(page,'credit',l,{amount:10000,reason:'Partial service credit'});const req=await post(page,'refund-request',id,{amount:10000,method_id:1,reason:'Return credit in cash',allocations:{[a]:10000}});await post(page,'refund-approve',req.body.id,{reason:'Credit verified'});await post(page,'disburse',req.body.id,{request_key:k()});for(const [kind,amount] of [['paid_in',5000],['paid_out',3000],['safe_drop',60000]])expect((await post(page,'movement',session,{kind,amount,category:'EX-03',reason:'Actual documented funds movement',request_key:k()})).status).toBe(200);
  const noncash=await issued(page,40000);await pay(page,noncash,40000);expect((await post(page,'close-session',session,{counted:51000})).status).toBe(422);
- await page.goto('/admin/cash');let f=form(page,'close-session',session);await f.locator('..').locator('summary').click();await f.getByLabel('Counted cash').fill('510.00');await f.getByLabel('Variance or forced closure reason').fill('Physical drawer short by 10 currency units');await save(f,'Close cash session');const s=db(`SELECT * FROM cash_sessions WHERE id=${session}`)[0];expect(s.expected).toBe(52000);expect(s.variance).toBe(-1000);expect(db(`SELECT COUNT(*) n FROM cash_movements WHERE session_id=${session} AND kind='payment'`)[0].n).toBe(1);
+ await page.goto('/admin/cash');let f=form(page,'close-session',session);await f.locator('..').locator(':scope > summary').click();await f.getByLabel('Counted cash').fill('510.00');await f.getByLabel('Variance or forced closure reason').fill('Physical drawer short by 10 currency units');await save(f,'Close cash session');const s=db(`SELECT * FROM cash_sessions WHERE id=${session}`)[0];expect(s.expected).toBe(52000);expect(s.variance).toBe(-1000);expect(db(`SELECT COUNT(*) n FROM cash_movements WHERE session_id=${session} AND kind='payment'`)[0].n).toBe(1);
 });
 
 test('AT-35 EX-04 report planned 450, actual 520 and outside 70 minutes',async({page})=>{
@@ -45,6 +45,25 @@ test('AT-42 main workflow and assets operate with external network blocked',asyn
 
 test('AT-44 consistent online snapshot restores into isolated deployment and permits login',async({page,browser})=>{
  await login(page);const id=await issued(page);await pay(page,id,300);await post(page,'open-session',null,{drawer_id:1,opening_float:200});await pay(page,id,100,{method_id:1,tendered:100});await post(page,'clock-in',null,{request_key:k()});const env={...process.env,APP_ENV:'testing',DB_URL:'',DB_CONNECTION:'sqlite',DB_DATABASE:process.cwd()+'/storage/cqms-e2e.sqlite',CACHE_STORE:'array',SESSION_DRIVER:'file',APP_DEBUG:'false'};
+ const keyed=data=>({...data,request_key:k()});
+ const stock=await post(page,'stock-item',null,keyed({code:'RESTORE-P7',name:'Restored product',kind:'retail',unit:'piece',price:1000,active:1}));expect(stock.status).toBe(200);
+ const supplier=await post(page,'supplier',null,keyed({name:'Restore supplier',contact:'01012345678'}));expect(supplier.status).toBe(200);
+ const purchase=await post(page,'purchase',null,keyed({supplier_id:supplier.body.id,lines:[{item_id:stock.body.id,quantity:'2',unit_price:200}]}));expect(purchase.status).toBe(200);
+ expect((await post(page,'purchase-receive',purchase.body.id,keyed({line_id:db('select id from purchase_lines')[0].id,quantity:'2'}))).status).toBe(200);
+ expect((await post(page,'product-sale',null,keyed({collect_now:'1',lines:[{item_id:stock.body.id,quantity:'1'}],checkout:{amount:1000,method_id:2,external_reference:'RESTORE-COMMERCE'}}))).status).toBe(200);
  const backup=execFileSync('php',['artisan','cqms:backup','--no-ansi'],{env,encoding:'utf8'}).trim();const target=process.cwd()+'/storage/cqms-restored-'+Date.now()+'.sqlite';execFileSync('php',['artisan','cqms:restore',backup,target,'--no-ansi'],{env});const restored=JSON.parse(execFileSync('python3',['-c',"import sqlite3,json,sys\nc=sqlite3.connect(sys.argv[1]);print(json.dumps([c.execute('SELECT COUNT(*) FROM users').fetchone()[0],c.execute('SELECT SUM(amount) FROM payments').fetchone()[0],c.execute('SELECT COUNT(*) FROM attendance_intervals').fetchone()[0],c.execute('SELECT opening_float FROM cash_sessions').fetchone()[0],c.execute('SELECT SUM(direction*amount) FROM cash_movements').fetchone()[0]]))",target],{encoding:'utf8'}));expect(restored).toEqual([7,400,1,200,100]);
- const proc=spawn('php',['artisan','serve','--host=127.0.0.1','--port=8098','--no-reload'],{env:{...env,DB_DATABASE:target,APP_URL:'http://127.0.0.1:8098'},stdio:'ignore',detached:true});try{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:8098/admin/login')).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}const ctx=await browser.newContext({baseURL:'http://127.0.0.1:8098'});const restoredPage=await ctx.newPage();await login(restoredPage);await restoredPage.goto('/admin/orders?order='+id);await expect(restoredPage.locator('[data-metric="due"]')).toContainText('6.00');await ctx.close();}finally{process.kill(-proc.pid,'SIGTERM');}expect(db(`SELECT SUM(amount) n FROM payments WHERE order_id=${id}`)[0].n).toBe(400);
+ const restorePort=Number(process.env.CQMS_E2E_PORT||8097)+1;
+ const restoreUrl=`http://127.0.0.1:${restorePort}`;
+ const proc=spawn('php',['artisan','serve','--host=127.0.0.1',`--port=${restorePort}`,'--no-reload','--no-interaction'],{env:{...env,DB_DATABASE:target,APP_URL:restoreUrl},stdio:'ignore',detached:true});
+ try {
+  let ready=false;
+  for(let i=0;i<30;i++){try{if((await fetch(restoreUrl+'/admin/login')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}
+  expect(ready,'Isolated restored server must start on its own port').toBe(true);
+  const ctx=await browser.newContext({baseURL:restoreUrl});
+  const restoredPage=await ctx.newPage();await login(restoredPage);await restoredPage.goto('/admin/orders?order='+id);await expect(restoredPage.locator('[data-metric="due"]')).toContainText('6.00');
+  await restoredPage.goto('/admin/inventory');await expect(restoredPage.getByText('Restored product',{exact:true}).first()).toBeVisible();
+  await restoredPage.goto('/admin/reports');await expect(restoredPage.locator('#commerce-records')).toContainText('10.00');
+  await restoredPage.goto('/commerce/print/settlement/1');await expect(restoredPage.locator('body')).toContainText('Restored product');await expect(restoredPage.locator('body')).toContainText('10.00');await ctx.close();
+ } finally {try{process.kill(-proc.pid,'SIGTERM');}catch(error){if(error.code!=='ESRCH')throw error;}}
+ expect(db(`SELECT SUM(amount) n FROM payments WHERE order_id=${id}`)[0].n).toBe(400);
 });

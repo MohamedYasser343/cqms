@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->brandName(fn () => __('Cyber Queen'))
             ->renderHook(PanelsRenderHook::TOPBAR_END, fn () => view('components.language-switch'))
-            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('<link rel="stylesheet" href="'.asset('cqms.css').'">'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('<link rel="stylesheet" href="'.asset('cqms.css').'?v='.filemtime(public_path('cqms.css')).'"><script src="'.asset('cqms.js').'?v='.filemtime(public_path('cqms.js')).'" defer></script>'))
             ->homeUrl('/admin/dashboard')
             ->defaultThemeMode(ThemeMode::Light)
             ->colors([

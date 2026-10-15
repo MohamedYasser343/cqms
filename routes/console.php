@@ -1,6 +1,7 @@
 <?php
 
 use App\Domain\Administration;
+use App\Domain\DeploymentReadiness;
 use App\Domain\Operations;
 use App\Domain\Recovery;
 use App\Domain\WriteTransaction;
@@ -48,6 +49,22 @@ Artisan::command('cqms:restore {snapshot} {target}', function () {
         return 1;
     }
 });
+Artisan::command('cqms:check {--json : Output machine-readable readiness checks}', function () {
+    $result = DeploymentReadiness::check();
+    if ($this->option('json')) {
+        $this->line(json_encode($result, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+    } else {
+        foreach ($result['checks'] as $name => $passed) {
+            $this->line(($passed ? 'PASS ' : 'FAIL ').$name);
+        }
+        foreach ($result['manual_acceptance'] as $requirement) {
+            $this->line('MANUAL '.$requirement);
+        }
+        $this->line('Technical checks do not certify staff, printer or production workload acceptance.');
+    }
+
+    return $result['technical_ready'] ? 0 : 1;
+})->purpose('Read-only production configuration, reconciliation and recovery checks');
 Schedule::command('cqms:backup')->dailyAt('02:00')->timezone('Africa/Cairo')->withoutOverlapping();
 Artisan::command('cqms:test-seed', function () {
     if (! app()->environment('testing') || ! str_contains(config('database.connections.sqlite.database'), 'cqms-e2e')) {

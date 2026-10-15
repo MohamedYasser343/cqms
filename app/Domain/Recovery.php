@@ -89,20 +89,78 @@ final class Recovery
 
     public static function restore(string $snapshot, string $target): void
     {
-        if (! is_file($snapshot) || file_exists($target) || realpath($snapshot) === realpath(config('database.connections.sqlite.database'))) {
+        if (! is_file($snapshot) || file_exists($target) || is_link($target) || realpath($snapshot) === realpath(config('database.connections.sqlite.database'))) {
             throw new RuntimeException('Use an existing snapshot and a new isolated target; live overwrite is prohibited.');
         }
-        $db = new SQLite3($snapshot, SQLITE3_OPEN_READONLY);
-        if ($db->querySingle('PRAGMA integrity_check') !== 'ok' || $db->querySingle('SELECT COUNT(*) FROM sqlite_master WHERE name="orders"') !== 1) {
-            throw new RuntimeException('Snapshot is invalid.');
-        }$db->close();
-        if (! copy($snapshot, $target)) {
-            throw new RuntimeException('Cannot create isolated restore.');
-        }chmod($target, 0600);
-        $verify = new SQLite3($target, SQLITE3_OPEN_READONLY);
-        if ($verify->querySingle('PRAGMA integrity_check') !== 'ok') {
-            throw new RuntimeException('Restored snapshot is invalid.');
-        }$verify->close();
-        DB::table('backup_runs')->where('checksum', hash_file('sha256', $snapshot))->update(['verified_at' => Operations::now()]);
+        $parent = realpath(dirname($target));
+        if (! $parent || str_starts_with($parent.DIRECTORY_SEPARATOR, realpath(public_path()).DIRECTORY_SEPARATOR)) {
+            throw new RuntimeException('Restore targets must be outside the public directory.');
+        }
+        $checksum = hash_file('sha256', $snapshot);
+        $known = DB::table('backup_runs')->where('status', 'success')->get()->first(fn (object $run): bool => realpath($run->path ?? '') === realpath($snapshot));
+        $expected = $known?->checksum;
+        if (is_file($snapshot.'.json')) {
+            $manifest = json_decode(file_get_contents($snapshot.'.json'), true, 512, JSON_THROW_ON_ERROR);
+            if (! is_string($manifest['checksum'] ?? null) || ! hash_equals($manifest['checksum'], $checksum)) {
+                throw new RuntimeException('Snapshot checksum does not match its inventory.');
+            }
+        }
+        if ($expected !== null && ! hash_equals($expected, $checksum)) {
+            throw new RuntimeException('Snapshot checksum does not match its recorded backup.');
+        }
+        self::validateSnapshot($snapshot);
+        $output = @fopen($target, 'xb');
+        if ($output === false) {
+            throw new RuntimeException('Cannot create a new isolated restore target.');
+        }
+        try {
+            chmod($target, 0600);
+            $input = fopen($snapshot, 'rb');
+            if ($input === false) {
+                throw new RuntimeException('Cannot read snapshot.');
+            }
+            try {
+                if (stream_copy_to_stream($input, $output) === false) {
+                    throw new RuntimeException('Cannot create isolated restore.');
+                }
+            } finally {
+                fclose($input);
+            }
+            fflush($output);
+            fclose($output);
+            $output = null;
+            if (! hash_equals($checksum, hash_file('sha256', $target))) {
+                throw new RuntimeException('Restored snapshot checksum mismatch.');
+            }
+            self::validateSnapshot($target);
+        } catch (\Throwable $exception) {
+            if (is_resource($output)) {
+                fclose($output);
+            }
+            unlink($target);
+            throw $exception;
+        }
+        DB::table('backup_runs')->where('checksum', $checksum)->where('status', 'success')->update(['verified_at' => Operations::now()]);
+    }
+
+    private static function validateSnapshot(string $path): void
+    {
+        $database = new SQLite3($path, SQLITE3_OPEN_READONLY);
+        try {
+            if ($database->querySingle('PRAGMA integrity_check') !== 'ok' || $database->querySingle('SELECT COUNT(*) FROM sqlite_master WHERE name="orders"') !== 1) {
+                throw new RuntimeException('Snapshot is invalid.');
+            }
+            if ($database->query('PRAGMA foreign_key_check')->fetchArray(SQLITE3_ASSOC) !== false) {
+                throw new RuntimeException('Snapshot contains foreign key violations.');
+            }
+            if ($database->querySingle("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='stock_items'") === 1) {
+                $differences = $database->querySingle('SELECT COUNT(*) FROM stock_items i LEFT JOIN (SELECT item_id,SUM(quantity) quantity,SUM(value) value FROM stock_movements GROUP BY item_id) m ON m.item_id=i.id WHERE i.quantity!=COALESCE(m.quantity,0) OR i.stock_value!=COALESCE(m.value,0)');
+                if ($differences !== 0) {
+                    throw new RuntimeException('Snapshot stock balances do not reconcile.');
+                }
+            }
+        } finally {
+            $database->close();
+        }
     }
 }
