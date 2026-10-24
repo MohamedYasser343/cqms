@@ -39,7 +39,7 @@ test('AT-39 AT-40 AT-49 reports, cutoff, safe export and repeatable print layout
 });
 
 test('AT-42 main workflow and assets operate with external network blocked',async({page,context})=>{
- const external=[];await context.route('**/*',route=>{if(new URL(route.request().url()).hostname!=='127.0.0.1'){external.push(route.request().url());return route.abort();}return route.continue();});await login(page);const id=await issued(page);expect((await pay(page,id,1000)).status).toBe(200);await page.goto('/admin/schedule');await page.goto('/print/order/'+id);await expect(page.getByText('Order:',{exact:false})).toBeVisible();expect(external).toEqual([]);
+ const external=[];await context.route('**/*',route=>{if(new URL(route.request().url()).hostname!=='127.0.0.1'){external.push(route.request().url());return route.abort();}return route.continue();});await login(page);const id=await issued(page);expect((await pay(page,id,1000)).status).toBe(200);await page.goto('/admin/schedule');await page.goto('/print/order/'+id);const reference=db(`SELECT reference FROM orders WHERE id=${id}`)[0].reference;await expect(page.locator('.print-reference [data-reference]')).toHaveText(reference);await expect(page.locator('.print-meta')).toContainText(reference);expect(external).toEqual([]);
 });
 
 test('AT-44 consistent online snapshot restores into isolated deployment and permits login',async({page,browser})=>{

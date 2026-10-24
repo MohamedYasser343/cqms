@@ -111,13 +111,13 @@ test('AT-56 AT-58 empty charts, local assets and real report read failure recove
     const applicationOrigin=new URL(baseURL).origin;
     const external=[];page.on('request', request=>{if(new URL(request.url()).origin!==applicationOrigin)external.push(request.url());});
     await page.goto('/admin/reports?from=2025-01-01&to=2025-01-31');
-    await expect(page.locator('[data-chart="collection-trend"]')).toContainText('لا توجد تحصيلات');await expect(page.locator('[data-chart="cash-variance"]')).toContainText('لا توجد سجلات');
+    await expect(page.locator('[data-chart="collection-trend"]')).toContainText('مافيش تحصيلات أو مبالغ اتردّت في الفترة دي.');await expect(page.locator('[data-chart="cash-variance"]')).toContainText('مافيش سجلات في الفترة دي.');
     await page.locator('[data-chart="delivery-states"] .cq-help > summary').focus();await page.keyboard.press('Enter');await expect(page.locator('[data-chart="delivery-states"] .cq-help')).toHaveAttribute('open','');
     expect(external).toEqual([]);
     execute('ALTER TABLE payments RENAME TO payments_unavailable');
     try {
         expect((await page.reload()).status()).toBe(200);
-        await expect(page.getByRole('alert')).toContainText('التقارير غير متاحة مؤقتًا');
+        await expect(page.getByRole('alert')).toContainText('التقارير مش متاحة مؤقتًا.');
         await expect(page.locator('[data-chart]')).toHaveCount(0);
     } finally { execute('ALTER TABLE payments_unavailable RENAME TO payments'); }
     await page.getByRole('link',{name:'حاول تاني',exact:true}).click();await expect(page.locator('[data-chart]')).toHaveCount(6);

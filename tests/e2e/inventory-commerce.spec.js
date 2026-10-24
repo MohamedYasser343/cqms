@@ -140,7 +140,7 @@ test('AT-71 employee native assigned consumption returns and restricted roles',a
  for(const line of lines)expect((await post(page,'start',line.id,{reason:'Start service'})).status).toBe(200);
  const workerContext=await browser.newContext();const worker=await workerContext.newPage();await login(worker,'employee','ar');await worker.goto('/admin/work');
  const f=form(worker,'materials',lines[0].id);await f.getByLabel('الصنف',{exact:true}).selectOption(String(stock));await f.getByLabel('الكمية',{exact:true}).fill('0.5');await f.getByLabel('توضيح إضافي',{exact:true}).fill('استخدام في خدمتي');await save(f,'تسجيل مواد الخدمات');
- await expect(worker.locator('.cq-notice').first()).toContainText('تم الحفظ');
+ await expect(worker.locator('.cq-notice').first()).toHaveText('اتحفظ بنجاح.');
  const movement=db(`select id from stock_movements where kind='consumption'`)[0].id;const ret=form(worker,'material-return',movement);await ret.getByLabel('الكمية المرتجعة',{exact:true}).fill('0.2');await ret.getByLabel('سبب الإرجاع',{exact:true}).fill('مادة غير مستخدمة');await save(ret,'إرجاع المادة غير المستخدمة');
  expect(db(`select quantity from stock_items where id=${stock}`)[0].quantity).toBe(1700);
  expect((await post(worker,'material-consume',stock,keyed({line_id:lines[1].id,quantity:'0.1',kind:'consumption',reason:'Other service'}))).status).toBe(422);
