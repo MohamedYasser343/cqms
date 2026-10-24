@@ -22,5 +22,7 @@ test('attendance, clock actions and complex scheduling actions are removed',asyn
  for(const route of ['/admin/attendance','/admin/review','/staff/5/attendance'])expect((await page.request.get(route)).status()).toBe(404);
  for(const action of ['clock-in','clock-out','correction','correction-approve','correction-reject','template','generate','publish'])expect((await post(page,action,1,{})).status).toBe(404);
  expect(db('SELECT COUNT(*) n FROM attendance_intervals')[0].n).toBe(0);
- await page.goto('/admin/approvals');await expect(page.getByRole('heading',{name:'Service correction requests'})).toBeVisible();
+ await page.goto('/admin/approvals');await expect(page.getByRole('heading',{name:'Requests needing review',exact:true})).toBeVisible();
+ await expect(page.locator('.cq-empty[role="status"]')).toHaveText('No requests need review.');
+ await expect(page.getByRole('heading',{name:'Service correction requests'})).toHaveCount(0);
 });
