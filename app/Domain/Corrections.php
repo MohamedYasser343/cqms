@@ -10,6 +10,12 @@ final class Corrections
 {
     public function __construct(private User $actor) {}
 
+    public static function pendingReviewCount(): int
+    {
+        return DB::table('financial_requests')->where('status', 'requested')->count()
+            + DB::table('financial_corrections')->where('kind', 'note')->where('status', 'requested')->count();
+    }
+
     private function reason(array $data): string
     {
         $reason = trim($data['reason'] ?? '');

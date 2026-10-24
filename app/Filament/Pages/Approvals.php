@@ -7,15 +7,17 @@ use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
 
-class AttendanceReview extends Page
+class Approvals extends Page
 {
+    protected static bool $shouldRegisterNavigation = false;
+
     protected string $view = 'filament.pages.workspace';
 
-    protected static ?string $slug = 'review';
+    protected static ?string $slug = 'approvals';
 
-    protected static ?string $title = 'Attendance review';
+    protected static ?string $title = 'Requests needing review';
 
-    protected static ?string $navigationLabel = 'Attendance review';
+    protected static ?string $navigationLabel = 'Requests needing review';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-check-circle';
 
@@ -38,6 +40,6 @@ class AttendanceReview extends Page
 
     protected function getViewData(): array
     {
-        return Workspace::data(auth()->user(), 'review');
+        return Workspace::data(auth()->user(), 'approvals');
     }
 }

@@ -55,8 +55,8 @@ final class Administration
                 }DB::table('employees')->updateOrInsert(['user_id' => $user->id], ['code' => $data['employee_code'], 'name' => $data['name'], 'active' => $data['active']]);
             } elseif (DB::table('employees')->where('user_id', $user->id)->exists()) {
                 DB::table('employees')->where('user_id', $user->id)->update(['active' => $data['active'], 'name' => $data['name']]);
-            } elseif (array_intersect($data['roles'], ['employee', 'cashier'])) {
-                throw ValidationException::withMessages(['employee_code' => __('An employee code is required for self attendance.')]);
+            } elseif (in_array('employee', $data['roles'])) {
+                throw ValidationException::withMessages(['employee_code' => __('An employee code is required for service assignment and scheduling.')]);
             }
             DB::table('audit_events')->insert(['actor_id' => $this->actor->id, 'action' => 'user.saved', 'entity_type' => 'users', 'entity_id' => $user->id, 'posted_at' => Operations::now(), 'after_json' => json_encode(array_diff_key($row, ['password' => true]))]);
 

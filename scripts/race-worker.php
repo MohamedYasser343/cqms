@@ -24,7 +24,7 @@ try {
     $result = match ($payload['action']) {
         'product-sale' => (new ProductSales($user))->create($payload['data']),
         'purchase-receive' => (new Purchasing($user))->receive($payload['id'], $payload['data']),
-        'payment' => $op->payment($payload['id'], $payload['data']),'close' => $op->closeSession($payload['id'], $payload['data']),'open' => $op->openSession($payload['data']),'clock' => $staff->clock('in', $payload['data']),'approve' => $op->reviewRefund($payload['id'], 'approve', $payload['data'])
+        'payment' => $op->payment($payload['id'], $payload['data']),'close' => $op->closeSession($payload['id'], $payload['data']),'open' => $op->openSession($payload['data']),'schedule' => $staff->schedule($payload['data']),'approve' => $op->reviewRefund($payload['id'], 'approve', $payload['data'])
     };
     echo json_encode(['ok' => true, 'id' => $result]);
 } catch (Throwable $e) {

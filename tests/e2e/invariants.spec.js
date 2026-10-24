@@ -15,8 +15,9 @@ test('AT-26 AT-28 AT-29 session uniqueness and cash-post/close race',async({page
  expect((await post(page,'review-session',session.id,{reason:'Variance confirmed without rewriting count'})).status).toBe(200);expect(db(`SELECT counted FROM cash_sessions WHERE id=${session.id}`)[0].counted).toBe(200);
 });
 
-test('AT-33 parallel self clock-in creates one open interval',async({page})=>{
- await login(page);const results=await race([1,2].map(()=>({user:5,action:'clock',data:{request_key:k()}})));expect(results.every(x=>x.ok)).toBe(true);expect(results[0].id).toBe(results[1].id);expect(db('SELECT COUNT(*) n FROM attendance_intervals WHERE employee_id=5 AND effective_out IS NULL')[0].n).toBe(1);
+test('parallel overlapping shifts create only one assignment',async({page})=>{
+ await login(page);const data={employee_id:5,starts_at:'2026-10-19T09:00',ends_at:'2026-10-19T17:00'};
+ const results=await race([1,2].map(()=>({user:1,action:'schedule',data})));expect(results.filter(x=>x.ok)).toHaveLength(1);expect(db('SELECT COUNT(*) n FROM schedule_entries')[0].n).toBe(1);
 });
 
 test('AT-41 AT-43 protected history and injected write failure fully roll back',async({page})=>{

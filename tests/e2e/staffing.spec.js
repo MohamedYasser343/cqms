@@ -1,23 +1,26 @@
 import {test,expect} from '@playwright/test';
-import {randomUUID} from 'node:crypto';
 import {login,form,save,db,post,reset} from './helpers.js';
 test.beforeEach(()=>reset());
 
-test('AT-30 AT-31 weekly template generation, explicit publication and overlaps',async({page,browser})=>{
- await login(page,'manager');await page.goto('/admin/schedule');let f=form(page,'template');await f.getByLabel('Template name').fill('Day shift');await f.getByLabel('Template start').fill('09:00');await f.getByLabel('Template end').fill('17:00');await f.getByLabel('Template break').fill('30');await save(f,'Add shift template');
- const week=await page.locator('input[name="week"]').inputValue();const t=db('SELECT * FROM shift_templates')[0];f=form(page,'generate');await f.getByLabel('Employee',{exact:true}).check();await f.locator(`input[name="dates[]"][value="${week}"]`).check();await save(f,'Preview generated assignments');let s=db('SELECT * FROM schedule_entries WHERE employee_id=5')[0];expect(s.status).toBe('draft');
- const ctx=await browser.newContext();const employee=await ctx.newPage();await login(employee,'employee');await employee.goto('/admin/schedule');await expect(employee.locator('[data-calendar]')).toContainText('Employee');
- await page.locator('details').filter({has:form(page,'publish')}).locator(':scope > summary').click();await save(form(page,'publish'),'Publish assignment');await employee.reload();await expect(employee.locator('[data-calendar]')).toContainText('published');
- expect((await post(page,'generate',null,{template_id:t.id,employee_ids:[5],dates:[week]})).status).toBe(200);expect(db('SELECT COUNT(*) n FROM schedule_entries WHERE employee_id=5')[0].n).toBe(1);
- expect((await post(page,'template',t.id,{name:'Day shift',start_time:'10:00',end_time:'18:00',overnight:0,break_minutes:15})).status).toBe(200);expect(db(`SELECT starts_at FROM schedule_entries WHERE id=${s.id}`)[0].starts_at).toBe(s.starts_at);
- const overnight={employee_id:5,starts_at:'2026-10-25T22:00:00+03:00',ends_at:'2026-10-26T06:00:00+03:00',break_minutes:0,status:'published',reason:'Overnight shift'};expect((await post(page,'schedule',null,overnight)).status).toBe(200);expect((await post(page,'schedule',null,{...overnight,starts_at:'2026-10-26T05:00:00+03:00',ends_at:'2026-10-26T08:00:00+03:00'})).status).toBe(422);expect((await post(page,'schedule',null,{...overnight,starts_at:'2026-10-26T06:00:00+03:00',ends_at:'2026-10-26T08:00:00+03:00'})).status).toBe(200);await ctx.close();
+test('one save creates a visible shift; staff cannot change schedules or see peers',async({page,browser})=>{
+ await login(page,'manager');await page.goto('/admin/schedule?week=2026-10-19');
+ await page.locator('[data-add-shift][data-employee="5"][data-date="2026-10-19"]').click();
+ const f=form(page,'schedule');await expect(f.getByLabel('Employee',{exact:true})).toHaveValue('5');
+ await expect(f.locator('[data-wizard-status]')).toBeHidden();await expect(f.locator('[name="break_minutes"], [name="reason"], [name="status"]')).toHaveCount(0);
+ await save(f,'Add assignment');await expect(page.locator('.cq-notice')).toBeVisible();
+ const shift=db('SELECT * FROM schedule_entries')[0];expect(shift.status).toBe('published');
+ const ctx=await browser.newContext();const employee=await ctx.newPage();await login(employee,'employee');await employee.goto('/admin/schedule?week=2026-10-19&employee_filter=6');
+ await expect(employee.locator('[data-shift]')).toHaveCount(1);expect((await employee.request.get('/staff/6/schedule')).status()).toBe(403);
+ expect((await post(employee,'schedule',null,{employee_id:5,starts_at:'2026-10-20T09:00',ends_at:'2026-10-20T17:00'})).status).toBe(403);
+ const data={employee_id:5,starts_at:'2026-10-19T09:00',ends_at:'2026-10-19T17:00'};expect((await post(page,'schedule',null,data)).status).toBe(422);
+ await page.locator(`[data-shift="${shift.id}"]`).click();await save(form(page,'cancel-schedule',shift.id),'Cancel shift');await expect(page.locator('.cq-notice')).toBeVisible();
+ await employee.reload();await expect(employee.locator('[data-shift]')).toHaveCount(0);expect(db('SELECT COUNT(*) n FROM cash_sessions')[0].n).toBe(0);await ctx.close();
 });
 
-test('AT-32 AT-33 AT-34 AT-36 AT-37 AT-38 self clocks and approved correction preserve original events',async({page,browser})=>{
- await login(page,'employee');await page.goto('/admin/attendance');await save(form(page,'clock-in'),'Clock in');await expect(page.getByRole('heading',{name:'You are clocked in'})).toBeVisible();const interval=db('SELECT * FROM attendance_intervals WHERE employee_id=5')[0];expect(JSON.parse(interval.flags)).toContain('unscheduled');expect((await post(page,'correction',interval.id,{requested_in:'2030-01-01T09:00',requested_out:'2030-01-01T10:00',reason:'Future correction denied'})).status).toBe(422);expect((await post(page,'correction',interval.id,{requested_in:'2026-10-09T10:00',requested_out:'2026-10-09T09:00',reason:'Negative interval denied'})).status).toBe(422);
- expect((await post(page,'clock-in',null,{request_key:randomUUID()})).body.id).toBe(interval.id);expect((await post(page,'clock-in',null,{request_key:randomUUID(),time:'2020-01-01'})).status).toBe(422);expect(db('SELECT COUNT(*) n FROM attendance_intervals WHERE employee_id=5')[0].n).toBe(1);
- await page.locator('summary').filter({hasText:' → —'}).click();const f=form(page,'correction',interval.id);await f.getByLabel('Requested clock-in',{exact:true}).fill('2026-10-09T08:50');await f.getByLabel('Requested clock-out',{exact:true}).fill('2026-10-09T13:00');await f.getByLabel('Correction reason').fill('Missed clock-out; confirm actual shift');await save(f,'Request attendance correction');const correction=db('SELECT * FROM attendance_corrections')[0];expect(db(`SELECT effective_out FROM attendance_intervals WHERE id=${interval.id}`)[0].effective_out).toBeNull();expect((await post(page,'correction-approve',correction.id,{reason:'Self approval forbidden'})).status).toBe(403);
- const ctx=await browser.newContext();const manager=await ctx.newPage();await login(manager,'manager');await manager.goto('/admin/review');await form(manager,'correction-approve',correction.id).getByLabel('Correction approval reason').fill('Verified missed clock-out with employee');await save(form(manager,'correction-approve',correction.id),'Approve correction');let corrected=db(`SELECT * FROM attendance_intervals WHERE id=${interval.id}`)[0];expect(corrected.original_in).toBe(interval.original_in);expect(corrected.original_out).toBeNull();expect(corrected.effective_out).not.toBeNull();
- await page.goto('/admin/attendance');await save(form(page,'clock-in'),'Clock in');await page.waitForTimeout(1100);await save(form(page,'clock-out'),'Clock out');await expect(page.getByRole('heading',{name:'You are clocked out'})).toBeVisible();expect(db('SELECT COUNT(*) n FROM cash_sessions WHERE cashier_id=5')[0].n).toBe(0);
- const open=await post(page,'clock-in',null,{request_key:randomUUID()});const overlap=await post(page,'correction',open.body.id,{requested_in:'2026-10-09T10:00:00+03:00',requested_out:'2026-10-09T11:00:00+03:00',reason:'Overlapping correction'});expect(overlap.status).toBe(200);expect((await post(manager,'correction-approve',overlap.body.id,{reason:'Review overlap'})).status).toBe(422);await ctx.close();
+test('attendance, clock actions and complex scheduling actions are removed',async({page})=>{
+ await login(page);await expect(page.locator('a[href$="/admin/attendance"], a[href$="/admin/review"]')).toHaveCount(0);
+ for(const route of ['/admin/attendance','/admin/review','/staff/5/attendance'])expect((await page.request.get(route)).status()).toBe(404);
+ for(const action of ['clock-in','clock-out','correction','correction-approve','correction-reject','template','generate','publish'])expect((await post(page,action,1,{})).status).toBe(404);
+ expect(db('SELECT COUNT(*) n FROM attendance_intervals')[0].n).toBe(0);
+ await page.goto('/admin/approvals');await expect(page.getByRole('heading',{name:'Service correction requests'})).toBeVisible();
 });

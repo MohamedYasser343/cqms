@@ -11,7 +11,6 @@ use App\Domain\Operations;
 use App\Domain\ProductSales;
 use App\Domain\Recovery;
 use App\Domain\Reporting;
-use App\Domain\Staffing;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Artisan;
@@ -160,21 +159,6 @@ class DomainIntegrityTest extends TestCase
             }
             rmdir($directory);
         }
-    }
-
-    public function test_hours_start_date_attribution_and_independent_gross_exceptions(): void
-    {
-        DB::table('employees')->insert(['user_id' => $this->administrator->id, 'code' => 'HOURS', 'name' => 'Hours']);
-        DB::table('schedule_entries')->insert(['employee_id' => 1, 'starts_at' => '2026-10-09 06:00:00', 'ends_at' => '2026-10-09 14:00:00', 'break_minutes' => 30, 'status' => 'published', 'reason' => 'Test', 'actor_id' => $this->administrator->id]);
-        DB::table('attendance_intervals')->insert([['employee_id' => 1, 'original_in' => '2026-10-09 05:50:00', 'effective_in' => '2026-10-09 05:50:00', 'original_out' => '2026-10-09 10:00:00', 'effective_out' => '2026-10-09 10:00:00', 'in_key' => 'hours-A'], ['employee_id' => 1, 'original_in' => '2026-10-09 10:30:00', 'effective_in' => '2026-10-09 10:30:00', 'original_out' => '2026-10-09 15:00:00', 'effective_out' => '2026-10-09 15:00:00', 'in_key' => 'hours-B']]);
-        $hours = Staffing::hours(1, '2026-10-09 00:00:00', '2026-10-09 23:59:59', true);
-        $this->assertSame(450, $hours['planned']);
-        $this->assertSame(520, $hours['actual']);
-        $this->assertSame(70, $hours['outside']);
-        $this->assertSame(10, $hours['early']);
-        $this->assertSame(0, $hours['late_arrival']);
-        $this->assertSame(60, $hours['late_finish']);
-        $this->assertSame(0, Staffing::hours(1, '2026-10-10 00:00:00', '2026-10-10 23:59:59')['actual']);
     }
 
     public function test_inventory_and_commerce_history_restore_into_an_isolated_database(): void

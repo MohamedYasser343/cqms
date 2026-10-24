@@ -1,0 +1,1415 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/mohamed/Documents/CQMS/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/daily-workflow.spec.js",
+      "tests/e2e/commerce-simplification.spec.js",
+      "tests/e2e/inventory-commerce.spec.js",
+      "tests/e2e/step-workflows.spec.js",
+      "tests/e2e/component-layout.spec.js"
+    ],
+    "configFile": "/home/mohamed/Documents/CQMS/playwright.config.js",
+    "rootDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/mohamed/Documents/CQMS/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/mohamed/Documents/CQMS/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+        "snapshotDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8107",
+          "headless": false,
+          "launchOptions": {
+            "args": [
+              "--ozone-platform=x11"
+            ]
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "bash scripts/e2e-server.sh",
+      "url": "http://127.0.0.1:8107/admin/login",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "commerce-simplification.spec.js",
+      "file": "commerce-simplification.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "walk-in checkout starts with items and full payment, saves once and prints the saved receipt",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21857,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <select required=\"\" aria-label=\"Stock item\" name=\"lines[0][item_id]\" data-search-label=\"Search choices for Stock item\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <select required=\"\" aria-label=\"Stock item\" name=\"lines[0][item_id]\" data-search-label=\"Search choices for Stock item\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js:18:56",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js",
+                      "column": 56,
+                      "line": 18
+                    },
+                    "snippet": "  16 |  expect((await post(page,'open-session',null,{drawer_id:1,opening_float:10000})).status).toBe(200);\n  17 |  await page.goto('/admin/product-sales');const f=form(page,'product-sale');\n> 18 |  await expect(f.getByLabel('Stock item',{exact:true})).toBeVisible();\n     |                                                        ^\n  19 |  await f.getByLabel('Stock item',{exact:true}).selectOption(String(item));\n  20 |  await expect(f.locator('[data-review-confirm]')).toHaveCount(0);\n  21 |  await expect(f.getByLabel('Collect now',{exact:true})).toHaveValue('1');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js",
+                        "column": 56,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('form[action$=\"/actions/product-sale\"]').getByLabel('Stock item', { exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <select required=\"\" aria-label=\"Stock item\" name=\"lines[0][item_id]\" data-search-label=\"Search choices for Stock item\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  16 |  expect((await post(page,'open-session',null,{drawer_id:1,opening_float:10000})).status).toBe(200);\n  17 |  await page.goto('/admin/product-sales');const f=form(page,'product-sale');\n> 18 |  await expect(f.getByLabel('Stock item',{exact:true})).toBeVisible();\n     |                                                        ^\n  19 |  await f.getByLabel('Stock item',{exact:true}).selectOption(String(item));\n  20 |  await expect(f.locator('[data-review-confirm]')).toHaveCount(0);\n  21 |  await expect(f.getByLabel('Collect now',{exact:true})).toHaveValue('1');\n    at /home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js:18:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:28:08.188Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-wa-07667-nd-prints-the-saved-receipt/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-wa-07667-nd-prints-the-saved-receipt/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-wa-07667-nd-prints-the-saved-receipt/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-wa-07667-nd-prints-the-saved-receipt/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js",
+                    "column": 56,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-4f65da2643e930b78a96",
+          "file": "commerce-simplification.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "purchase keeps item rows while adding a supplier and receives a whole delivery once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:28:32.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-78edfa9c751f98996ff0",
+          "file": "commerce-simplification.spec.js",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "assigned service records multiple materials and exposes only unreturned original quantities",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:28:47.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-c2df3eb19341349d8df2",
+          "file": "commerce-simplification.spec.js",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "refund chooses eligible original payment and derives its method and remaining amount",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11121,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:29:07.841Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-c437aa1eb100e53c3bf4",
+          "file": "commerce-simplification.spec.js",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "failed smaller refund retains the actual amount instead of replacing it with the full credit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13002,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:29:19.013Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-f8260559fe02b49eb3e1",
+          "file": "commerce-simplification.spec.js",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "named partial checkout leaves the exact debt visible in the attention list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12589,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:29:32.060Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-ce133ab833a89800fdab",
+          "file": "commerce-simplification.spec.js",
+          "line": 110,
+          "column": 1
+        },
+        {
+          "title": "counted stock and delivery screens work in Arabic and English at mobile tablet and desktop sizes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11236,
+                  "error": {
+                    "message": "Error: locator.click: Error: strict mode violation: locator('[data-stock-row=\"1\"] a') resolved to 3 elements:\n    1) <a class=\"cq-link\" href=\"http://127.0.0.1:8107/admin/inventory?item=1&items_page=1#item-1\">منتج الاختبار</a> aka getByRole('link', { name: 'منتج الاختبار' })\n    2) <a class=\"cq-button secondary\" href=\"http://127.0.0.1:8107/admin/product-sales?item=1\">بيع الصنف</a> aka getByRole('link', { name: 'بيع الصنف' })\n    3) <a class=\"cq-link\" href=\"http://127.0.0.1:8107/admin/purchasing?item=1\">شراء بضاعة</a> aka getByRole('link', { name: 'شراء بضاعة' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-stock-row=\"1\"] a')\u001b[22m\n",
+                    "stack": "Error: locator.click: Error: strict mode violation: locator('[data-stock-row=\"1\"] a') resolved to 3 elements:\n    1) <a class=\"cq-link\" href=\"http://127.0.0.1:8107/admin/inventory?item=1&items_page=1#item-1\">منتج الاختبار</a> aka getByRole('link', { name: 'منتج الاختبار' })\n    2) <a class=\"cq-button secondary\" href=\"http://127.0.0.1:8107/admin/product-sales?item=1\">بيع الصنف</a> aka getByRole('link', { name: 'بيع الصنف' })\n    3) <a class=\"cq-link\" href=\"http://127.0.0.1:8107/admin/purchasing?item=1\">شراء بضاعة</a> aka getByRole('link', { name: 'شراء بضاعة' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-stock-row=\"1\"] a')\u001b[22m\n\n    at /home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js:138:55",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js",
+                      "column": 55,
+                      "line": 138
+                    },
+                    "snippet": "  136 |    await page.goto('/admin/inventory');\n  137 |    await expect(form(page,'stock-count',item)).toHaveCount(0);\n> 138 |    await page.locator(`[data-stock-row=\"${item}\"] a`).click();\n      |                                                       ^\n  139 |    await expect(page).toHaveURL(new RegExp(`item=${item}.*#item-${item}$`));const f=form(page,'stock-count',item);\n  140 |    await f.getByLabel(locale==='ar'?'الكمية المعدودة':'Counted quantity',{exact:true}).fill(locale==='ar'?'٩٫٥':'9.5');\n  141 |    await expect(f.locator('[data-count-difference]')).toHaveText('−0.500');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js",
+                        "column": 55,
+                        "line": 138
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: locator('[data-stock-row=\"1\"] a') resolved to 3 elements:\n    1) <a class=\"cq-link\" href=\"http://127.0.0.1:8107/admin/inventory?item=1&items_page=1#item-1\">منتج الاختبار</a> aka getByRole('link', { name: 'منتج الاختبار' })\n    2) <a class=\"cq-button secondary\" href=\"http://127.0.0.1:8107/admin/product-sales?item=1\">بيع الصنف</a> aka getByRole('link', { name: 'بيع الصنف' })\n    3) <a class=\"cq-link\" href=\"http://127.0.0.1:8107/admin/purchasing?item=1\">شراء بضاعة</a> aka getByRole('link', { name: 'شراء بضاعة' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-stock-row=\"1\"] a')\u001b[22m\n\n\n  136 |    await page.goto('/admin/inventory');\n  137 |    await expect(form(page,'stock-count',item)).toHaveCount(0);\n> 138 |    await page.locator(`[data-stock-row=\"${item}\"] a`).click();\n      |                                                       ^\n  139 |    await expect(page).toHaveURL(new RegExp(`item=${item}.*#item-${item}$`));const f=form(page,'stock-count',item);\n  140 |    await f.getByLabel(locale==='ar'?'الكمية المعدودة':'Counted quantity',{exact:true}).fill(locale==='ar'?'٩٫٥':'9.5');\n  141 |    await expect(f.locator('[data-count-difference]')).toHaveText('−0.500');\n    at /home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js:138:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:29:44.697Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-co-1c870-le-tablet-and-desktop-sizes/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-co-1c870-le-tablet-and-desktop-sizes/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-co-1c870-le-tablet-and-desktop-sizes/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/commerce-simplification-co-1c870-le-tablet-and-desktop-sizes/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/commerce-simplification.spec.js",
+                    "column": 55,
+                    "line": 138
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-6e003f612e0d88d1a002",
+          "file": "commerce-simplification.spec.js",
+          "line": 124,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "component-layout.spec.js",
+      "file": "component-layout.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shared dropdown spacing and stable help panels on desktop and mobile ar",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11147,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"svg\"\u001b[39m\nReceived string:    \u001b[31m\"none\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"svg\"\u001b[39m\nReceived string:    \u001b[31m\"none\"\u001b[39m\n    at /home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js:11:123",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js",
+                      "column": 123,
+                      "line": 11
+                    },
+                    "snippet": "   9 |    const select=page.locator('form[data-operation=service-order] select[name=\"lines[0][service_id]\"]');\n  10 |    const style=await select.evaluate(el=>{const s=getComputedStyle(el);return{appearance:s.appearance,padding:s.paddingInlineEnd,position:s.backgroundPosition,image:s.backgroundImage};});\n> 11 |    expect(style.appearance).toBe('none');expect(parseFloat(style.padding)).toBeGreaterThanOrEqual(40);expect(style.image).toContain('svg');expect(style.position).toContain(locale==='ar'?'14px':'100%');\n     |                                                                                                                           ^\n  12 |    await page.goto('/admin/reports');const heading=page.locator('#delivery-states .cq-section-heading');const help=heading.locator('.cq-help');const icon=help.locator('summary');\n  13 |    await icon.scrollIntoViewIfNeeded();const before=await icon.boundingBox();const title=await heading.locator('h3').boundingBox();\n  14 |    await icon.focus();await page.keyboard.press('Enter');await expect(help).toHaveAttribute('open','');await expect(help.locator('[role=note]')).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js",
+                        "column": 123,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"svg\"\u001b[39m\nReceived string:    \u001b[31m\"none\"\u001b[39m\n\n   9 |    const select=page.locator('form[data-operation=service-order] select[name=\"lines[0][service_id]\"]');\n  10 |    const style=await select.evaluate(el=>{const s=getComputedStyle(el);return{appearance:s.appearance,padding:s.paddingInlineEnd,position:s.backgroundPosition,image:s.backgroundImage};});\n> 11 |    expect(style.appearance).toBe('none');expect(parseFloat(style.padding)).toBeGreaterThanOrEqual(40);expect(style.image).toContain('svg');expect(style.position).toContain(locale==='ar'?'14px':'100%');\n     |                                                                                                                           ^\n  12 |    await page.goto('/admin/reports');const heading=page.locator('#delivery-states .cq-section-heading');const help=heading.locator('.cq-help');const icon=help.locator('summary');\n  13 |    await icon.scrollIntoViewIfNeeded();const before=await icon.boundingBox();const title=await heading.locator('h3').boundingBox();\n  14 |    await icon.focus();await page.keyboard.press('Enter');await expect(help).toHaveAttribute('open','');await expect(help.locator('[role=note]')).toBeVisible();\n    at /home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js:11:123"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:29:57.572Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-5df51-ls-on-desktop-and-mobile-ar/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-5df51-ls-on-desktop-and-mobile-ar/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-5df51-ls-on-desktop-and-mobile-ar/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-5df51-ls-on-desktop-and-mobile-ar/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js",
+                    "column": 123,
+                    "line": 11
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "53f653b051d401fa5aed-fff192621b87c5d1ff97",
+          "file": "component-layout.spec.js",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "shared dropdown spacing and stable help panels on desktop and mobile en",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11004,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"svg\"\u001b[39m\nReceived string:    \u001b[31m\"none\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"svg\"\u001b[39m\nReceived string:    \u001b[31m\"none\"\u001b[39m\n    at /home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js:11:123",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js",
+                      "column": 123,
+                      "line": 11
+                    },
+                    "snippet": "   9 |    const select=page.locator('form[data-operation=service-order] select[name=\"lines[0][service_id]\"]');\n  10 |    const style=await select.evaluate(el=>{const s=getComputedStyle(el);return{appearance:s.appearance,padding:s.paddingInlineEnd,position:s.backgroundPosition,image:s.backgroundImage};});\n> 11 |    expect(style.appearance).toBe('none');expect(parseFloat(style.padding)).toBeGreaterThanOrEqual(40);expect(style.image).toContain('svg');expect(style.position).toContain(locale==='ar'?'14px':'100%');\n     |                                                                                                                           ^\n  12 |    await page.goto('/admin/reports');const heading=page.locator('#delivery-states .cq-section-heading');const help=heading.locator('.cq-help');const icon=help.locator('summary');\n  13 |    await icon.scrollIntoViewIfNeeded();const before=await icon.boundingBox();const title=await heading.locator('h3').boundingBox();\n  14 |    await icon.focus();await page.keyboard.press('Enter');await expect(help).toHaveAttribute('open','');await expect(help.locator('[role=note]')).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js",
+                        "column": 123,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"svg\"\u001b[39m\nReceived string:    \u001b[31m\"none\"\u001b[39m\n\n   9 |    const select=page.locator('form[data-operation=service-order] select[name=\"lines[0][service_id]\"]');\n  10 |    const style=await select.evaluate(el=>{const s=getComputedStyle(el);return{appearance:s.appearance,padding:s.paddingInlineEnd,position:s.backgroundPosition,image:s.backgroundImage};});\n> 11 |    expect(style.appearance).toBe('none');expect(parseFloat(style.padding)).toBeGreaterThanOrEqual(40);expect(style.image).toContain('svg');expect(style.position).toContain(locale==='ar'?'14px':'100%');\n     |                                                                                                                           ^\n  12 |    await page.goto('/admin/reports');const heading=page.locator('#delivery-states .cq-section-heading');const help=heading.locator('.cq-help');const icon=help.locator('summary');\n  13 |    await icon.scrollIntoViewIfNeeded();const before=await icon.boundingBox();const title=await heading.locator('h3').boundingBox();\n  14 |    await icon.focus();await page.keyboard.press('Enter');await expect(help).toHaveAttribute('open','');await expect(help.locator('[role=note]')).toBeVisible();\n    at /home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js:11:123"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:30:10.856Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-8ca35-ls-on-desktop-and-mobile-en/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-8ca35-ls-on-desktop-and-mobile-en/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-8ca35-ls-on-desktop-and-mobile-en/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/component-layout-shared-dr-8ca35-ls-on-desktop-and-mobile-en/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/component-layout.spec.js",
+                    "column": 123,
+                    "line": 11
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "53f653b051d401fa5aed-b31726f709020ede4734",
+          "file": "component-layout.spec.js",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "Arabic field errors explain required, email, password and numeric inputs before one-save submission",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15872,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:30:24.083Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53f653b051d401fa5aed-c78e658a5b44a4487ff6",
+          "file": "component-layout.spec.js",
+          "line": 22,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "daily-workflow.spec.js",
+      "file": "daily-workflow.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "daily navigation has five destinations and a cashier records service, payment and completion with one save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15792,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:30:40.651Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-45b3c439d399b68c878b",
+          "file": "daily-workflow.spec.js",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "partial payment adds the customer inline and leaves a finish action on Today",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:30:56.485Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-9662dcca9a455bf53bd1",
+          "file": "daily-workflow.spec.js",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "purchase, full receipt and supplier payment are saved together without leaving the form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:31:10.958Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-2f3d491a0aedb3aab9ac",
+          "file": "daily-workflow.spec.js",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "stock shows quantities and opens only the item selected; selling is a single save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:31:23.292Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-f6be9a7f9d96a10c1d01",
+          "file": "daily-workflow.spec.js",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "Arabic daily work, service, stock, sale and purchase screens fit mobile and desktop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16818,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:31:35.617Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-141aefc91fb14c13f610",
+          "file": "daily-workflow.spec.js",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "employee picks services from cards, sees the total and removes the last selection safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12176,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:31:52.490Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-25ecf694da8931cda9f9",
+          "file": "daily-workflow.spec.js",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "stock shortcuts preselect items and a cleared selected row stays visible for correction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:32:04.716Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-4f40ceb5605ecdcf95a4",
+          "file": "daily-workflow.spec.js",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "selected services and payment choices remain usable in English and Arabic at employee screen sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:32:16.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c700a1047f8108ba2bc7-fa5fe8abeea60ea77ad7",
+          "file": "daily-workflow.spec.js",
+          "line": 102,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "inventory-commerce.spec.js",
+      "file": "inventory-commerce.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-59–AT-66 native purchase stock sale return and money reconciliation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28605,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:32:30.749Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-20f62d715780ca394754",
+          "file": "inventory-commerce.spec.js",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "AT-67 stock duplicate replay oversale and reviewer restrictions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:32:59.403Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-300fdbed50589afe6c48",
+          "file": "inventory-commerce.spec.js",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "AT-68 Arabic guided material consumption and mobile inventory",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:33:18.431Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-5530eb09691f7030ab97",
+          "file": "inventory-commerce.spec.js",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "AT-69 Arabic immediate multi-product checkout calculates total and saves once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:33:32.624Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-a25f737adc52d8b61153",
+          "file": "inventory-commerce.spec.js",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "AT-70 native oversale recovery retains multiple lines and request key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:34:00.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-dc11acd70ef515124ac9",
+          "file": "inventory-commerce.spec.js",
+          "line": 109,
+          "column": 1
+        },
+        {
+          "title": "AT-67 separate-process stock and receipt races reconcile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:34:14.373Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-ce944a959342198b1b7d",
+          "file": "inventory-commerce.spec.js",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "AT-71 employee native assigned consumption returns and restricted roles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22431,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:34:27.763Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-f860481f36fc7aaa502c",
+          "file": "inventory-commerce.spec.js",
+          "line": 133,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "step-workflows.spec.js",
+      "file": "step-workflows.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-55 one-screen order keeps multiple services through server rejection in mobile Arabic",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19995,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <select required=\"\" aria-label=\"الخدمة\" name=\"lines[0][service_id]\" data-search-label=\"البحث في خيارات الخدمة\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <select required=\"\" aria-label=\"الخدمة\" name=\"lines[0][service_id]\" data-search-label=\"البحث في خيارات الخدمة\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /home/mohamed/Documents/CQMS/tests/e2e/step-workflows.spec.js:15:52",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/step-workflows.spec.js",
+                      "column": 52,
+                      "line": 15
+                    },
+                    "snippet": "  13 |  await login(page,'admin','ar');await page.setViewportSize({width:390,height:844});await page.goto('/admin/orders');\n  14 |  let f=form(page,'service-order');await expectSingleSave(f);\n> 15 |  await expect(f.getByLabel('الخدمة',{exact:true})).toBeVisible();\n     |                                                    ^\n  16 |  await save(f,'حفظ الطلب');expect(db('SELECT COUNT(*) n FROM orders')[0].n).toBe(0);\n  17 |  expect(await f.getByLabel('الخدمة',{exact:true}).evaluate(input=>input.validity.valueMissing)).toBe(true);\n  18 |  await f.getByLabel('العميل',{exact:true}).selectOption('1');await f.getByLabel('الدفع',{exact:true}).selectOption('0');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/step-workflows.spec.js",
+                        "column": 52,
+                        "line": 15
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('form[action$=\"/actions/service-order\"]').getByLabel('الخدمة', { exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <select required=\"\" aria-label=\"الخدمة\" name=\"lines[0][service_id]\" data-search-label=\"البحث في خيارات الخدمة\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  13 |  await login(page,'admin','ar');await page.setViewportSize({width:390,height:844});await page.goto('/admin/orders');\n  14 |  let f=form(page,'service-order');await expectSingleSave(f);\n> 15 |  await expect(f.getByLabel('الخدمة',{exact:true})).toBeVisible();\n     |                                                    ^\n  16 |  await save(f,'حفظ الطلب');expect(db('SELECT COUNT(*) n FROM orders')[0].n).toBe(0);\n  17 |  expect(await f.getByLabel('الخدمة',{exact:true}).evaluate(input=>input.validity.valueMissing)).toBe(true);\n  18 |  await f.getByLabel('العميل',{exact:true}).selectOption('1');await f.getByLabel('الدفع',{exact:true}).selectOption('0');\n    at /home/mohamed/Documents/CQMS/tests/e2e/step-workflows.spec.js:15:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:34:50.253Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/step-workflows-AT-55-one-s-44737--rejection-in-mobile-Arabic/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/step-workflows-AT-55-one-s-44737--rejection-in-mobile-Arabic/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/step-workflows-AT-55-one-s-44737--rejection-in-mobile-Arabic/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/step-workflows-AT-55-one-s-44737--rejection-in-mobile-Arabic/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/step-workflows.spec.js",
+                    "column": 52,
+                    "line": 15
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-4a48be3b120190a89f11",
+          "file": "step-workflows.spec.js",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "AT-55 payment validates the current task and preserves evidence before one posting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:35:11.790Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-1bedb4726e45b20f138e",
+          "file": "step-workflows.spec.js",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "AT-55 normal account and shift forms save once while stock adjustment retains compact confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:35:26.172Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-edc927e84a6a0dec86ac",
+          "file": "step-workflows.spec.js",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "optional customer and removable service rows preserve order and legacy draft values through validation ar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15750,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:35:44.592Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-b173a2b5076a199c7e27",
+          "file": "step-workflows.spec.js",
+          "line": 67,
+          "column": 33
+        },
+        {
+          "title": "optional customer and removable service rows preserve order and legacy draft values through validation en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15402,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:36:00.373Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-967486abfe7c15f0c581",
+          "file": "step-workflows.spec.js",
+          "line": 67,
+          "column": 33
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-15T19:27:59.458Z",
+    "duration": 496565.27999999997,
+    "expected": 25,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

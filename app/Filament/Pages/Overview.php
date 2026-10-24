@@ -2,20 +2,20 @@
 
 namespace App\Filament\Pages;
 
-use App\Domain\Workspace;
+use App\Domain\DailyWorkspace;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
 
 class Overview extends Page
 {
-    protected string $view = 'filament.pages.workspace';
+    protected string $view = 'filament.pages.daily-work';
 
     protected static ?string $slug = 'dashboard';
 
-    protected static ?string $title = 'Overview';
+    protected static ?string $title = 'Today';
 
-    protected static ?string $navigationLabel = 'Overview';
+    protected static ?string $navigationLabel = 'Today';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
 
@@ -38,6 +38,6 @@ class Overview extends Page
 
     protected function getViewData(): array
     {
-        return Workspace::data(auth()->user(), 'dashboard');
+        return DailyWorkspace::data(auth()->user());
     }
 }

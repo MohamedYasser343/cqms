@@ -9,10 +9,11 @@ final class Inventory extends CommerceAction
     public function item(array $data, ?int $id = null): int
     {
         Access::require($this->actor, 'inventory');
-        validator($data, ['code' => 'required|string|max:40', 'name' => 'required|string|max:160', 'kind' => 'required|in:retail,material,both', 'unit' => 'required|string|max:40', 'price' => 'required|integer|min:0|max:100000000000', 'active' => 'required|boolean'])->validate();
+        validator($data, ['code' => 'nullable|string|max:40', 'name' => 'required|string|max:160', 'kind' => 'required|in:retail,material,both', 'unit' => 'required|string|max:40', 'price' => 'required|integer|min:0|max:100000000000', 'active' => 'required|boolean'])->validate();
 
         return $this->atomic('stock.item', $data, function (array $data) use ($id) {
             $this->currency();
+            $data['code'] ??= Operations::reference('ITM');
             $this->check(! DB::table('stock_items')->where('code', $data['code'])->when($id, fn ($q) => $q->where('id', '!=', $id))->exists(), 'Item code already exists.');
             $row = array_intersect_key($data, array_flip(['code', 'name', 'kind', 'unit', 'price', 'active']));
             if ($id) {
@@ -82,6 +83,9 @@ final class Inventory extends CommerceAction
     public function consume(int $id, array $data): int
     {
         abort_unless($this->actor->canDo('inventory') || $this->actor->canDo('work'), 403);
+        if (! $this->actor->canDo('inventory')) {
+            Access::employee($this->actor);
+        }
         validator($data, ['line_id' => 'required|integer', 'quantity' => 'required|string', 'kind' => 'required|in:consumption,waste'])->validate();
 
         return $this->atomic('stock.consume', $data, function (array $data) use ($id) {
@@ -92,6 +96,9 @@ final class Inventory extends CommerceAction
     public function consumeMany(int $serviceLineId, array $data): int
     {
         abort_unless($this->actor->canDo('inventory') || $this->actor->canDo('work'), 403);
+        if (! $this->actor->canDo('inventory')) {
+            Access::employee($this->actor);
+        }
         validator($data, ['lines' => 'required|array|min:1|max:50', 'lines.*.item_id' => 'required|integer', 'lines.*.quantity' => 'required|string', 'lines.*.kind' => 'required|in:consumption,waste', 'note' => 'nullable|string|max:1600', 'reason' => 'required|string|min:3|max:2000'])->validate();
 
         return $this->atomic('stock.consume_many', $data, function (array $data) use ($serviceLineId): int {

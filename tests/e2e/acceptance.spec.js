@@ -13,15 +13,15 @@ const lines=(id)=>db(`SELECT * FROM order_lines WHERE order_id=${id} ORDER BY se
 
 test('AT-01 and AT-02 server authorization and own-record restrictions',async({page,browser})=>{
   await login(page,'employee');const before=db('SELECT COUNT(*) n FROM orders')[0].n;
-  for(const route of ['orders','cash','catalog','reports','administration','review'])expect((await page.goto('/admin/'+route)).status()).toBe(403);
-  await page.goto('/admin/attendance');expect((await post(page,'open-session',null,{drawer_id:2,opening_float:0})).status).toBe(403);expect((await post(page,'customer',null,{name:'Forbidden',contact:'010'})).status).toBe(403);
-  const peer=await page.request.get('/staff/6/attendance');expect(peer.status()).toBe(403);expect((await page.request.get('/staff/5/schedule')).status()).toBe(200);expect(db('SELECT COUNT(*) n FROM orders')[0].n).toBe(before);
-  const ctx=await browser.newContext();const manager=await ctx.newPage();await login(manager,'manager');expect((await manager.request.get('/staff/6/attendance')).status()).toBe(200);await ctx.close();
+  for(const route of ['orders','cash','catalog','reports','administration','approvals'])expect((await page.goto('/admin/'+route)).status()).toBe(403);
+  await page.goto('/admin/schedule');expect((await post(page,'open-session',null,{drawer_id:2,opening_float:0})).status).toBe(403);expect((await post(page,'customer',null,{name:'Forbidden',contact:'010'})).status).toBe(403);
+  const peer=await page.request.get('/staff/6/schedule');expect(peer.status()).toBe(403);expect((await page.request.get('/staff/5/schedule')).status()).toBe(200);expect(db('SELECT COUNT(*) n FROM orders')[0].n).toBe(before);
+  const ctx=await browser.newContext();const manager=await ctx.newPage();await login(manager,'manager');expect((await manager.request.get('/staff/6/schedule')).status()).toBe(200);await ctx.close();
 });
 
 test('AT-03 AT-04 dynamic service UI, duplicate rejection and issued snapshots',async({page})=>{
   await login(page);await page.goto('/admin/catalog');const f=form(page,'service');await f.getByLabel('Service code').fill('DYNAMIC');await f.getByLabel('Service name').fill('New dynamic service');await f.getByLabel('Price').fill('45.00');await save(f,'Add service');await expect(page.locator('.cq-notice')).toContainText('Saved successfully');
-  const s=db("SELECT * FROM services WHERE code='DYNAMIC'")[0];await page.goto('/admin/orders');await expect(form(page,'draft').getByLabel('Service',{exact:true})).toContainText('New dynamic service');const id=await order(page,'flexible',[{service_id:s.id,employee_id:5}]);
+  const s=db("SELECT * FROM services WHERE code='DYNAMIC'")[0];await page.goto('/admin/orders');await expect(form(page,'service-order').getByLabel('Service',{exact:true})).toContainText('New dynamic service');const id=await order(page,'flexible',[{service_id:s.id,employee_id:5}]);
   expect((await post(page,'service',null,{code:'DYNAMIC',name:'Duplicate',price:1,policy:'flexible',active:1})).status).toBe(422);
   expect((await post(page,'service',s.id,{...s,name:'Changed service',price:9000,active:0})).status).toBe(200);expect(lines(id)[0].name).toBe('New dynamic service');expect(lines(id)[0].quoted).toBe(4500);
   expect((await draftFailure(page,[{service_id:s.id}])).status).toBe(422);expect((await start(page,lines(id)[0].id)).status).toBe(200);expect((await post(page,'complete',lines(id)[0].id,{reason:'Historical work completed'})).status).toBe(200);
@@ -56,7 +56,7 @@ test('AT-16 cash requires session while noncash remains independent',async({page
 
 test('AT-19 AT-20 AT-21 AT-22 AT-23 real cancellation and refund with drawer funding',async({page})=>{
  await login(page);const id=await newOrder(page);const ls=lines(id);const p=form(page,'payment',id);await p.getByLabel('Payment method').selectOption('2');await p.getByLabel('Payment amount').fill('300.00');await p.getByLabel('External payment reference').fill('DEPOSIT-REFUND-TEST');await p.getByText('Advanced collection options',{exact:true}).click();await p.getByText('Choose allocations manually',{exact:true}).click();await p.locator(`[name="allocations[money__${ls[0].id}]"]`).fill('200.00');await p.locator(`[name="allocations[money__${ls[1].id}]"]`).fill('100.00');await save(p,'Receive payment');
- const manage=page.getByText('Manage service: Service B',{exact:true});await manage.click();let f=form(page,'cancel-line',ls[1].id);await f.getByLabel('Cancellation reason').fill('Customer canceled Service B');await save(f,'Cancel service');await expect(page.locator('[data-metric="due"]')).toContainText('400.00');await expect(page.locator('[data-metric="refund_due"]')).toContainText('100.00');
+ await page.getByText('More options and history',{exact:true}).click();const manage=page.getByText('Manage service: Service B',{exact:true});await manage.click();let f=form(page,'cancel-line',ls[1].id);await f.getByLabel('Cancellation reason').fill('Customer canceled Service B');await save(f,'Cancel service');await expect(page.locator('[data-metric="due"]')).toContainText('400.00');await page.getByText('More options and history',{exact:true}).click();await expect(page.locator(`tr[data-line-id="${ls[1].id}"] td`).last()).toContainText('100.00');
  expect((await pay(page,id,1,{allocations:{[ls[1].id]:1}})).status).toBe(422);
  const allocation=db(`SELECT a.id FROM payment_allocations a JOIN order_lines l ON l.id=a.line_id WHERE l.id=${ls[1].id}`)[0].id;
  f=form(page,'refund-request',id);await f.getByLabel('Refund amount').fill('100.00');await f.getByLabel('Refund reason').fill('Return canceled service deposit');await f.locator(`[name="allocations[money__${allocation}]"]`).fill('100.00');await save(f,'Request refund');const req=db(`SELECT id FROM refund_requests WHERE order_id=${id}`)[0].id;

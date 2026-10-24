@@ -74,11 +74,11 @@ Route::middleware(['auth', ActiveUser::class])->group(function () {
         }, 'collections.csv', ['Content-Type' => 'text/csv']);
     });
     Route::get('/staff/{employee}/{section}', function (int $employee, string $section) {
+        abort_unless($section === 'schedule', 404);
+        Access::require(auth()->user(), 'view_schedule');
         Access::ownEmployee(auth()->user(), $employee);
-        abort_unless(in_array($section, ['attendance', 'schedule']), 404);
-        $table = $section === 'attendance' ? 'attendance_intervals' : 'schedule_entries';
-        $q = DB::table($table)->where('employee_id', $employee);
-        if ($section === 'schedule' && ! auth()->user()->canDo('schedule')) {
+        $q = DB::table('schedule_entries')->select('id', 'employee_id', 'starts_at', 'ends_at', 'status')->where('employee_id', $employee);
+        if (! auth()->user()->canDo('schedule')) {
             $q->where('status', 'published');
         }
 

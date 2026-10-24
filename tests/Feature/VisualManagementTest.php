@@ -103,7 +103,7 @@ class VisualManagementTest extends TestCase
         $other = DB::table('employees')->insertGetId(['user_id' => $second->id, 'code' => 'TWO', 'name' => 'Two']);
         $staff = new Staffing($this->administrator);
         $published = $staff->schedule(['employee_id' => $employee, 'starts_at' => '2026-10-11T22:00', 'ends_at' => '2026-10-12T06:00', 'status' => 'published', 'reason' => 'Overnight test']);
-        $staff->schedule(['employee_id' => $employee, 'starts_at' => '2026-10-13T09:00', 'ends_at' => '2026-10-13T17:00', 'status' => 'draft', 'reason' => 'Private draft']);
+        DB::table('schedule_entries')->insert(['employee_id' => $employee, 'starts_at' => '2026-10-13 06:00:00', 'ends_at' => '2026-10-13 14:00:00', 'status' => 'draft', 'reason' => 'Legacy draft', 'actor_id' => $this->administrator->id]);
         $staff->schedule(['employee_id' => $other, 'starts_at' => '2026-10-12T09:00', 'ends_at' => '2026-10-12T17:00', 'status' => 'published', 'reason' => 'Other person']);
         request()->merge(['week' => '2026-10-14', 'employee_filter' => $other]);
         $view = VisualPlanning::week($first, 'schedule');
@@ -115,17 +115,7 @@ class VisualManagementTest extends TestCase
         $this->assertSame('00:00', $segment['start']);
         $this->assertSame('06:00', $segment['end']);
         $this->assertTrue($segment['continues_before']);
-        $this->assertCount(0, $view['timeline']);
         $this->assertSame(0, DB::table('attendance_intervals')->count());
         $this->assertSame(0, DB::table('cash_sessions')->count());
-    }
-
-    public function test_a_new_open_interval_has_a_visible_provisional_marker_without_counting_closed_time(): void
-    {
-        Carbon::setTestNow('2026-10-11 12:00:00');
-        $segment = VisualPlanning::segment('2026-10-11 12:00:00', null, ['start' => strtotime('2026-10-11 00:00:00 UTC'), 'end' => strtotime('2026-10-12 00:00:00 UTC')]);
-        $this->assertNotNull($segment);
-        $this->assertGreaterThan(0, $segment['width']);
-        $this->assertSame('15:00', $segment['start']);
     }
 }

@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test';
-import {login,reset,db} from './helpers.js';
+import {login,reset,db,form as operationForm} from './helpers.js';
 test.beforeEach(()=>reset());
 for(const locale of ['ar','en']){
  test(`shared dropdown spacing and stable help panels on desktop and mobile ${locale}`,async({page})=>{
   await login(page,'admin',locale);
   for(const viewport of [{width:888,height:710},{width:390,height:844}]){
    await page.setViewportSize(viewport);await page.goto('/admin/orders');
-   const select=page.locator('form[data-operation=draft] select[name=customer_id]');
+   const select=page.locator('form[data-operation=service-order] select[name="lines[0][service_id]"]');
    const style=await select.evaluate(el=>{const s=getComputedStyle(el);return{appearance:s.appearance,padding:s.paddingInlineEnd,position:s.backgroundPosition,image:s.backgroundImage};});
    expect(style.appearance).toBe('none');expect(parseFloat(style.padding)).toBeGreaterThanOrEqual(40);expect(style.image).toContain('svg');expect(style.position).toContain(locale==='ar'?'14px':'100%');
    await page.goto('/admin/reports');const heading=page.locator('#delivery-states .cq-section-heading');const help=heading.locator('.cq-help');const icon=help.locator('summary');
@@ -19,16 +19,16 @@ for(const locale of ['ar','en']){
  });
 }
 
-test('Arabic field errors explain required and email inputs, clear after edits and never post before confirmation',async({page})=>{
- await login(page,'admin','ar');await page.setViewportSize({width:888,height:710});await page.goto('/admin/orders');const form=page.locator('form[data-operation=customer]');
- let posts=0;page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/actions/customer'))posts++;});
- await form.locator('[data-wizard-next]').click();const name=form.getByLabel('اسم العميل');const contact=form.getByLabel('الهاتف أو البريد الإلكتروني');
+test('Arabic field errors explain required, email, password and numeric inputs before one-save submission',async({page})=>{
+ await login(page,'admin','ar');await page.setViewportSize({width:888,height:710});await page.goto('/admin/orders');const form=operationForm(page,'service-order');await form.locator('[name="lines[0][service_id]"]').selectOption('1');await form.locator('[name=collect_now]').selectOption('0');
+ let posts=0;page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/actions/service-order'))posts++;});
+ await form.getByRole('button',{name:'حفظ الطلب',exact:true}).click();const name=form.getByLabel('اسم العميل');const contact=form.getByLabel('الهاتف أو البريد الإلكتروني');
  await expect(name).toBeFocused();await expect(name).toHaveAttribute('aria-invalid','true');await expect(form.locator('.cq-field-error')).toHaveText(['أدخل اسم العميل للمتابعة.','أدخل الهاتف أو البريد الإلكتروني للمتابعة.']);
  const errorId=await name.getAttribute('aria-describedby');await expect(form.locator(`#${errorId}`)).toHaveAttribute('role','alert');expect(await form.evaluate(f=>f.noValidate)).toBe(true);expect(posts).toBe(0);
  await form.screenshot({path:'test-results/components-arabic-validation.png'});await name.fill('عميل واجهة');await contact.fill('01022334455');await expect(form.locator('.cq-field-error')).toHaveCount(0);await expect(name).not.toHaveAttribute('aria-invalid','true');
- await form.locator('[data-wizard-next]').click();await form.locator('[data-review-start]').click();await form.locator('[data-review-confirm]').click();await expect(page.locator('.cq-notice')).toBeVisible();expect(posts).toBe(1);expect(db("SELECT COUNT(*) n FROM customers WHERE name='عميل واجهة'")[0].n).toBe(1);
- await page.goto('/admin/administration');const account=page.locator('form[data-operation=user]').first();await account.getByLabel('اسم صاحب الحساب').fill('اختبار');await account.getByLabel('البريد الإلكتروني للحساب').fill('incorrect');await account.locator('[data-wizard-next]').click();await expect(account.locator('.cq-field-error')).toContainText('بريدًا إلكترونيًا صحيحًا');await expect(account.getByLabel('البريد الإلكتروني للحساب')).toBeFocused();
- await account.getByLabel('البريد الإلكتروني للحساب').fill('layout@cqms.test');await account.locator('[data-wizard-next]').click();await account.getByLabel('كلمة مرور الحساب').fill('short');await account.locator('[data-review-start]').click();await expect(account.locator('.cq-field-error')).toContainText('12 أحرف على الأقل');
- const settings=page.locator('form[data-operation=settings]');await settings.locator('[data-wizard-next]').click();await settings.locator('[data-wizard-next]').click();const width=settings.getByLabel('عرض الإيصال بالمليمتر');await width.fill('120');await settings.locator('[data-review-start]').click();await expect(settings.locator('.cq-field-error')).toContainText('100');await width.fill('50');await settings.locator('[data-review-start]').click();await expect(settings.locator('.cq-field-error')).toContainText('58');await width.fill('80');await expect(settings.locator('.cq-field-error')).toHaveCount(0);
+ await expect(form.locator('.cq-confirm-panel')).toHaveCount(0);await form.getByRole('button',{name:'حفظ الطلب',exact:true}).click();await expect(page.locator('.cq-notice')).toBeVisible();expect(posts).toBe(1);expect(db("SELECT COUNT(*) n FROM customers WHERE name='عميل واجهة'")[0].n).toBe(1);
+ await page.goto('/admin/administration');const account=page.locator('form[data-operation=user]').first();await account.getByLabel('اسم صاحب الحساب').fill('اختبار');await account.getByLabel('كلمة مرور الحساب').fill('Component-check-only-2026!');await account.getByLabel('البريد الإلكتروني للحساب').fill('incorrect');await account.locator('[data-review-start]').click();await expect(account.locator('.cq-field-error')).toContainText('بريدًا إلكترونيًا صحيحًا');await expect(account.getByLabel('البريد الإلكتروني للحساب')).toBeFocused();
+ await account.getByLabel('البريد الإلكتروني للحساب').fill('layout@cqms.test');await account.getByLabel('كلمة مرور الحساب').fill('short');await account.locator('[data-review-start]').click();await expect(account.locator('.cq-field-error')).toContainText('12 أحرف على الأقل');
+ const settings=page.locator('form[data-operation=settings]');const width=settings.getByLabel('عرض الإيصال بالمليمتر');await width.fill('120');await settings.locator('[data-review-start]').click();await expect(settings.locator('.cq-field-error')).toContainText('100');await width.fill('50');await settings.locator('[data-review-start]').click();await expect(settings.locator('.cq-field-error')).toContainText('58');await width.fill('80');await expect(settings.locator('.cq-field-error')).toHaveCount(0);
 
 });

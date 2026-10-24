@@ -13,9 +13,9 @@ class Inventory extends Page
 
     protected static ?string $slug = 'inventory';
 
-    protected static ?string $title = 'Inventory';
+    protected static ?string $title = 'Stock';
 
-    protected static ?string $navigationLabel = 'Inventory';
+    protected static ?string $navigationLabel = 'Stock';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-cube';
 

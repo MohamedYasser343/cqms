@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Domain\Administration;
 use App\Domain\Corrections;
+use App\Domain\DailyOperations;
 use App\Domain\Inventory;
 use App\Domain\Money;
 use App\Domain\Operations;
 use App\Domain\ProductSales;
 use App\Domain\Purchasing;
 use App\Domain\Staffing;
+use App\Filament\Pages\Overview;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -66,6 +68,9 @@ final class ActionController
         }
         try {
             $result = match ($action) {
+                'service-order' => (new DailyOperations($request->user()))->serviceOrder($data),
+                'quick-purchase' => (new DailyOperations($request->user()))->purchase($data),
+                'finish-service' => (new DailyOperations($request->user()))->finishService($id, $data),
                 'stock-item' => $inventory->item($data, $id),
                 'stock-count','stock-adjust' => $inventory->adjust($id, $data),
                 'materials' => $inventory->consumeMany($id, $data),
@@ -85,7 +90,7 @@ final class ActionController
                 'service' => $op->service($data, $id), 'customer' => $op->customer($data), 'draft' => $op->draft($data), 'issue' => $op->issue($id, $data), 'revise' => $op->revise($id, $data), 'assign' => $op->assign($id, ! empty($data['employee_id']) ? (int) $data['employee_id'] : null, $data['reason'] ?? ''),
                 'start','complete' => $op->work($id, $action, $data),'payment' => $op->payment($id, $data),'credit' => $op->credit($id, $data),'cancel-line' => $op->credit($id, $data, true),'refund-request' => $op->requestRefund($id, $data),'refund-approve' => $op->reviewRefund($id, 'approve', $data),'refund-reject' => $op->reviewRefund($id, 'reject', $data),'refund-cancel' => $op->reviewRefund($id, 'cancel', $data),'disburse' => $op->disburse($id, $data),'close-order' => $op->closeOrder($id),'reopen' => $op->reopen($id, $data),
                 'open-session' => $op->openSession($data),'movement' => $op->movement($id, $data),'close-session' => $op->closeSession($id, $data),'review-session' => $op->reviewSession($id, $data),
-                'template' => $staff->template($data, $id),'schedule' => $staff->schedule($data, $id),'generate' => $staff->generate($data),'publish' => $staff->publish($data['ids'] ?? []),'clock-in' => $staff->clock('in', $data),'clock-out' => $staff->clock('out', $data),'correction' => $staff->correction($id, $data),'correction-approve' => $staff->reviewCorrection($id, 'approve', $data),'correction-reject' => $staff->reviewCorrection($id, 'reject', $data),
+                'schedule' => $staff->schedule($data, $id), 'cancel-schedule' => $staff->cancel($id),
                 'settings' => $admin->settings($data),'user' => $admin->user($data, $id),'drawer' => $admin->master('drawers', $data, $id),'method' => $admin->master('payment_methods', $data, $id),default => abort(404),
             };
         } catch (QueryException|\PDOException $e) {
@@ -97,11 +102,14 @@ final class ActionController
         }
         $target = $request->input('return_to', '/admin');
         abort_unless(is_string($target) && str_starts_with($target, '/admin') && ! str_starts_with($target, '//'), 400);
-        if ($action === 'purchase') {
+        if ($action === 'stock-item' && $id === null) {
+            $target = '/admin/inventory?item='.$result.'#item-'.$result;
+        }
+        if (in_array($action, ['purchase', 'quick-purchase'], true)) {
             $target = '/admin/purchasing?purchase='.$result;
         }
-        if ($action === 'product-sale') {
-            $target = '/admin/product-sales?sale='.$result;
+        if (in_array($action, ['product-sale', 'service-order'], true)) {
+            $target = Overview::getUrl(isAbsolute: false);
         }
         if ($action === 'draft') {
             $target = '/admin/orders?order='.$result;
@@ -116,26 +124,28 @@ final class ActionController
         }
 
         $next = match ($action) {
+            'service-order' => 'Saved to the sales log.',
+            'quick-purchase' => 'The purchase is saved with the goods and payment you recorded.',
+            'finish-service' => 'The service is finished.',
             'purchase' => 'Receive the goods when they arrive. Supplier payment is a separate action.',
             'purchase-receive' => 'The goods are in stock. Review the supplier balance before recording actual payment.',
-            'product-sale' => $sales->balance($result)['due'] > 0 ? 'The products have left stock. Collect the remaining balance when the customer pays.' : 'The sale is paid. Print the saved payment receipt.',
+            'product-sale' => 'Saved to the sales log.',
             'product-return' => 'The manager-approved return is saved. Return any money owed using the original receipt.',
             'materials','material-consume','material-return','stock-count','stock-adjust' => 'The stock movement is saved. Review the available quantity and movement history.',
             'customer' => 'Choose this customer in New order.',
             'draft','edit-draft' => 'Review the services and choose how the customer will pay before confirming the order.',
             'issue' => 'Follow the next step shown on this order for payment or work.',
             'payment' => 'Print the receipt and check the remaining balance and next step.',
-            'refund-request','correction' => 'Your request is waiting for manager review. The original records remain unchanged until approval.',
+            'refund-request' => 'Your request is waiting for manager review. The original records remain unchanged until approval.',
             'refund-approve' => 'The refund is approved. Return the money using Disburse refund when it is actually paid.',
             'disburse' => 'The money returned is recorded. Print the refund receipt and check the order balance.',
-            'schedule','generate' => 'Review the calendar. Publish draft shifts when the plan is ready.',
-            'publish' => 'Published shifts are now visible to the assigned employees.',
-            'open-session' => 'Your drawer is ready for cash collections. Attendance is recorded separately.',
+            'schedule' => 'The shift is saved and visible to the assigned employee.',
+            'cancel-schedule' => 'The shift is canceled. The calendar is updated.',
+            'open-session' => 'Your drawer is ready for cash collections.',
             'close-session' => 'This cash session is closed. Print its reconciliation; open a new session before collecting more cash.',
-            'clock-in','clock-out' => 'Your attendance is saved. Review your timeline; your cash session is independent.',
             default => 'The change is saved. Check the updated record before your next action.',
         };
 
-        return redirect($target)->with('success', __('Saved successfully.'))->with('next_step', __($next))->with('commerce_receipt', $receipt);
+        return redirect($target)->with('success', __('Saved successfully.'))->with('next_step', __($next))->with('commerce_receipt', $receipt)->with('saved_sale', in_array($action, ['service-order', 'product-sale'], true) ? ['kind' => $action === 'service-order' ? 'service' : 'product', 'id' => $result] : null);
     }
 }

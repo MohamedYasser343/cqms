@@ -4,7 +4,6 @@ namespace App\Domain;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 final class Reporting
@@ -96,14 +95,13 @@ SQL, array_fill(0, 8, $cutoff));
         return compact('series', 'delivery', 'payment', 'balances', 'bucket');
     }
 
-    /** @return array{filters: array, report: array, breakdowns: array, charts: array, employeeHours: Collection, recordRows: LengthAwarePaginator} */
+    /** @return array{filters: array, report: array, breakdowns: array, charts: array, recordRows: LengthAwarePaginator} */
     public static function viewData(): array
     {
         $filters = self::filters();
         $report = self::financial($filters['start'], $filters['end']);
         $breakdowns = self::breakdowns($filters['start'], $filters['end']);
         $charts = self::charts($filters);
-        $employeeHours = DB::table('employees')->orderBy('name')->get()->map(fn ($employee) => ['employee' => $employee, 'hours' => Staffing::hours($employee->id, $filters['start'], $filters['end'], true)]);
         $receipts = DB::table('payments')->whereBetween('posted_at', [$filters['start'], $filters['end']])->select('id', 'reference', 'amount', 'posted_at')->selectRaw("'payment' as kind");
         $returns = DB::table('refunds')->whereBetween('posted_at', [$filters['start'], $filters['end']])->select('id', 'reference', 'amount', 'posted_at')->selectRaw("'refund' as kind");
         $recordRows = DB::query()->fromSub($receipts->unionAll($returns), 'records')->orderBy('posted_at')->orderBy('reference')->paginate(25, ['*'], 'collections_page')->withQueryString();
@@ -118,7 +116,7 @@ SQL, array_fill(0, 8, $cutoff));
             ->select('s.*', 'u.name as cashier', 'p.name as method', 'c.reference as session')
             ->orderBy('s.posted_at')->orderBy('s.id')->paginate(25, ['*'], 'commerce_page')->withQueryString();
 
-        return compact('commerceRecords', 'commerce', 'filters', 'report', 'breakdowns', 'charts', 'employeeHours', 'recordRows');
+        return compact('commerceRecords', 'commerce', 'filters', 'report', 'breakdowns', 'charts', 'recordRows');
     }
 
     public static function balances(): array

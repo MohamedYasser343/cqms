@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-15",
+  "dataset": {
+    "synthetic": true,
+    "orders": 10000,
+    "lines": 30000,
+    "payments": 20000,
+    "stockItems": 1000,
+    "purchases": 5000,
+    "productSales": 5000,
+    "serviceConsumptions": 5000,
+    "commerceSettlements": 10000,
+    "stockMovements": 15000
+  },
+  "browserUsers": 5,
+  "server": "PHP development server, 5 workers, opcode cache, SQLite WAL",
+  "host": "local validation host",
+  "targetMilliseconds": 2000,
+  "targetEnforced": true,
+  "targetAchieved": false,
+  "samples": [
+    {
+      "role": "admin",
+      "route": "/admin/inventory",
+      "milliseconds": 1745,
+      "status": 200,
+      "timing": {
+        "server": 280,
+        "download": 4,
+        "dom": 768
+      }
+    },
+    {
+      "role": "manager",
+      "route": "/admin/purchasing",
+      "milliseconds": 2305,
+      "status": 200,
+      "timing": {
+        "server": 355,
+        "download": 12,
+        "dom": 1536
+      }
+    },
+    {
+      "role": "cashier",
+      "route": "/admin/product-sales",
+      "milliseconds": 2259,
+      "status": 200,
+      "timing": {
+        "server": 312,
+        "download": 3,
+        "dom": 1547
+      }
+    },
+    {
+      "role": "cashier2",
+      "route": "/admin/orders",
+      "milliseconds": 1351,
+      "status": 200,
+      "timing": {
+        "server": 191,
+        "download": 4,
+        "dom": 558
+      }
+    },
+    {
+      "role": "reviewer",
+      "route": "/admin/reports",
+      "milliseconds": 2564,
+      "status": 200,
+      "timing": {
+        "server": 1329,
+        "download": 6,
+        "dom": 929
+      }
+    },
+    {
+      "role": "admin",
+      "route": "payment posting",
+      "milliseconds": 125,
+      "status": 200
+    }
+  ]
+}

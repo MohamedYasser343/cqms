@@ -11,17 +11,17 @@ async function stock(page, code='SIMPLE',kind='retail') {
  return result.body.id;
 }
 
-test('walk-in checkout starts with items and full payment, preserves review and prints the saved receipt',async({page})=>{
+test('walk-in checkout starts with items and full payment, saves once and prints the saved receipt',async({page})=>{
  await login(page);const item=await stock(page);
  expect((await post(page,'open-session',null,{drawer_id:1,opening_float:10000})).status).toBe(200);
  await page.goto('/admin/product-sales');const f=form(page,'product-sale');
- await expect(f.getByLabel('Stock item',{exact:true})).toBeVisible();
+ await expect(f.locator('[data-catalog-grid]')).toBeVisible();
  await f.getByLabel('Stock item',{exact:true}).selectOption(String(item));
- await f.locator('[data-wizard-next]').click();
+ await expect(f.locator('[data-review-confirm]')).toHaveCount(0);
  await expect(f.getByLabel('Collect now',{exact:true})).toHaveValue('1');
  await expect(f.getByLabel('Checkout amount',{exact:true})).toHaveValue('50.00');
  await expect(f.getByLabel('Checkout amount',{exact:true})).toHaveAttribute('readonly','');
- await expect(f.getByLabel('Collect now',{exact:true}).locator('option[value="0"]')).toHaveJSProperty('disabled',true);
+ await f.getByRole('button',{name:'Pay later',exact:true}).click();await expect(f.getByLabel('Customer',{exact:true})).toHaveAttribute('required','');await f.getByRole('button',{name:'Paid in full now',exact:true}).click();
  await f.getByLabel('Cash tender',{exact:true}).fill('60');
  await save(f,'Create product sale');
  await expect(page.locator('.cq-receipt-link')).toBeVisible();
@@ -30,7 +30,7 @@ test('walk-in checkout starts with items and full payment, preserves review and 
 
 test('purchase keeps item rows while adding a supplier and receives a whole delivery once',async({page})=>{
  await login(page);const one=await stock(page,'A');const two=await stock(page,'B');
- await page.goto('/admin/purchasing');const f=form(page,'purchase');
+ await page.goto('/admin/purchasing');const f=form(page,'quick-purchase');
  await f.getByLabel('Stock item',{exact:true}).selectOption(String(one));
  await f.getByLabel('Quantity',{exact:true}).fill('2');await f.getByLabel('Purchase unit price',{exact:true}).fill('12');
  await f.getByRole('button',{name:'Add another item',exact:true}).click();
@@ -46,7 +46,9 @@ test('purchase keeps item rows while adding a supplier and receives a whole deli
  await expect(f.getByLabel('Supplier',{exact:true})).toContainText('Inline supplier');
  await expect(supplierForm.locator('[name="request_key"]')).not.toHaveValue(supplierKey);
  await expect(f.getByLabel('Quantity',{exact:true}).nth(1)).toHaveValue('3');
- await save(f,'Create purchase');await expect(page).toHaveURL(/purchase=\d+/);
+ await f.getByLabel('Goods',{exact:true}).selectOption('0');
+ await f.getByLabel('Supplier payment',{exact:true}).selectOption('0');
+ await save(f,'Save purchase');await expect(page).toHaveURL(/purchase=\d+/);
  const id=Number(new URL(page.url()).searchParams.get('purchase'));const delivery=form(page,'purchase-receive',id);
  await delivery.getByRole('button',{name:'Receive all remaining',exact:true}).click();
  await save(delivery,'Receive goods');
@@ -75,7 +77,7 @@ test('assigned service records multiple materials and exposes only unreturned or
   await page.screenshot({path:`test-results/simplified-materials-${locale}-${width}.png`,fullPage:true});
  }}
  const original=db("select id from stock_movements where kind='consumption'")[0].id;
- const unused=form(page,'material-return',original);await expect(unused.getByLabel('Quantity returned',{exact:true})).toHaveValue('0.5');
+ const unused=form(page,'material-return',original);await page.locator(`form[data-operation="material-return"][action$="/${original}"]`).locator('xpath=ancestor::details[1]/summary').click();await expect(unused.getByLabel('Quantity returned',{exact:true})).toHaveValue('0.5');
  await save(unused,'Return unused material');
  await expect(page.locator(`form[data-operation="material-return"][action$="/${original}"]`)).toHaveCount(0);
 });
@@ -108,12 +110,13 @@ test('failed smaller refund retains the actual amount instead of replacing it wi
 test('named partial checkout leaves the exact debt visible in the attention list',async({page})=>{
  await login(page);const item=await stock(page);
  await page.goto('/admin/product-sales');const f=form(page,'product-sale');
- await f.getByLabel('Stock item',{exact:true}).selectOption(String(item));await f.locator('[data-wizard-next]').click();
+ await f.getByLabel('Stock item',{exact:true}).selectOption(String(item));
  await f.getByLabel('Customer',{exact:true}).selectOption('1');await f.getByLabel('Collect now',{exact:true}).selectOption('2');
  await expect(f.getByLabel('Checkout amount',{exact:true})).not.toHaveAttribute('readonly','');
  await f.getByLabel('Checkout amount',{exact:true}).fill('20');await f.getByLabel('Payment method',{exact:true}).selectOption('2');await f.getByLabel('External reference',{exact:true}).fill('PARTIAL');await save(f,'Create product sale');
  expect(db('select amount from commerce_settlements')).toEqual([{amount:2000}]);
  const reference=db('select reference from product_sales')[0].reference;
+ await expect(page).toHaveURL(/admin\/dashboard$/);await expect(page.locator(`[data-sale-kind="product"]`).filter({hasText:reference})).toContainText('30.00');await page.goto('/admin/product-sales');await page.getByText('Recent product sales',{exact:true}).click();
  await page.getByLabel('Needs attention',{exact:true}).selectOption('due');await page.getByRole('button',{name:'Search',exact:true}).click();
  await expect(page).toHaveURL(/status=due/);const row=page.getByRole('row').filter({hasText:reference});await expect(row).toContainText('30.00');await expect(row).toContainText('Partially paid');
 });
@@ -130,7 +133,10 @@ test('counted stock and delivery screens work in Arabic and English at mobile ta
    await page.goto('/admin/purchasing?purchase='+purchase.body.id);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
    await page.screenshot({path:`test-results/simplified-purchase-${locale}-${width}.png`,fullPage:true});
-   await page.goto('/admin/inventory');const f=form(page,'stock-count',item);
+   await page.goto('/admin/inventory');
+   await expect(form(page,'stock-count',item)).toHaveCount(0);
+   await page.locator(`[data-stock-row="${item}"]`).getByRole('link',{name:'منتج الاختبار',exact:true}).click();
+   await expect(page).toHaveURL(new RegExp(`item=${item}.*#item-${item}$`));const f=form(page,'stock-count',item);
    await f.getByLabel(locale==='ar'?'الكمية المعدودة':'Counted quantity',{exact:true}).fill(locale==='ar'?'٩٫٥':'9.5');
    await expect(f.locator('[data-count-difference]')).toHaveText('−0.500');
    await expect(f.getByLabel(locale==='ar'?'تكلفة الوحدة الواردة':'Incoming unit cost',{exact:true})).toBeHidden();

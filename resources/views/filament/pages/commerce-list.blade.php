@@ -1,5 +1,4 @@
 <div class="cq-card">
-<h3>{{ __($isPurchase?'Recent purchases':'Recent product sales') }}</h3>
 <form class="cq-page-filter">
 <x-field :label="$isPurchase?'Find purchase by reference or supplier':'Find sale by reference or customer'" name="q" :value="request('q','')"/>
 <x-select label="Needs attention" name="status"><option value="">{{ __('All records') }}</option><option value="due" @selected(request('status')==='due')>{{ __('Payment due') }}</option><option value="refund_due" @selected(request('status')==='refund_due')>{{ __('Refunds due') }}</option>@if($isPurchase)<option value="waiting" @selected(request('status')==='waiting')>{{ __('Waiting for receipt') }}</option>@endif</x-select>

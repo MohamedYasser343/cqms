@@ -19,7 +19,7 @@ test('Phase 7 complete-scope reports exports and immutable receipt layouts in Ar
  const receipts=db("select * from commerce_settlements where document_type='sale'");expect(receipts).toHaveLength(1);
  for(const locale of ['ar','en']){
   await page.goto('/language/'+locale);
-  await page.goto('/admin/dashboard');
+  await page.goto('/admin/reports');
   await expect(page.getByText(locale==='ar'?'الأرصدة المستحقة للموردين':'Supplier balances owed',{exact:true})).toBeVisible();
   for(const width of [360,768,1440]){
    await page.setViewportSize({width,height:1000});await page.goto('/admin/reports');

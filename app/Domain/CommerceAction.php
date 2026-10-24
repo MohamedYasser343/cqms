@@ -70,6 +70,24 @@ abstract class CommerceAction
         });
     }
 
+    protected function prepareCashCheckout(array $checkout): void
+    {
+        if (! array_key_exists('opening_float', $checkout) || DB::table('payment_methods')->where('id', $checkout['method_id'] ?? null)->value('kind') !== 'cash') {
+            return;
+        }
+        Access::require($this->actor, 'cash');
+        if (DB::table('cash_sessions')->where('cashier_id', $this->actor->id)->whereNull('closed_at')->exists()) {
+            return;
+        }
+        $drawers = DB::table('drawers')->where('active', 1)->pluck('id');
+        $drawerId = $checkout['drawer_id'] ?? ($drawers->count() === 1 ? $drawers->first() : null);
+        validator(['drawer_id' => $drawerId, 'opening_float' => $checkout['opening_float']], [
+            'drawer_id' => 'required|integer',
+            'opening_float' => 'required|integer|min:0|max:100000000000',
+        ])->validate();
+        (new Operations($this->actor))->openSession(['drawer_id' => $drawerId, 'opening_float' => $checkout['opening_float']]);
+    }
+
     protected function currency(): array
     {
         $settings = DB::table('settings')->pluck('value', 'key');

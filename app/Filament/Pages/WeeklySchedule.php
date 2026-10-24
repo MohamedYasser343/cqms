@@ -15,7 +15,7 @@ class WeeklySchedule extends Page
 
     protected static ?string $title = 'Weekly schedule';
 
-    protected static ?string $navigationLabel = 'Weekly schedule';
+    protected static ?string $navigationLabel = 'Schedule';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-calendar-days';
 
@@ -33,7 +33,7 @@ class WeeklySchedule extends Page
 
     public static function canAccess(): bool
     {
-        return auth()->user()?->active && auth()->user()->canDo('attendance') ?? false;
+        return auth()->user()?->active && auth()->user()->canDo('view_schedule') ?? false;
     }
 
     protected function getViewData(): array

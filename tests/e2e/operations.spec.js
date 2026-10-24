@@ -27,10 +27,9 @@ test('AT-13 AT-27 EX-03 exact drawer reconciliation and variance explanation',as
  await page.goto('/admin/cash');let f=form(page,'close-session',session);await f.locator('..').locator(':scope > summary').click();await f.getByLabel('Counted cash').fill('510.00');await f.getByLabel('Variance or forced closure reason').fill('Physical drawer short by 10 currency units');await save(f,'Close cash session');const s=db(`SELECT * FROM cash_sessions WHERE id=${session}`)[0];expect(s.expected).toBe(52000);expect(s.variance).toBe(-1000);expect(db(`SELECT COUNT(*) n FROM cash_movements WHERE session_id=${session} AND kind='payment'`)[0].n).toBe(1);
 });
 
-test('AT-35 EX-04 report planned 450, actual 520 and outside 70 minutes',async({page})=>{
- await login(page);await post(page,'schedule',null,{employee_id:5,starts_at:'2026-10-09T09:00:00+03:00',ends_at:'2026-10-09T17:00:00+03:00',break_minutes:30,status:'published',reason:'Worked example schedule'});
- execute("INSERT INTO attendance_intervals (employee_id,original_in,original_out,effective_in,effective_out,in_key) VALUES (5,'2026-10-09 05:50:00','2026-10-09 10:00:00','2026-10-09 05:50:00','2026-10-09 10:00:00','EX04-A'),(5,'2026-10-09 10:30:00','2026-10-09 15:00:00','2026-10-09 10:30:00','2026-10-09 15:00:00','EX04-B')");
- await page.goto('/admin/reports?from=2026-10-09&to=2026-10-09');const row=page.locator('.cq-card').filter({has:page.getByRole('heading',{name:'Planned versus actual hours'})}).locator('tr').filter({has:page.getByRole('cell',{name:'Employee',exact:true})});const cells=await row.locator('td').allTextContents();expect(cells).toEqual(['Employee','450','520','70','70','0']);
+test('reports exclude removed attendance and break tracking',async({page})=>{
+ await login(page);await page.goto('/admin/reports');await expect(page.getByRole('heading',{name:'Planned versus actual hours'})).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'Attendance timing exceptions'})).toHaveCount(0);await expect(page.locator('[data-chart="attendance-hours"]')).toHaveCount(0);
 });
 
 test('AT-39 AT-40 AT-49 reports, cutoff, safe export and repeatable print layouts',async({page})=>{
@@ -40,18 +39,18 @@ test('AT-39 AT-40 AT-49 reports, cutoff, safe export and repeatable print layout
 });
 
 test('AT-42 main workflow and assets operate with external network blocked',async({page,context})=>{
- const external=[];await context.route('**/*',route=>{if(new URL(route.request().url()).hostname!=='127.0.0.1'){external.push(route.request().url());return route.abort();}return route.continue();});await login(page);const id=await issued(page);expect((await pay(page,id,1000)).status).toBe(200);await page.goto('/admin/attendance');await save(form(page,'clock-in'),'Clock in');await page.goto('/print/order/'+id);await expect(page.getByText('Order:',{exact:false})).toBeVisible();expect(external).toEqual([]);
+ const external=[];await context.route('**/*',route=>{if(new URL(route.request().url()).hostname!=='127.0.0.1'){external.push(route.request().url());return route.abort();}return route.continue();});await login(page);const id=await issued(page);expect((await pay(page,id,1000)).status).toBe(200);await page.goto('/admin/schedule');await page.goto('/print/order/'+id);await expect(page.getByText('Order:',{exact:false})).toBeVisible();expect(external).toEqual([]);
 });
 
 test('AT-44 consistent online snapshot restores into isolated deployment and permits login',async({page,browser})=>{
- await login(page);const id=await issued(page);await pay(page,id,300);await post(page,'open-session',null,{drawer_id:1,opening_float:200});await pay(page,id,100,{method_id:1,tendered:100});await post(page,'clock-in',null,{request_key:k()});const env={...process.env,APP_ENV:'testing',DB_URL:'',DB_CONNECTION:'sqlite',DB_DATABASE:process.cwd()+'/storage/cqms-e2e.sqlite',CACHE_STORE:'array',SESSION_DRIVER:'file',APP_DEBUG:'false'};
+ await login(page);const id=await issued(page);await pay(page,id,300);await post(page,'open-session',null,{drawer_id:1,opening_float:200});await pay(page,id,100,{method_id:1,tendered:100});const env={...process.env,APP_ENV:'testing',DB_URL:'',DB_CONNECTION:'sqlite',DB_DATABASE:process.cwd()+'/storage/cqms-e2e.sqlite',CACHE_STORE:'array',SESSION_DRIVER:'file',APP_DEBUG:'false'};
  const keyed=data=>({...data,request_key:k()});
  const stock=await post(page,'stock-item',null,keyed({code:'RESTORE-P7',name:'Restored product',kind:'retail',unit:'piece',price:1000,active:1}));expect(stock.status).toBe(200);
  const supplier=await post(page,'supplier',null,keyed({name:'Restore supplier',contact:'01012345678'}));expect(supplier.status).toBe(200);
  const purchase=await post(page,'purchase',null,keyed({supplier_id:supplier.body.id,lines:[{item_id:stock.body.id,quantity:'2',unit_price:200}]}));expect(purchase.status).toBe(200);
  expect((await post(page,'purchase-receive',purchase.body.id,keyed({line_id:db('select id from purchase_lines')[0].id,quantity:'2'}))).status).toBe(200);
  expect((await post(page,'product-sale',null,keyed({collect_now:'1',lines:[{item_id:stock.body.id,quantity:'1'}],checkout:{amount:1000,method_id:2,external_reference:'RESTORE-COMMERCE'}}))).status).toBe(200);
- const backup=execFileSync('php',['artisan','cqms:backup','--no-ansi'],{env,encoding:'utf8'}).trim();const target=process.cwd()+'/storage/cqms-restored-'+Date.now()+'.sqlite';execFileSync('php',['artisan','cqms:restore',backup,target,'--no-ansi'],{env});const restored=JSON.parse(execFileSync('python3',['-c',"import sqlite3,json,sys\nc=sqlite3.connect(sys.argv[1]);print(json.dumps([c.execute('SELECT COUNT(*) FROM users').fetchone()[0],c.execute('SELECT SUM(amount) FROM payments').fetchone()[0],c.execute('SELECT COUNT(*) FROM attendance_intervals').fetchone()[0],c.execute('SELECT opening_float FROM cash_sessions').fetchone()[0],c.execute('SELECT SUM(direction*amount) FROM cash_movements').fetchone()[0]]))",target],{encoding:'utf8'}));expect(restored).toEqual([7,400,1,200,100]);
+ const backup=execFileSync('php',['artisan','cqms:backup','--no-ansi'],{env,encoding:'utf8'}).trim();const target=process.cwd()+'/storage/cqms-restored-'+Date.now()+'.sqlite';execFileSync('php',['artisan','cqms:restore',backup,target,'--no-ansi'],{env});const restored=JSON.parse(execFileSync('python3',['-c',"import sqlite3,json,sys\nc=sqlite3.connect(sys.argv[1]);print(json.dumps([c.execute('SELECT COUNT(*) FROM users').fetchone()[0],c.execute('SELECT SUM(amount) FROM payments').fetchone()[0],c.execute('SELECT COUNT(*) FROM attendance_intervals').fetchone()[0],c.execute('SELECT opening_float FROM cash_sessions').fetchone()[0],c.execute('SELECT SUM(direction*amount) FROM cash_movements').fetchone()[0]]))",target],{encoding:'utf8'}));expect(restored).toEqual([7,400,0,200,100]);
  const restorePort=Number(process.env.CQMS_E2E_PORT||8097)+1;
  const restoreUrl=`http://127.0.0.1:${restorePort}`;
  const proc=spawn('php',['artisan','serve','--host=127.0.0.1',`--port=${restorePort}`,'--no-reload','--no-interaction'],{env:{...env,DB_DATABASE:target,APP_URL:restoreUrl},stdio:'ignore',detached:true});

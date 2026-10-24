@@ -1,6 +1,6 @@
 @props(['action','id'=>null,'label'=>'Save','returnTo'=>null,'compact'=>false])
 @php
-    $guided = !in_array($action,['clock-in','clock-out','start','complete']);
+    $guided = in_array($action,['refund-request','refund-approve','disburse','product-return','purchase-return','product-refund','supplier-refund','credit','cancel-line','stock-count','stock-adjust']);
     $retry = old('_operation') === $action && (string) old('_record') === (string) $id;
     $validationMessages = array_map(fn($message)=>__($message), [
         'required' => 'Enter :field to continue.',
@@ -27,12 +27,11 @@
         'refund-request','refund-approve','refund-cancel','disburse' => 'Check the original receipt, amount and reason. Approval and actually returning money are separate steps.',
         'open-session' => 'Choose your drawer and enter the cash physically present before you start collecting.',
         'close-session' => 'Count the cash physically present, compare it with expected cash, and explain any difference before closing.',
-        'schedule','generate','publish' => 'Choose the employee and dated times, review the shifts, then confirm. Draft shifts must be published before employees see them.',
-        'correction','correction-approve','correction-reject' => 'Check the actual work times and explain the correction. Original clock events are kept; a manager must approve changes.',
+        'schedule' => 'Choose the employee and shift times, then save.',
         default => 'Complete the required details. Review what will change before confirming.',
     };
 @endphp
-<form method="post" action="{{ route('operation',['action'=>$action,'id'=>$id]) }}" {{ $attributes->class(['cq-form']) }} data-operation="{{ $action }}" @if($compact) data-compact-guided @endif data-validation-messages="{{ json_encode($validationMessages) }}" @if($guided) data-guided data-wizard-labels="{{ json_encode(array_combine(['details','customer','supplier','items','services','payment','evidence','allocation','times','people','dates','reason','rules','identity','access','currency','cash','review','next','back','step'],array_map(fn($text)=>__($text),['Enter details','Choose a customer','Choose a supplier','Choose items and quantities','Choose the services','Payment terms','Payment evidence','Choose receipt allocations','Work times','Choose employees','Choose dates','Reason and status','Rules and options','Basic information','Account access','Currency and timezone','Cash count','Review and confirm','Next step','Previous step','Step']))) }}" @endif @if($retry) data-restore="{{ json_encode(session()->getOldInput()) }}" @endif>
+<form method="post" action="{{ route('operation',['action'=>$action,'id'=>$id]) }}" {{ $attributes->class(['cq-form']) }} data-operation="{{ $action }}" @if($guided) data-compact-guided @endif data-validation-messages="{{ json_encode($validationMessages) }}" @if($guided) data-guided data-wizard-labels="{{ json_encode(array_combine(['details','customer','supplier','items','services','payment','evidence','allocation','times','people','dates','reason','rules','identity','access','currency','cash','review','next','back','step'],array_map(fn($text)=>__($text),['Enter details','Choose a customer','Choose a supplier','Choose items and quantities','Choose the services','Payment terms','Payment evidence','Choose receipt allocations','Work times','Choose employees','Choose dates','Reason and status','Rules and options','Basic information','Account access','Currency and timezone','Cash count','Review and confirm','Next step','Previous step','Step']))) }}" @endif @if($retry) data-restore="{{ json_encode(session()->getOldInput()) }}" @endif>
     @csrf
     <input type="hidden" name="_operation" value="{{ $action }}">
     <input type="hidden" name="_record" value="{{ $id }}">

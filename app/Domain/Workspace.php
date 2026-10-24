@@ -9,7 +9,7 @@ final class Workspace
 {
     public static function data(User $u, string $section): array
     {
-        $permission = ['catalog' => 'catalog', 'orders' => 'orders', 'work' => 'work', 'cash' => 'cash', 'schedule' => 'attendance', 'attendance' => 'attendance', 'review' => 'approve', 'reports' => 'reports', 'administration' => 'admin', 'audit' => 'audit'][$section] ?? null;
+        $permission = ['catalog' => 'catalog', 'orders' => 'orders', 'work' => 'work', 'cash' => 'cash', 'schedule' => 'view_schedule', 'approvals' => 'approve', 'reports' => 'reports', 'administration' => 'admin', 'audit' => 'audit'][$section] ?? null;
         if ($permission && ! ($section === 'orders' && Access::allows($u, 'read'))) {
             Access::require($u, $permission);
         }
@@ -53,22 +53,13 @@ final class Workspace
             $data['materials'] = DB::table('stock_items')->where('active', 1)->whereIn('kind', ['material', 'both'])->orderBy('name')->get();
             $data['materialReturns'] = CommerceWorkspace::returnableMaterials($u)->whereIn('m.service_line_id', $data['work']->pluck('id'))->get()->groupBy('service_line_id');
         }
-        if (in_array($section, ['dashboard', 'cash'])) {
+        if (in_array($section, ['dashboard', 'cash', 'orders'])) {
             $data['sessions'] = Access::allows($u, 'cash') ? DB::table('cash_sessions as s')->join('users as u', 'u.id', '=', 's.cashier_id')->join('drawers as d', 'd.id', '=', 's.drawer_id')->when(! $manager, fn ($q) => $q->where('cashier_id', $u->id))->select('s.*', 'u.name as cashier_name', 'd.name as drawer_name')->orderByDesc('s.id')->limit(30)->get() : collect();
             $data['drawers'] = DB::table('drawers')->where('active', 1)->get();
             $data['open_session'] = DB::table('cash_sessions')->where('cashier_id', $u->id)->whereNull('closed_at')->first();
         }
-        if (in_array($section, ['dashboard', 'attendance', 'schedule', 'review'])) {
-            $data['attendance'] = DB::table('attendance_intervals as a')->join('employees as e', 'e.id', '=', 'a.employee_id')->when(! $manager, fn ($q) => $q->where('e.user_id', $u->id))->select('a.*', 'e.name as employee_name')->orderByDesc('a.id')->limit(30)->get();
-            $data['my_open'] = $employee ? DB::table('attendance_intervals')->where('employee_id', $employee->id)->whereNull('effective_out')->first() : null;
-            if (in_array($section, ['attendance', 'schedule', 'review'])) {
-                $data = array_merge($data, VisualPlanning::week($u, $section));
-                if ($section === 'attendance') {
-                    $data['attendance'] = $data['timeline']->reverse()->values();
-                }
-            }
-            $data['templates'] = $manager ? DB::table('shift_templates')->get() : collect();
-            $data['corrections'] = DB::table('attendance_corrections as c')->join('attendance_intervals as a', 'a.id', '=', 'c.interval_id')->join('employees as e', 'e.id', '=', 'a.employee_id')->when(! $manager, fn ($q) => $q->where('e.user_id', $u->id))->select('c.*', 'e.name as employee_name')->orderByDesc('c.id')->limit(30)->get();
+        if ($section === 'schedule') {
+            $data = array_merge($data, VisualPlanning::week($u, 'schedule'));
         }
         if ($section === 'administration') {
             $data['users'] = User::orderBy('name')->get();

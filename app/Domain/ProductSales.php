@@ -35,6 +35,7 @@ final class ProductSales extends CommerceAction
             if (! empty($data['checkout'])) {
                 $this->check(($customer !== null && empty($data['checkout']['full'])) || (int) ($data['checkout']['amount'] ?? 0) === $total, 'Immediate checkout must collect the full product total.');
                 if ($total > 0) {
+                    $this->prepareCashCheckout($data['checkout']);
                     (new CommerceSettlement($this->actor))->post('sale', $id, 1, $data['checkout'], $this->balance($id));
                 }
             }

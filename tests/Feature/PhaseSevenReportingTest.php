@@ -77,7 +77,8 @@ class PhaseSevenReportingTest extends TestCase
                 $user = User::factory()->create(['roles' => [$role], 'active' => true]);
                 $this->actingAs($user)->get('/commerce/settlements/export')->assertOk();
             }
-            $this->actingAs($this->actor)->get('/admin/dashboard')->assertOk()->assertSee('Supplier balances owed')->assertSee('Product refunds owed');
+            $this->actingAs($this->actor)->get('/admin/reports')->assertOk()->assertSee('Supplier balances owed')->assertSee('Product refunds owed');
+            $this->get('/admin/dashboard')->assertOk()->assertSee('Record a purchase');
             $cashier = User::factory()->create(['roles' => ['cashier'], 'active' => true]);
             $this->actingAs($cashier)->get('/commerce/settlements/export')->assertForbidden();
             $this->get('/admin/dashboard')->assertOk()->assertDontSee('Supplier balances owed');
@@ -93,9 +94,11 @@ class PhaseSevenReportingTest extends TestCase
             $inventory->item($this->keyed(['code' => sprintf('PAGE-%02d', $index), 'name' => sprintf('Item %02d', $index), 'unit' => 'piece', 'kind' => 'retail', 'price' => 100, 'active' => 1]));
         }
         $first = $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get('/admin/inventory')->assertOk();
-        $this->assertSame(20, substr_count($first->getContent(), 'action="http://localhost:8000/actions/stock-item/'));
-        $this->get('/admin/inventory?items_page=2')->assertOk()->assertSee('id="item-26"', false)->assertDontSee('id="item-1"', false);
-        $this->get('/admin/inventory?q=PAGE-25')->assertOk()->assertSee('id="item-26"', false)->assertDontSee('id="item-1"', false);
+        $this->assertSame(20, substr_count($first->getContent(), 'data-stock-row='));
+        $this->assertSame(0, substr_count($first->getContent(), 'action="http://localhost:8000/actions/stock-item/'));
+        $this->get('/admin/inventory?items_page=2')->assertOk()->assertSee('data-stock-row="26"', false)->assertDontSee('data-stock-row="1"', false);
+        $this->get('/admin/inventory?q=PAGE-25')->assertOk()->assertSee('data-stock-row="26"', false)->assertDontSee('data-stock-row="1"', false);
+        $this->get('/admin/inventory?item=26')->assertOk()->assertSee('/actions/stock-item/26', false);
     }
 
     public function test_report_balance_pages_keep_all_documents_in_the_filtered_export(): void

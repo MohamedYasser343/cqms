@@ -25,6 +25,6 @@ test('AT-18 real deposit across sessions, completion, final collection and closu
 
 test('all role-visible operational pages render without server errors',async({page})=>{
   await login(page);
-  for(const route of ['catalog','orders','cash','schedule','attendance','review','reports','administration','audit']){const response=await page.goto('/admin/'+route);expect(response.status(),route).toBe(200);await expect(page.locator('.cq-shell')).toBeVisible();}
+  for(const route of ['catalog','orders','cash','schedule','approvals','reports','administration','audit']){const response=await page.goto('/admin/'+route);expect(response.status(),route).toBe(200);await expect(page.locator('.cq-shell')).toBeVisible();}
   await page.screenshot({path:'test-results/audit-workspace.png',fullPage:true});
 });

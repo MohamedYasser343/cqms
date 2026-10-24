@@ -1,0 +1,11 @@
+@php
+$serviceRequests=\Illuminate\Support\Facades\DB::table('financial_requests as r')->join('order_lines as l','l.id','=','r.line_id')->join('orders as o','o.id','=','l.order_id')->where('r.status','requested')->select('r.*','l.name','o.id as order_id','o.reference as order_reference')->orderBy('r.created_at')->get();
+$notes=\Illuminate\Support\Facades\DB::table('financial_corrections as n')->join('orders as o','o.id','=','n.order_id')->where('n.kind','note')->where('n.status','requested')->select('n.*','o.reference as order_reference')->orderBy('n.posted_at')->get();
+@endphp
+<div class="cq-actions"><a class="cq-link" href="{{ \App\Filament\Pages\Management::getUrl() }}">{{ __('Back to Manage') }}</a></div>
+@if($serviceRequests->isEmpty()&&$notes->isEmpty())<div class="cq-empty" role="status">{{ __('No requests need review.') }}</div>@endif
+@if($serviceRequests->isNotEmpty())<div class="cq-card"><h3>{{ __('Service correction requests') }}</h3>@foreach($serviceRequests as $request)<div class="cq-detail"><strong>{{ $request->name }} · {{ __($request->kind) }}</strong><p><a class="cq-link" href="{{ \App\Filament\Pages\Orders::getUrl(['order'=>$request->order_id]) }}">{{ __('Open order') }} · <bdi>{{ $request->order_reference }}</bdi></a></p><p>{{ $request->reason }}</p><x-op action="financial-approve" :id="$request->id" label="Approve service correction"><x-field label="Service approval reason" name="reason" required/></x-op><x-op action="financial-reject" :id="$request->id" label="Reject service correction"><x-field label="Service rejection reason" name="reason" required/></x-op></div>@endforeach</div>
+@endif
+@if($notes->isNotEmpty())<div class="cq-card"><h3>{{ __('Financial discrepancy notes') }}</h3>@foreach($notes as $note)<div class="cq-detail"><strong>{{ $note->reference }}</strong><p><a class="cq-link" href="{{ \App\Filament\Pages\Orders::getUrl(['order'=>$note->order_id]) }}">{{ __('Open order') }} · <bdi>{{ $note->order_reference }}</bdi></a></p><p>{{ $note->reason }}</p><x-op action="note-approve" :id="$note->id" label="Approve correction note"><x-field label="Note approval reason" name="reason" required/></x-op><x-op action="note-reject" :id="$note->id" label="Reject correction note"><x-field label="Note rejection reason" name="reason" required/></x-op></div>@endforeach</div>
+
+@endif

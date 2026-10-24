@@ -21,6 +21,7 @@
     const syncStockTotal = form => {
         const container=form.querySelector('[data-stock-lines]');
         if(!container || !container.querySelector('[data-stock-total]'))return;
+        container.querySelectorAll('[data-remove-stock-line]').forEach(button=>button.hidden=container.querySelectorAll('[data-stock-line]').length===1);
         const precision=Number(container.dataset.stockPrecision);
         let total=0n,valid=true;
         for(const row of container.querySelectorAll('[data-stock-line]')){
@@ -54,8 +55,129 @@
         }
         container.querySelector('[data-return-total]').textContent=valid?container.dataset.returnCurrency+' '+decimalAmount(total,Number(container.dataset.returnPrecision)):'—';
     };
+    const syncServiceTotal = form => {
+        const lines=form.querySelector('[data-service-lines]');
+        if(!lines)return;
+        let total=0n,valid=true;
+        for(const row of lines.querySelectorAll('[data-line]')) {
+            const service=row.querySelector('[name$="[service_id]"]');
+            if(!service.value){valid=false;const output=row.querySelector('[data-service-row-price]');if(output)output.textContent='—';continue;}
+            const override=row.querySelector('[name$="[money__quoted]"]');
+            const price=override?.value?parseUnits(override.value,Number(lines.dataset.precision)):BigInt(service.selectedOptions[0].dataset.price);
+            if(price===null){valid=false;const output=row.querySelector('[data-service-row-price]');if(output)output.textContent='—';continue;}total+=price;
+            const output=row.querySelector('[data-service-row-price]');if(output)output.textContent=lines.dataset.currency+' '+decimalAmount(price,Number(lines.dataset.precision));
+        }
+        const display=valid?decimalAmount(total,Number(lines.dataset.precision)):'';
+        form.querySelector('[data-service-total]').textContent=valid?lines.dataset.currency+' '+display:'—';
+        const amount=form.querySelector('[name="checkout[money__amount]"]');
+        if(form.querySelector('[name="collect_now"]').value==='1')amount.value=display;
+    };
+    const normalizeChoice = value => value.toLocaleLowerCase().normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا');
+    const entryRows = form => Array.from(form.querySelectorAll('[data-service-lines] > [data-line], [data-stock-lines] > [data-stock-line]'));
+    const entrySelect = row => row.querySelector('[name$="[service_id]"], [name$="[item_id]"]');
+    const renderCatalog = form => {
+        const catalog=form.querySelector('[data-entry-catalog]');
+        if(!catalog)return;
+        const query=normalizeChoice(catalog.querySelector('[data-catalog-search]').value);
+        const matches=form.cqCatalog.filter(item=>normalizeChoice(item.name+' '+item.code).includes(query));
+        const grid=catalog.querySelector('[data-catalog-grid]');
+        grid.replaceChildren();
+        for(const item of matches.slice(0,form.cqCatalogLimit)) {
+            const button=document.createElement('button');button.type='button';button.className='cq-catalog-item';button.dataset.catalogItem=item.id;
+            button.setAttribute('aria-label',catalog.dataset.addLabel.replace(':item',item.name));
+            const title=document.createElement('strong');title.textContent=item.name;
+            const detail=document.createElement('span');
+            if(form.dataset.entryWorkspace==='service'||form.dataset.entryWorkspace==='sale')detail.textContent=form.cqCurrency+' '+decimalAmount(item.price,form.cqPrecision);
+            else detail.textContent=item.unit;
+            button.append(title,detail);
+            button.setAttribute('aria-label',button.getAttribute('aria-label')+', '+detail.textContent);
+            if(form.dataset.entryWorkspace!=='service') {
+                const stock=document.createElement('small');const quantity=decimalAmount(item.quantity,3).replace(/\.?0+$/,'');
+                stock.textContent=item.quantity>0n?catalog.dataset.stockLabel+': '+quantity+' '+item.unit:catalog.dataset.unavailableLabel;
+                if(item.quantity<=0n&&form.dataset.entryWorkspace==='sale'){button.disabled=true;button.classList.add('cq-unavailable');}
+                button.append(stock);
+                button.setAttribute('aria-label',button.getAttribute('aria-label')+', '+stock.textContent);
+            }
+            grid.append(button);
+        }
+        catalog.querySelector('[data-catalog-empty]').hidden=matches.length!==0;
+        catalog.querySelector('[data-catalog-more]').hidden=matches.length<=form.cqCatalogLimit;
+        catalog.querySelector('[data-catalog-status]').textContent=String(matches.length);
+    };
+    const initializeEntry = form => {
+        if(!form.dataset.entryWorkspace||form.dataset.entryReady)return;
+        form.dataset.entryReady='1';
+        const source=entrySelect(entryRows(form)[0]);
+        const container=form.querySelector('[data-service-lines], [data-stock-lines]');
+        form.cqPrecision=Number(container.dataset.precision??container.dataset.stockPrecision);
+        form.cqCurrency=container.dataset.currency??container.dataset.stockCurrency;
+        form.cqCatalog=Array.from(source.options).filter(option=>option.value).map(option=>({id:option.value,name:option.dataset.name||option.textContent,code:option.dataset.code||'',price:BigInt(option.dataset.price??option.dataset.stockPrice??0),quantity:BigInt(option.dataset.quantity??0),unit:option.dataset.unit||''}));
+        form.cqCatalogLimit=12;
+        const catalog=form.querySelector('[data-entry-catalog]');catalog.hidden=false;renderCatalog(form);
+        const initial=new URLSearchParams(location.search).get('item');
+        if(form.dataset.entryWorkspace!=='service'&&!form.dataset.restore&&form.cqCatalog.some(item=>item.id===initial&&(form.dataset.entryWorkspace==='purchase'||item.quantity>0n)))source.value=initial;
+        const mobile=document.createElement('div');mobile.className='cq-mobile-summary';mobile.hidden=true;
+        const mobileTotal=document.createElement('strong');mobileTotal.dataset.mobileTotal='1';
+        const jump=document.createElement('button');jump.type='button';jump.className='cq-button';jump.textContent=form.querySelector('.cq-checkout h2').textContent;
+        jump.addEventListener('click',()=>{const checkout=form.querySelector('.cq-checkout');checkout.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});const heading=checkout.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});});
+        mobile.append(mobileTotal,jump);form.querySelector('.cq-entry-layout').append(mobile);
+        const observer=new IntersectionObserver(entries=>{form.dataset.checkoutVisible=entries[0].isIntersecting?'1':'0';syncEntry(form);},{threshold:0.1});observer.observe(form.querySelector('.cq-checkout'));
+        const search=catalog.querySelector('[data-catalog-search]');
+        search.addEventListener('input',()=>{form.cqCatalogLimit=12;renderCatalog(form);});
+        form.querySelector('[data-entry-submit]').append(form.querySelector(':scope > [data-review-start]'));
+        form.querySelectorAll('[data-entry-choice]').forEach(select=>{
+            const field=select.closest('.cq-field');field.classList.add('cq-native-choice');select.setAttribute('aria-hidden','true');select.tabIndex=-1;
+            const group=document.createElement('div');group.className='cq-choice-group';group.dataset.entryChoiceGroup=select.name;group.setAttribute('role','group');group.setAttribute('aria-label',select.getAttribute('aria-label')+' · '+catalog.dataset.choicesLabel);
+            const label=document.createElement('span');label.className='cq-choice-label';label.textContent=select.getAttribute('aria-label');group.append(label);
+            for(const option of select.options){const button=document.createElement('button');button.type='button';button.dataset.choiceValue=option.value;button.textContent=option.dataset.choiceLabel||option.textContent;button.setAttribute('aria-pressed',String(select.value===option.value));group.append(button);}
+            field.after(group);
+        });
+    };
+    const syncEntry = form => {
+        if(!form.dataset.entryReady)return;
+        const rows=entryRows(form),chosen=rows.filter(row=>entrySelect(row).value);
+        for(const row of rows){
+            const select=entrySelect(row),selector=row.querySelector('.cq-row-selector');
+            if(select.value)row.dataset.selected='1';else if(row.dataset.selected)row.dataset.manual='1';
+            row.hidden=!select.value&&!row.dataset.manual;
+            if(selector){
+                const title=selector.querySelector('[data-row-name]');title.textContent=select.selectedOptions[0]?.dataset.name||select.selectedOptions[0]?.textContent||'';
+                if(row.dataset.summaryValue!==select.value){selector.open=!select.value;row.dataset.summaryValue=select.value;}
+            }
+            const quantity=row.querySelector('[name$="[quantity]"]');
+            if(quantity){
+                const label=quantity.closest('.cq-field').querySelector(':scope > span');let unit=label.querySelector('[data-quantity-unit]');
+                if(!unit){unit=document.createElement('small');unit.dataset.quantityUnit='1';label.append(' ',unit);}
+                const stockUnit=select.selectedOptions[0]?.dataset.unit||'';unit.textContent=stockUnit?'('+stockUnit+')':'';
+            }
+            row.querySelectorAll('[data-remove-service-line], [data-remove-stock-line]').forEach(button=>{button.hidden=row.hidden;button.disabled=row.hidden;});
+        }
+        form.querySelector('[data-entry-count]').textContent=String(chosen.length);
+        form.querySelector('[data-entry-empty]').hidden=chosen.length>0;
+        form.querySelector('[data-review-start]').disabled=chosen.length===0;
+        const saveHint=form.querySelector('[data-save-hint]');if(saveHint)saveHint.textContent=chosen.length?saveHint.dataset.readyHint:saveHint.dataset.emptyHint;
+        form.querySelectorAll('[data-catalog-item]').forEach(button=>{
+            const selected=chosen.filter(row=>entrySelect(row).value===button.dataset.catalogItem);
+            button.classList.toggle('cq-is-selected',selected.length>0);
+            if(form.dataset.entryWorkspace==='service')button.setAttribute('aria-pressed',String(selected.length>0));
+        });
+        form.querySelectorAll('[data-entry-choice-group]').forEach(group=>{
+            const select=form.querySelector(`[name="${group.dataset.entryChoiceGroup}"]`);group.hidden=select.disabled||select.closest('.cq-field').hidden;
+            group.querySelectorAll('button').forEach(button=>{const option=Array.from(select.options).find(option=>option.value===button.dataset.choiceValue);button.disabled=option.disabled;button.setAttribute('aria-pressed',String(select.value===option.value));});
+        });
+        const customerHint=form.querySelector('[data-customer-details] summary small');if(customerHint)customerHint.hidden=form.querySelector('[name="collect_now"]')?.value!=='1';
+        const payment=form.querySelector('[data-entry-payment]');
+        if(payment)payment.hidden=form.querySelector('[name="collect_now"]')?.value==='0'||form.querySelector('[name="pay_now"]')?.value==='0';
+        const stockTotal=form.querySelector('[data-stock-total]'),total=form.querySelector('[data-entry-total]');
+        if(stockTotal&&total)total.textContent=stockTotal.textContent;
+        const mobile=form.querySelector('.cq-mobile-summary');mobile.hidden=chosen.length===0||form.dataset.checkoutVisible==='1';
+        form.querySelector('[data-mobile-total]').textContent=(form.querySelector('[data-service-total]')||total).textContent;
+        const change=form.querySelector('[data-entry-change]');
+        if(change){const tender=parseUnits(form.querySelector('[name="checkout[money__tendered]"]').value,form.cqPrecision),amount=parseUnits(form.querySelector('[name="checkout[money__amount]"]').value,form.cqPrecision);change.textContent=tender!==null&&amount!==null&&tender>=amount?form.cqCurrency+' '+decimalAmount(tender-amount,form.cqPrecision):'—';}
+    };
     const syncChoices = form => {
         syncStockTotal(form);
+        syncServiceTotal(form);
         syncReturnTotal(form);
         const itemKind=form.querySelector('[name="kind"]');
         if(form.dataset.operation==='stock-item' && itemKind)toggleField(form,'money__price',itemKind.value!=='material');
@@ -69,11 +191,26 @@
         const collect = form.querySelector('[name="collect_now"]');
         const customer=form.querySelector('[name="customer_id"]');
         if (collect && customer) {
-            for (const option of collect.options) option.disabled=option.value!=='1' && !customer.value;
-            if (!customer.value && collect.value!=='1') collect.value='1';
+            if(form.dataset.operation==='service-order') {
+                const needsCustomer=collect.value!=='1'&&!customer.value;
+                form.querySelector('[data-new-customer]').hidden=Boolean(customer.value);
+                for(const name of ['customer[name]','customer[contact]']) {
+                    const field=form.querySelector(`[name="${name}"]`);field.required=needsCustomer;field.disabled=Boolean(customer.value);
+                }
+                if(needsCustomer)form.querySelector('[data-customer-details]').open=true;
+            } else {
+                if(form.dataset.entryWorkspace){customer.required=collect.value!=='1';if(customer.required)form.querySelector('[data-customer-details]').open=true;}
+                else {for (const option of collect.options) option.disabled=option.value!=='1' && !customer.value;if (!customer.value && collect.value!=='1') collect.value='1';}
+            }
             const amount=form.querySelector('[name="checkout[money__amount]"]');
-            if(amount) amount.readOnly=collect.value==='1';
-            syncStockTotal(form);
+            if(amount){amount.readOnly=collect.value==='1';amount.required=collect.value==='2';}
+            syncStockTotal(form);syncServiceTotal(form);
+        }
+        const received=form.querySelector('[name="received_now"]'),pay=form.querySelector('[name="pay_now"]');
+        if(received&&pay){
+            pay.querySelector('option[value="1"]').disabled=received.value==='0';
+            if(received.value==='0')pay.value='0';
+            form.querySelectorAll('[name^="checkout["]').forEach(input=>{input.disabled=pay.value==='0';input.closest('.cq-field').hidden=pay.value==='0';});
         }
         const payment=form.querySelector('[data-commerce-payment]');
         const original=form.querySelector('[name="payment_id"]');
@@ -99,6 +236,7 @@
         const method = original || form.querySelector('[name="method_id"], [name="checkout[method_id]"]');
         if (method?.selectedOptions[0]?.dataset.kind) {
             const cash = method.selectedOptions[0].dataset.kind === 'cash';
+            form.querySelectorAll('[data-cash-change]').forEach(details=>details.hidden=!cash||collect?.value==='0');
             for (const name of ['money__tendered', 'checkout[money__tendered]']) toggleField(form, name, cash);
             for (const name of ['external_reference', 'checkout[external_reference]']) {
                 toggleField(form, name, !cash);
@@ -106,8 +244,18 @@
                 if (input) input.required = !cash && !input.disabled && method.selectedOptions[0].dataset.reference === '1';
             }
         }
-        form.querySelectorAll('[data-cash-warning]').forEach(warning=>warning.hidden=method?.selectedOptions[0]?.dataset.kind!=='cash' || collect?.value==='0');
+        form.querySelectorAll('[data-cash-warning]').forEach(warning=>warning.hidden=method?.selectedOptions[0]?.dataset.kind!=='cash' || collect?.value==='0' || pay?.value==='0');
+        form.querySelectorAll('[data-checkout-cash]').forEach(section=>{
+            const show=method?.selectedOptions[0]?.dataset.kind==='cash' && collect?.value!=='0' && pay?.value!=='0';
+            section.hidden=!show;
+            section.querySelectorAll('input,select').forEach(input=>{
+                input.disabled=!show;input.required=show;
+                const field=input.closest('.cq-field');if(field)field.hidden=!show;
+            });
+        });
+        if (collect?.value==='1')toggleField(form,'checkout[money__amount]',false);
         if (collect?.value==='0') form.querySelectorAll('[name^="checkout["]').forEach(input=>input.closest('.cq-field').hidden=true);
+        syncEntry(form);
     };
     // Each group is one task step; unmatched fields stay in the final details group.
     const workflows = {
@@ -131,9 +279,6 @@
         payment: [['payment', /^(money__amount|method_id)$/], ['evidence', /^(money__tendered|external_reference)$/], ['allocation', /^(allocations\[|correction_id)/]],
         'refund-request': [['payment', /^(money__amount|purpose|method_id)$/], ['allocation', /^allocations\[/], ['reason', /^reason$/]],
         revise: [['payment', /^(policy|deposit_|revised_deposit)/], ['services', /^line\[/], ['reason', /^reason$/]],
-        schedule: [['people', /^employee_id$/], ['times', /^(starts_at|ends_at|start_offset|end_offset|break_minutes)$/], ['reason', /^(status|reason)$/]],
-        template: [['identity', /^name$/], ['times', /^(start_time|end_time|overnight|break_minutes)$/]],
-        generate: [['times', /^template_id$/], ['people', /^employee_ids\[/], ['dates', /^dates\[/]],
         correction: [['times', /^(requested_in|requested_out|start_offset|end_offset)$/], ['reason', /^reason$/]],
         'open-session': [['details', /^drawer_id$/], ['cash', /^money__opening_float$/]],
         'close-session': [['cash', /^money__counted$/], ['reason', /^reason$/]],
@@ -249,6 +394,7 @@
                 form.dataset.customerInitialized='1';
             }
             const serviceLines=form.querySelector('#order-lines');
+            if(serviceLines)serviceLines.querySelectorAll('[data-remove-service-line]').forEach(button=>button.hidden=serviceLines.children.length===1);
             if (form.dataset.restore && !form.dataset.restored && !form.dataset.restoring) {
                 form.dataset.restoring = '1';
                 const values = JSON.parse(form.dataset.restore);
@@ -259,6 +405,7 @@
                     while (lines.children.length < count)window.cqAddLine();
                 }
                 form.querySelectorAll('input,select,textarea').forEach(input => {
+                    if (!input.name) return;
                     const value = readValue(values, input.name);
                     if (value === undefined || input.type === 'hidden') return;
                     if (input.type === 'checkbox') input.checked = Array.isArray(value) ? value.map(String).includes(input.value) : String(value) === input.value;
@@ -275,7 +422,7 @@
             }
             if(serviceLines)serviceLines.querySelectorAll('[data-remove-service-line]').forEach(button=>button.disabled=serviceLines.children.length===1);
             form.querySelectorAll('select').forEach(select => {
-                if (select.options.length <= 8 || select.dataset.searchReady) return;
+                if (select.options.length <= 8 || select.dataset.searchReady || (form.dataset.entryWorkspace && /lines\[/.test(select.name))) return;
                 select.dataset.searchReady = '1';
                 const options = Array.from(select.options);
                 const search = document.createElement('input');
@@ -288,6 +435,8 @@
                 });
                 select.before(search);
             });
+            if(form.dataset.entryWorkspace&&form.dataset.restored)entryRows(form).forEach(row=>{if(!entrySelect(row).value)row.dataset.manual='1';});
+            initializeEntry(form);
             syncChoices(form);
             if (!form.dataset.restoring) buildWizard(form);
         });
@@ -319,7 +468,7 @@
             const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
             const result=await response.json();
             if(!response.ok)throw new Error(Object.values(result.errors||{}).flat().join(' ')||result.message||String(response.status));
-            const purchase=document.querySelector('form[data-operation="purchase"]');
+            const purchase=document.querySelector('form[data-operation="quick-purchase"],form[data-operation="purchase"]');
             if(!purchase){location.reload();return;}
             const select=purchase.querySelector('[name="supplier_id"]');
             const name=form.querySelector('[name="name"]').value;
@@ -338,6 +487,22 @@
             delete form.dataset.submitting;form.removeAttribute('aria-busy');
             form.querySelectorAll('button[type="submit"]').forEach(button=>button.disabled=false);
         }
+    };
+    const saveInlineCash = async form => {
+        form.dataset.submitting='1';form.setAttribute('aria-busy','true');
+        form.querySelectorAll('button[type="submit"]').forEach(button=>button.disabled=true);
+        let notice=form.querySelector('[data-inline-cash-result]');
+        if(!notice){notice=document.createElement('p');notice.dataset.inlineCashResult='1';notice.setAttribute('role','status');form.prepend(notice);}
+        try {
+            const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+            const result=await response.json();
+            if(!response.ok)throw new Error(Object.values(result.errors||{}).flat().join(' ')||result.message);
+            document.querySelectorAll('[data-cash-warning]').forEach(warning=>warning.remove());
+            const container=form.closest('[data-inline-cash-container]');
+            container.open=false;container.querySelector('summary').textContent=form.dataset.savedLabel;
+            form.replaceChildren(notice);notice.className='cq-notice';notice.textContent=result.message;
+        } catch(problem) {notice.className='cq-errors';notice.textContent=problem.message;}
+        finally {delete form.dataset.submitting;form.removeAttribute('aria-busy');form.querySelectorAll('button[type="submit"]').forEach(button=>button.disabled=false);}
     };
     document.addEventListener('submit', event => {
         const form = event.target;
@@ -371,6 +536,7 @@
             return;
         }
         if (!validateStep(form)) { event.preventDefault(); return; }
+        if(form.hasAttribute('data-inline-cash')) { event.preventDefault();saveInlineCash(form);return; }
         if(form.hasAttribute('data-inline-supplier')) {
             event.preventDefault();
             saveInlineSupplier(form);
@@ -381,6 +547,20 @@
         form.querySelectorAll('button[type="submit"]').forEach(button => { button.disabled = true; });
     });
     document.addEventListener('click', event => {
+        const choice=event.target.closest('[data-choice-value]');
+        if(choice){const group=choice.closest('[data-entry-choice-group]'),select=group.closest('form').querySelector(`[name="${group.dataset.entryChoiceGroup}"]`);select.value=choice.dataset.choiceValue;select.dispatchEvent(new Event('change',{bubbles:true}));}
+        const more=event.target.closest('[data-catalog-more]');
+        if(more){const form=more.closest('form');form.cqCatalogLimit+=12;renderCatalog(form);syncEntry(form);}
+        const tile=event.target.closest('[data-catalog-item]');
+        if(tile){
+            const form=tile.closest('form'),rows=entryRows(form),stock=form.dataset.entryWorkspace!=='service';
+            let row=rows.find(row=>entrySelect(row).value===tile.dataset.catalogItem);
+            if(row&&stock){const quantity=row.querySelector('[name$="[quantity]"]'),value=parseUnits(quantity.value,3);quantity.value=decimalAmount((value??0n)+1000n,3).replace(/\.?0+$/,'');}
+            if(!row){row=rows.find(row=>!entrySelect(row).value);if(!row){if(stock)form.querySelector('[data-add-stock-line]').click();else window.cqAddLine();row=entryRows(form).at(-1);}entrySelect(row).value=tile.dataset.catalogItem;}
+            delete row.dataset.manual;row.hidden=false;entrySelect(row).dispatchEvent(new Event('change',{bubbles:true}));
+            row.classList.remove('cq-row-added');void row.offsetWidth;row.classList.add('cq-row-added');
+            if(stock&&form.dataset.entryWorkspace==='purchase')row.querySelector('[name$="[money__unit_price]"]').focus({preventScroll:true});
+        }
         const back = event.target.closest('[data-review-back]');
         if (back) {
             const form = back.closest('form');
@@ -406,6 +586,7 @@
         const serviceRemove=event.target.closest('[data-remove-service-line]');
         if(serviceRemove) {
             const container=serviceRemove.closest('#order-lines');
+            if(container && container.children.length===1 && serviceRemove.closest('[data-entry-workspace]')){const row=serviceRemove.closest('[data-line]');entrySelect(row).value='';delete row.dataset.manual;delete row.dataset.selected;row.querySelectorAll('input:not([type=hidden])').forEach(input=>input.value='');syncChoices(container.closest('form'));}
             if(container && container.children.length>1) {
                 const row=serviceRemove.closest('[data-line]');
                 const next=row.nextElementSibling || row.previousElementSibling;
@@ -420,12 +601,13 @@
             const container=stockAdd.closest('[data-stock-lines]');const row=container.querySelector('[data-stock-line]').cloneNode(true);
             row.querySelectorAll('[data-choice-search], .cq-field-error').forEach(el=>el.remove());
             row.querySelectorAll('input,select').forEach(el=>{delete el.dataset.searchReady;delete el.dataset.errorId;if(el.options)Array.from(el.options).forEach(option=>option.hidden=false);el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');el.value=el.name.endsWith('[quantity]')?'1':el.name.endsWith('[kind]')?'consumption':'';});
+            delete row.dataset.summaryValue;row.dataset.manual='1';row.hidden=false;
             container.insertBefore(row,stockAdd);
             container.querySelectorAll('[data-stock-line]').forEach((line,index)=>line.querySelectorAll('[name]').forEach(el=>el.name=el.name.replace(/lines\[\d+\]/,'lines['+index+']')));
             document.dispatchEvent(new Event('cqms:forms-updated'));
         }
         const stockRemove=event.target.closest('[data-remove-stock-line]');
-        if(stockRemove){const container=stockRemove.closest('[data-stock-lines]');if(container.querySelectorAll('[data-stock-line]').length>1){stockRemove.closest('[data-stock-line]').remove();container.querySelectorAll('[data-stock-line]').forEach((line,index)=>line.querySelectorAll('[name]').forEach(el=>el.name=el.name.replace(/lines\[\d+\]/,'lines['+index+']')));syncStockTotal(container.closest('form'));}}
+        if(stockRemove){const container=stockRemove.closest('[data-stock-lines]'),form=container.closest('form');if(container.querySelectorAll('[data-stock-line]').length>1){stockRemove.closest('[data-stock-line]').remove();container.querySelectorAll('[data-stock-line]').forEach((line,index)=>line.querySelectorAll('[name]').forEach(el=>el.name=el.name.replace(/lines\[\d+\]/,'lines['+index+']')));}else if(form.dataset.entryWorkspace){const row=stockRemove.closest('[data-stock-line]');entrySelect(row).value='';delete row.dataset.manual;delete row.dataset.selected;row.querySelectorAll('input').forEach(input=>input.value=input.name.endsWith('[quantity]')?'1':'');}syncChoices(form);}
         const add = event.target.closest('[data-add-shift]');
         if (add) {
             const form = document.querySelector('#new-assignment form');

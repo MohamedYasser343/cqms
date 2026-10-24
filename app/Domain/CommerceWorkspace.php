@@ -4,6 +4,7 @@ namespace App\Domain;
 
 use App\Models\User;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 final class CommerceWorkspace
@@ -14,9 +15,14 @@ final class CommerceWorkspace
         $query = trim((string) request('q', ''));
         $itemQuery = DB::table('stock_items')->when($section === 'inventory' && $query !== '', fn (Builder $q): Builder => $q->where(fn (Builder $q): Builder => $q->where('name', 'like', '%'.$query.'%')->orWhere('code', 'like', '%'.$query.'%')))->orderBy('name');
         $items = $section === 'inventory' ? $itemQuery->paginate(20, ['*'], 'items_page')->withQueryString() : $itemQuery->get();
+        $selectedItemId = $section === 'inventory' ? (request('item') ?: old('_record')) : null;
+        $itemDetails = collect();
+        if ($selectedItemId) {
+            $itemDetails = DB::table('stock_items')->where('id', (int) $selectedItemId)->get();
+        }
         $movementItems = $section === 'inventory' ? DB::table('stock_items')->select('id', 'name')->orderBy('name')->get() : collect();
         $limited = ! $user->canDo('inventory') && ! $user->canDo('read') && ! $user->canDo('product_sales');
-        $serviceQuery = DB::table('order_lines as l')->join('orders as o', 'o.id', '=', 'l.order_id')->where('o.lifecycle', 'issued')->whereIn('l.state', ['in_progress', 'completed'])->when($limited, fn (Builder $q): Builder => $q->where('l.employee_id', Access::employee($user)->id))->when($section !== 'inventory', fn (Builder $query): Builder => $query->whereRaw('0=1'))->when(request()->filled('service_search'), fn (Builder $query): Builder => $query->where(fn (Builder $query): Builder => $query->where('o.reference', 'like', '%'.request('service_search').'%')->orWhere('l.name', 'like', '%'.request('service_search').'%')))->select('l.*', 'o.reference')->orderByDesc('l.id');
+        $serviceQuery = DB::table('order_lines as l')->join('orders as o', 'o.id', '=', 'l.order_id')->where('o.lifecycle', 'issued')->whereIn('l.state', ['in_progress', 'completed'])->when($limited, fn (Builder $q): Builder => $q->where('l.employee_id', DB::table('employees')->where('user_id', $user->id)->where('active', 1)->value('id') ?? 0))->when($section !== 'inventory', fn (Builder $query): Builder => $query->whereRaw('0=1'))->when(request()->filled('service_search'), fn (Builder $query): Builder => $query->where(fn (Builder $query): Builder => $query->where('o.reference', 'like', '%'.request('service_search').'%')->orWhere('l.name', 'like', '%'.request('service_search').'%')))->select('l.*', 'o.reference')->orderByDesc('l.id');
         $serviceLines = (clone $serviceQuery)->paginate(25, ['l.*', 'o.reference'], 'service_page')->withQueryString();
         $movements = DB::table('stock_movements as m')->join('stock_items as i', 'i.id', '=', 'm.item_id')->when($limited, fn (Builder $q): Builder => $q->whereIn('m.service_line_id', (clone $serviceQuery)->reorder()->select('l.id')))->when(request()->filled('item'), fn (Builder $q): Builder => $q->where('m.item_id', (int) request('item')))->select('m.*', 'i.name', 'i.unit')->orderByDesc('m.id')->paginate(50, ['*'], 'movements_page')->withQueryString();
         $selected = null;
@@ -64,14 +70,20 @@ final class CommerceWorkspace
         $money = fn (int $amount): string => __($settings['currency'] ?? '').' '.Money::decimal($amount, (int) ($settings['precision'] ?? 2));
         $quantity = fn (int $amount): string => rtrim(rtrim(Money::decimal(abs($amount), 3), '0'), '.');
 
-        return compact('movementItems', 'money', 'quantity', 'user', 'section', 'items', 'serviceLines', 'movements', 'consumptions', 'documents', 'selected', 'lines', 'receiptEvents', 'events', 'settlements', 'balance', 'suppliers', 'customers', 'methods', 'settings', 'openSession');
+        return compact('itemDetails', 'movementItems', 'money', 'quantity', 'user', 'section', 'items', 'serviceLines', 'movements', 'consumptions', 'documents', 'selected', 'lines', 'receiptEvents', 'events', 'settlements', 'balance', 'suppliers', 'customers', 'methods', 'settings', 'openSession');
     }
 
     public static function returnableMaterials(User $user): Builder
     {
         $returns = DB::table('stock_movements')->whereNotNull('origin_id')->groupBy('origin_id')->selectRaw('origin_id, SUM(quantity) quantity');
 
-        return DB::table('stock_movements as m')->join('stock_items as i', 'i.id', '=', 'm.item_id')->join('order_lines as l', 'l.id', '=', 'm.service_line_id')->join('orders as o', 'o.id', '=', 'l.order_id')->leftJoinSub($returns, 'r', 'r.origin_id', '=', 'm.id')->where('m.kind', 'consumption')->where('o.lifecycle', 'issued')->whereIn('l.state', ['in_progress', 'completed'])->when(! $user->canDo('inventory') && $user->canDo('work'), fn (Builder $q): Builder => $q->where('l.employee_id', Access::employee($user)->id))->whereRaw('-m.quantity > COALESCE(r.quantity,0)')->select('m.*', 'i.name', 'i.unit', 'o.reference', 'l.name as service_name')->selectRaw('-m.quantity-COALESCE(r.quantity,0) remaining')->orderByDesc('m.id');
+        return DB::table('stock_movements as m')->join('stock_items as i', 'i.id', '=', 'm.item_id')->join('order_lines as l', 'l.id', '=', 'm.service_line_id')->join('orders as o', 'o.id', '=', 'l.order_id')->leftJoinSub($returns, 'r', 'r.origin_id', '=', 'm.id')->where('m.kind', 'consumption')->where('o.lifecycle', 'issued')->whereIn('l.state', ['in_progress', 'completed'])->when(! $user->canDo('inventory') && $user->canDo('work'), fn (Builder $q): Builder => $q->where('l.employee_id', DB::table('employees')->where('user_id', $user->id)->where('active', 1)->value('id') ?? 0))->whereRaw('-m.quantity > COALESCE(r.quantity,0)')->select('m.*', 'i.name', 'i.unit', 'o.reference', 'l.name as service_name')->selectRaw('-m.quantity-COALESCE(r.quantity,0) remaining')->orderByDesc('m.id');
+    }
+
+    /** @return Collection<int, object> */
+    public static function saleBalances(array $ids): Collection
+    {
+        return self::documents(false)->whereIn('d.id', $ids)->get()->keyBy('id');
     }
 
     private static function documents(bool $purchase): Builder

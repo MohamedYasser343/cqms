@@ -1,0 +1,2469 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/mohamed/Documents/CQMS/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/mohamed/Documents/CQMS/playwright.config.js",
+    "rootDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/mohamed/Documents/CQMS/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/mohamed/Documents/CQMS/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+        "snapshotDir": "/home/mohamed/Documents/CQMS/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8107",
+          "headless": false,
+          "launchOptions": {
+            "args": [
+              "--ozone-platform=x11"
+            ]
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "bash scripts/e2e-server.sh",
+      "url": "http://127.0.0.1:8107/admin/login",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "acceptance.spec.js",
+      "file": "acceptance.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-01 and AT-02 server authorization and own-record restrictions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:19:41.755Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25b1ef59a3a31104e3a0-a648d1591e8823ffa1d9",
+          "file": "acceptance.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "AT-03 AT-04 dynamic service UI, duplicate rejection and issued snapshots",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18652,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:19:57.181Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25b1ef59a3a31104e3a0-d7bb07f92be9b2d2dcf1",
+          "file": "acceptance.spec.js",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "AT-05 AT-06 anonymous atomic checkout and price override authorization",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:20:15.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25b1ef59a3a31104e3a0-d257262e9c583387d6c1",
+          "file": "acceptance.spec.js",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "AT-07 AT-08 AT-09 AT-10 before, after and rounded deposit gates",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:20:36.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25b1ef59a3a31104e3a0-472ed79c463c1670fbdf",
+          "file": "acceptance.spec.js",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "AT-11 AT-12 AT-14 atomic allocations, overpayment and request replay",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:20:58.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25b1ef59a3a31104e3a0-dd8168943acecec0d4c6",
+          "file": "acceptance.spec.js",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "AT-16 cash requires session while noncash remains independent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13376,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:21:10.816Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25b1ef59a3a31104e3a0-56e6ca512ec97ea2b073",
+          "file": "acceptance.spec.js",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "AT-19 AT-20 AT-21 AT-22 AT-23 real cancellation and refund with drawer funding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36427,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:21:24.274Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25b1ef59a3a31104e3a0-02868995944a2200ef4f",
+          "file": "acceptance.spec.js",
+          "line": 57,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "arabic.spec.js",
+      "file": "arabic.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AR-01 AR-02 UX-01 UX-02 UX-03 Arabic-first full customer workflow with normal amounts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 40133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:22:00.795Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd734ca6f86070cf001a-9ebacae23d92bf910d6c",
+          "file": "arabic.spec.js",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "AR-02 UX-04 mobile Arabic attendance and locally hosted fonts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:22:40.984Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd734ca6f86070cf001a-1162d8f02fa730f5fd86",
+          "file": "arabic.spec.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "capacity.spec.js",
+      "file": "capacity.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-45 complete-scope local headed five-user load with service and commerce histories",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 30700,
+                  "error": {
+                    "message": "Error: {\"role\":\"admin\",\"route\":\"/admin/inventory\",\"milliseconds\":4777,\"status\":200,\"timing\":{\"server\":550,\"download\":48,\"dom\":1654}}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2000\u001b[39m\nReceived:    \u001b[31m4777\u001b[39m",
+                    "stack": "Error: {\"role\":\"admin\",\"route\":\"/admin/inventory\",\"milliseconds\":4777,\"status\":200,\"timing\":{\"server\":550,\"download\":48,\"dom\":1654}}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2000\u001b[39m\nReceived:    \u001b[31m4777\u001b[39m\n    at /home/mohamed/Documents/CQMS/tests/e2e/capacity.spec.js:16:131",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/capacity.spec.js",
+                      "column": 131,
+                      "line": 16
+                    },
+                    "snippet": "  14 |  const enforceTarget=process.env.CQMS_CAPACITY_ENFORCE_TARGET!=='0';const exceeded=samples.filter(s=>s.milliseconds>2000);\n  15 |  writeFileSync('test-results/host-capacity.json',JSON.stringify({date:new Date().toISOString().slice(0,10),dataset:{synthetic:true,orders:10000,lines:30000,payments:20000,stockItems:1000,purchases:5000,productSales:5000,serviceConsumptions:5000,commerceSettlements:10000,stockMovements:15000},browserUsers:5,server:'PHP development server, 5 workers, opcode cache, SQLite WAL',host:process.env.CI?'GitHub hosted runner':'local validation host',targetMilliseconds:2000,targetEnforced:enforceTarget,targetAchieved:exceeded.length===0,samples},null,2));\n> 16 |  for(const result of samples){expect(result.status).toBe(200);if(enforceTarget)expect(result.milliseconds,JSON.stringify(result)).toBeLessThanOrEqual(2000);}\n     |                                                                                                                                   ^\n  17 |  if(exceeded.length&&!enforceTarget)console.warn('AT-45 provisional 2-second target exceeded on this non-deployment host: '+JSON.stringify(exceeded));\n  18 |  await Promise.all(contexts.map(c=>c.close()));\n  19 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/capacity.spec.js",
+                        "column": 131,
+                        "line": 16
+                      },
+                      "message": "Error: {\"role\":\"admin\",\"route\":\"/admin/inventory\",\"milliseconds\":4777,\"status\":200,\"timing\":{\"server\":550,\"download\":48,\"dom\":1654}}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2000\u001b[39m\nReceived:    \u001b[31m4777\u001b[39m\n\n  14 |  const enforceTarget=process.env.CQMS_CAPACITY_ENFORCE_TARGET!=='0';const exceeded=samples.filter(s=>s.milliseconds>2000);\n  15 |  writeFileSync('test-results/host-capacity.json',JSON.stringify({date:new Date().toISOString().slice(0,10),dataset:{synthetic:true,orders:10000,lines:30000,payments:20000,stockItems:1000,purchases:5000,productSales:5000,serviceConsumptions:5000,commerceSettlements:10000,stockMovements:15000},browserUsers:5,server:'PHP development server, 5 workers, opcode cache, SQLite WAL',host:process.env.CI?'GitHub hosted runner':'local validation host',targetMilliseconds:2000,targetEnforced:enforceTarget,targetAchieved:exceeded.length===0,samples},null,2));\n> 16 |  for(const result of samples){expect(result.status).toBe(200);if(enforceTarget)expect(result.milliseconds,JSON.stringify(result)).toBeLessThanOrEqual(2000);}\n     |                                                                                                                                   ^\n  17 |  if(exceeded.length&&!enforceTarget)console.warn('AT-45 provisional 2-second target exceeded on this non-deployment host: '+JSON.stringify(exceeded));\n  18 |  await Promise.all(contexts.map(c=>c.close()));\n  19 | });\n    at /home/mohamed/Documents/CQMS/tests/e2e/capacity.spec.js:16:131"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "buffer": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:22:58.132Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/capacity-AT-45-complete-sc-28d12-vice-and-commerce-histories/test-failed-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/capacity-AT-45-complete-sc-28d12-vice-and-commerce-histories/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/capacity-AT-45-complete-sc-28d12-vice-and-commerce-histories/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/capacity-AT-45-complete-sc-28d12-vice-and-commerce-histories/test-failed-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/capacity-AT-45-complete-sc-28d12-vice-and-commerce-histories/test-failed-3.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/capacity-AT-45-complete-sc-28d12-vice-and-commerce-histories/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/capacity-AT-45-complete-sc-28d12-vice-and-commerce-histories/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/capacity.spec.js",
+                    "column": 131,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f2b89d27d2ae021c4957-19bf40a9b28c36516fc9",
+          "file": "capacity.spec.js",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "commerce-simplification.spec.js",
+      "file": "commerce-simplification.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "walk-in checkout starts with items and full payment, preserves review and prints the saved receipt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:23:32.343Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-a309f6e003a5586afece",
+          "file": "commerce-simplification.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "purchase keeps item rows while adding a supplier and receives a whole delivery once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17048,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:23:47.008Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-78edfa9c751f98996ff0",
+          "file": "commerce-simplification.spec.js",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "assigned service records multiple materials and exposes only unreturned original quantities",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30549,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:24:04.126Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-c2df3eb19341349d8df2",
+          "file": "commerce-simplification.spec.js",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "refund chooses eligible original payment and derives its method and remaining amount",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15568,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:24:34.723Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-c437aa1eb100e53c3bf4",
+          "file": "commerce-simplification.spec.js",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "failed smaller refund retains the actual amount instead of replacing it with the full credit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19150,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:24:50.385Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-f8260559fe02b49eb3e1",
+          "file": "commerce-simplification.spec.js",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "named partial checkout leaves the exact debt visible in the attention list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17150,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:25:09.626Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-ce133ab833a89800fdab",
+          "file": "commerce-simplification.spec.js",
+          "line": 108,
+          "column": 1
+        },
+        {
+          "title": "counted stock and delivery screens work in Arabic and English at mobile tablet and desktop sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38116,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:25:26.854Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54abaacd022665eefe42-6e003f612e0d88d1a002",
+          "file": "commerce-simplification.spec.js",
+          "line": 121,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "component-layout.spec.js",
+      "file": "component-layout.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shared dropdown spacing and stable help panels on desktop and mobile ar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19171,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:26:05.080Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53f653b051d401fa5aed-fff192621b87c5d1ff97",
+          "file": "component-layout.spec.js",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "shared dropdown spacing and stable help panels on desktop and mobile en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19218,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:26:24.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53f653b051d401fa5aed-b31726f709020ede4734",
+          "file": "component-layout.spec.js",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "Arabic field errors explain required and email inputs, clear after edits and never post before confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:26:43.592Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53f653b051d401fa5aed-5b96485890518ff6d4ff",
+          "file": "component-layout.spec.js",
+          "line": 22,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "extended.spec.js",
+      "file": "extended.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-22 old cash receipt is refunded in a new drawer without rewriting closed history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:27:01.136Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6aff16d954e1a3f61fe2-3e6a266954f2075eec3a",
+          "file": "extended.spec.js",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "AT-34 AT-38 attendance across midnight and schedule edits leave an open cash session intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:27:20.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6aff16d954e1a3f61fe2-454f5b137e0154e1e6bd",
+          "file": "extended.spec.js",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "AT-46 deactivation prevents login while managers resolve abandoned records with reasons",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21034,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:27:35.717Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6aff16d954e1a3f61fe2-4650992acd81732b09b6",
+          "file": "extended.spec.js",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "AT-48 native DST validation rejects skipped time and requires an offset for repeated time",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13212,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:27:56.813Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6aff16d954e1a3f61fe2-d3e16d9ac7915e03c715",
+          "file": "extended.spec.js",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "AT-43 failures during refund and session close leave no partial reconciliation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10480,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:28:10.083Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6aff16d954e1a3f61fe2-b27f85f4e7031afd9588",
+          "file": "extended.spec.js",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "AT-39 AR-01 reviewer search, cutoff balances and report breakdowns preserve read-only access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15918,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:28:20.611Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6aff16d954e1a3f61fe2-10d068aad1623e924b2e",
+          "file": "extended.spec.js",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "AT-05 AT-47 anonymous complimentary checkout creates no receipt and requires contact before later debt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:28:36.577Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6aff16d954e1a3f61fe2-8c05a66fb06e6eba7067",
+          "file": "extended.spec.js",
+          "line": 37,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "invariants.spec.js",
+      "file": "invariants.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-15 separate PHP connections serialize competing payments",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:28:46.484Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50045fe8b07b098e254b-2e503136ca67e84315f7",
+          "file": "invariants.spec.js",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "AT-26 AT-28 AT-29 session uniqueness and cash-post/close race",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13736,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:28:57.559Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50045fe8b07b098e254b-d7b855c6282103f376f7",
+          "file": "invariants.spec.js",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "AT-33 parallel self clock-in creates one open interval",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11354,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:29:11.348Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50045fe8b07b098e254b-0ddc983bd9338073bbf0",
+          "file": "invariants.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "AT-41 AT-43 protected history and injected write failure fully roll back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:29:22.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50045fe8b07b098e254b-6989893bb70db89ebe05",
+          "file": "invariants.spec.js",
+          "line": 22,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "inventory-commerce.spec.js",
+      "file": "inventory-commerce.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-59–AT-66 native purchase stock sale return and money reconciliation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35629,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:29:33.898Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-20f62d715780ca394754",
+          "file": "inventory-commerce.spec.js",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "AT-67 stock duplicate replay oversale and reviewer restrictions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17580,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:30:09.566Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-300fdbed50589afe6c48",
+          "file": "inventory-commerce.spec.js",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "AT-68 Arabic guided material consumption and mobile inventory",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:30:27.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-5530eb09691f7030ab97",
+          "file": "inventory-commerce.spec.js",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "AT-69 Arabic immediate multi-product checkout calculates total and review preserves inputs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:30:44.857Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-0f6b443ed861bb97a970",
+          "file": "inventory-commerce.spec.js",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "AT-70 native oversale recovery retains multiple lines and request key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14392,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:31:09.698Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-dc11acd70ef515124ac9",
+          "file": "inventory-commerce.spec.js",
+          "line": 109,
+          "column": 1
+        },
+        {
+          "title": "AT-67 separate-process stock and receipt races reconcile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14284,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:31:24.128Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-ce944a959342198b1b7d",
+          "file": "inventory-commerce.spec.js",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "AT-71 employee native assigned consumption returns and restricted roles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:31:38.453Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92afd8fd6e2db12d5d82-f860481f36fc7aaa502c",
+          "file": "inventory-commerce.spec.js",
+          "line": 133,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "operations.spec.js",
+      "file": "operations.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-24 AT-25 AT-47 AT-50 error return, explicit closure, zero charge and order revision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10887,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:32:01.618Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e3a99392393e31e5d5b-4f42ea921ea58f93d712",
+          "file": "operations.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "AT-21 concurrent refund approvals reserve only available receipt funds",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10061,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:32:12.537Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e3a99392393e31e5d5b-c2ead977b36c171efa7c",
+          "file": "operations.spec.js",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "AT-13 AT-27 EX-03 exact drawer reconciliation and variance explanation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11779,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:32:22.635Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e3a99392393e31e5d5b-6686e406ecb1393045a8",
+          "file": "operations.spec.js",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "AT-35 EX-04 report planned 450, actual 520 and outside 70 minutes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9115,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:32:34.449Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e3a99392393e31e5d5b-0764c94e20b2867cd0a8",
+          "file": "operations.spec.js",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "AT-39 AT-40 AT-49 reports, cutoff, safe export and repeatable print layouts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11170,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:32:43.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e3a99392393e31e5d5b-30b4d2c7902b187151b5",
+          "file": "operations.spec.js",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "AT-42 main workflow and assets operate with external network blocked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10740,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:32:54.806Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e3a99392393e31e5d5b-9abf01b5c51b5406df5c",
+          "file": "operations.spec.js",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "AT-44 consistent online snapshot restores into isolated deployment and permits login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18886,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "buffer": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:33:05.581Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e3a99392393e31e5d5b-ebfd140c4005e8edfb11",
+          "file": "operations.spec.js",
+          "line": 46,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase7.spec.js",
+      "file": "phase7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Phase 7 complete-scope reports exports and immutable receipt layouts in Arabic and English",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:33:24.535Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f70816024cdb95b369e-1053c96b6c5741ce95f3",
+          "file": "phase7.spec.js",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "Dynamic printer settings apply to service receipts without creating another payment",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10503,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:33:46.764Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f70816024cdb95b369e-7b233c8fce10f1505cf2",
+          "file": "phase7.spec.js",
+          "line": 43,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "staffing.spec.js",
+      "file": "staffing.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-30 AT-31 weekly template generation, explicit publication and overlaps",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:33:57.328Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d1e97b7d8c3e01385c4-54e4d8ed6ee17a18b745",
+          "file": "staffing.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "AT-32 AT-33 AT-34 AT-36 AT-37 AT-38 self clocks and approved correction preserve original events",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20263,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:34:16.278Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d1e97b7d8c3e01385c4-0e3924a2ebfb59c4a829",
+          "file": "staffing.spec.js",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "step-workflows.spec.js",
+      "file": "step-workflows.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-55 step form keeps multi-service order values through Back and server rejection in mobile Arabic",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:34:36.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-fa683a07650985d6bdea",
+          "file": "step-workflows.spec.js",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "AT-55 payment steps validate the current task and preserve evidence before one posting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:34:48.733Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-ee02f8ed50c6ec5e4336",
+          "file": "step-workflows.spec.js",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "AT-55 every guided operation renders step controls and native account and shift creation follows them",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:35:03.769Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-797803e5154f23b6d02f",
+          "file": "step-workflows.spec.js",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "optional customer and removable service rows preserve draft values and validation ar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:35:20.489Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-f1ec2957cece9c673565",
+          "file": "step-workflows.spec.js",
+          "line": 53,
+          "column": 33
+        },
+        {
+          "title": "optional customer and removable service rows preserve draft values and validation en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15303,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:35:36.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ef91bf53b4dcb9cb9688-59bec80952f84ae263f0",
+          "file": "step-workflows.spec.js",
+          "line": 53,
+          "column": 33
+        }
+      ]
+    },
+    {
+      "title": "visual-management.spec.js",
+      "file": "visual-management.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-51 AT-52 AT-55 Arabic calendar edits, publication, overlap recovery and overnight continuity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27884,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:35:51.589Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2e8f0959c7309c66386c-d20a000f35dddfd92c7e",
+          "file": "visual-management.spec.js",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "AT-53 AT-56 timeline reconciles EX-04, approved corrections and provisional open work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28060,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:36:19.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2e8f0959c7309c66386c-7bfc62f9b9dc71921b28",
+          "file": "visual-management.spec.js",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "AT-54 AT-55 guided payment review retains fields, records once and simplifies choices",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:36:47.622Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2e8f0959c7309c66386c-87d95ba0774b72013a57",
+          "file": "visual-management.spec.js",
+          "line": 127,
+          "column": 1
+        },
+        {
+          "title": "AT-57 AT-58 charts reconcile receipts, refunds, service value and cash variance with drill-through",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 38065,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-chart]')\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m7\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-chart]') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-chart]')\u001b[22m\n\u001b[2m    24 × locator resolved to 7 elements\u001b[22m\n\u001b[2m       - unexpected value \"7\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-chart]')\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m7\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-chart]') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-chart]')\u001b[22m\n\u001b[2m    24 × locator resolved to 7 elements\u001b[22m\n\u001b[2m       - unexpected value \"7\"\u001b[22m\n\n    at /home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js:173:48",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js",
+                      "column": 48,
+                      "line": 173
+                    },
+                    "snippet": "  171 |     const to=localDate(db('SELECT posted_at FROM refunds')[0].posted_at);\n  172 |     await page.goto('/language/ar');await page.goto(`/admin/reports?from=${from}&to=${to}`);\n> 173 |     await expect(page.locator('[data-chart]')).toHaveCount(6);\n      |                                                ^\n  174 |     await page.locator('.cq-chart-data > summary').click();\n  175 |     for(const [metric,value] of [['gross',100000],['refunds',10000],['net',90000]])expect(await page.locator(`[data-series=\"${metric}\"]`).evaluateAll(nodes=>nodes.reduce((sum,node)=>sum+Number(node.dataset.value),0))).toBe(value);\n  176 |     expect(await page.locator('[data-chart=\"delivery-value\"] [data-value]').evaluateAll(nodes=>nodes.reduce((sum,node)=>sum+Number(node.dataset.value),0))).toBe(90000);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js",
+                        "column": 48,
+                        "line": 173
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-chart]')\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m7\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-chart]') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-chart]')\u001b[22m\n\u001b[2m    24 × locator resolved to 7 elements\u001b[22m\n\u001b[2m       - unexpected value \"7\"\u001b[22m\n\n\n  171 |     const to=localDate(db('SELECT posted_at FROM refunds')[0].posted_at);\n  172 |     await page.goto('/language/ar');await page.goto(`/admin/reports?from=${from}&to=${to}`);\n> 173 |     await expect(page.locator('[data-chart]')).toHaveCount(6);\n      |                                                ^\n  174 |     await page.locator('.cq-chart-data > summary').click();\n  175 |     for(const [metric,value] of [['gross',100000],['refunds',10000],['net',90000]])expect(await page.locator(`[data-series=\"${metric}\"]`).evaluateAll(nodes=>nodes.reduce((sum,node)=>sum+Number(node.dataset.value),0))).toBe(value);\n  176 |     expect(await page.locator('[data-chart=\"delivery-value\"] [data-value]').evaluateAll(nodes=>nodes.reduce((sum,node)=>sum+Number(node.dataset.value),0))).toBe(90000);\n    at /home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js:173:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:37:04.738Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-57-AT-b4a50-variance-with-drill-through/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-57-AT-b4a50-variance-with-drill-through/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-57-AT-b4a50-variance-with-drill-through/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-57-AT-b4a50-variance-with-drill-through/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js",
+                    "column": 48,
+                    "line": 173
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2e8f0959c7309c66386c-2b111d8cf3d4f5d17637",
+          "file": "visual-management.spec.js",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "AT-56 AT-58 empty charts, local assets and real report read failure recover without invented zeroes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23541,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-chart]')\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m7\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-chart]') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-chart]')\u001b[22m\n\u001b[2m    23 × locator resolved to 7 elements\u001b[22m\n\u001b[2m       - unexpected value \"7\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-chart]')\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m7\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-chart]') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-chart]')\u001b[22m\n\u001b[2m    23 × locator resolved to 7 elements\u001b[22m\n\u001b[2m       - unexpected value \"7\"\u001b[22m\n\n    at /home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js:203:120",
+                    "location": {
+                      "file": "/home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js",
+                      "column": 120,
+                      "line": 203
+                    },
+                    "snippet": "  201 |         await expect(page.locator('[data-chart]')).toHaveCount(0);\n  202 |     } finally { execute('ALTER TABLE payments_unavailable RENAME TO payments'); }\n> 203 |     await page.getByRole('link',{name:'إعادة المحاولة',exact:true}).click();await expect(page.locator('[data-chart]')).toHaveCount(6);\n      |                                                                                                                        ^\n  204 |     await page.goto('/language/en');await page.goto('/admin/reports?from=2025-01-01&to=2025-01-31');await expect(page.locator('html')).toHaveAttribute('dir','ltr');await expect(page.locator('[data-chart=\"collection-trend\"]')).toContainText('No collections or refunds');\n  205 | });\n  206 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js",
+                        "column": 120,
+                        "line": 203
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-chart]')\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m7\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-chart]') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-chart]')\u001b[22m\n\u001b[2m    23 × locator resolved to 7 elements\u001b[22m\n\u001b[2m       - unexpected value \"7\"\u001b[22m\n\n\n  201 |         await expect(page.locator('[data-chart]')).toHaveCount(0);\n  202 |     } finally { execute('ALTER TABLE payments_unavailable RENAME TO payments'); }\n> 203 |     await page.getByRole('link',{name:'إعادة المحاولة',exact:true}).click();await expect(page.locator('[data-chart]')).toHaveCount(6);\n      |                                                                                                                        ^\n  204 |     await page.goto('/language/en');await page.goto('/admin/reports?from=2025-01-01&to=2025-01-31');await expect(page.locator('html')).toHaveAttribute('dir','ltr');await expect(page.locator('[data-chart=\"collection-trend\"]')).toContainText('No collections or refunds');\n  205 | });\n  206 |\n    at /home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js:203:120"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:37:45.468Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-56-AT-90234-ver-without-invented-zeroes/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-56-AT-90234-ver-without-invented-zeroes/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-56-AT-90234-ver-without-invented-zeroes/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/mohamed/Documents/CQMS/test-results/visual-management-AT-56-AT-90234-ver-without-invented-zeroes/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/mohamed/Documents/CQMS/tests/e2e/visual-management.spec.js",
+                    "column": 120,
+                    "line": 203
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2e8f0959c7309c66386c-9d9c80f660812b2a8bc7",
+          "file": "visual-management.spec.js",
+          "line": 189,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "workflows.spec.js",
+      "file": "workflows.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AT-18 real deposit across sessions, completion, final collection and closure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35776,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:38:11.392Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-610aa032dd61c44e7f9b",
+          "file": "workflows.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "all role-visible operational pages render without server errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13869,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T17:38:47.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-d079a1de0ed211b44b38",
+          "file": "workflows.spec.js",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-15T17:19:32.412Z",
+    "duration": 1169430.4889999998,
+    "expected": 58,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

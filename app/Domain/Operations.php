@@ -207,7 +207,7 @@ final class Operations
     public function issue(int $id, array $data): int
     {
         Access::require($this->actor, 'orders');
-        validator($data, ['policy' => 'required|in:before,after,deposit,flexible', 'deposit_kind' => 'in:fixed,percent', 'deposit_value' => 'integer|min:0'])->validate();
+        validator($data, ['policy' => 'required|in:before,after,deposit,flexible', 'finish_work' => 'sometimes|boolean', 'deposit_kind' => 'in:fixed,percent', 'deposit_value' => 'integer|min:0'])->validate();
 
         return WriteTransaction::run(function () use ($id, $data) {
             $o = $this->record('orders', $id);
@@ -221,7 +221,7 @@ final class Operations
                 $c = $this->record('customers', $o->customer_id);
                 $this->check(trim($c->name) !== '' && trim($c->contact) !== '', 'A named, contactable customer is required.');
             } else {
-                $this->check($data['policy'] === 'before' && (isset($data['checkout']) || (int) $lines->sum('quoted') === 0), 'Anonymous orders require atomic full immediate checkout.');
+                $this->check(($data['policy'] === 'before' || ($data['policy'] === 'flexible' && ! empty($data['finish_work']))) && (isset($data['checkout']) || (int) $lines->sum('quoted') === 0), 'Anonymous orders require atomic full immediate checkout.');
             }
             $kind = $data['deposit_kind'] ?? 'fixed';
             $value = (int) ($data['deposit_value'] ?? 0);
@@ -229,6 +229,12 @@ final class Operations
             DB::table('orders')->where('id', $id)->update(['lifecycle' => 'issued', 'policy' => $data['policy'], 'deposit_kind' => $kind, 'deposit_value' => $value, 'required_deposit' => $threshold, 'currency' => $currency, 'precision' => (int) DB::table('settings')->where('key', 'precision')->value('value'), 'revision' => 1, 'issued_at' => self::now()]);
             DB::table('order_lines')->where('order_id', $id)->update(['issued_at' => self::now()]);
             $this->audit('order.issued', 'orders', $id, null, null, ['policy' => $data['policy'], 'threshold' => $threshold]);
+            if (! empty($data['finish_work'])) {
+                foreach ($lines as $line) {
+                    $this->work($line->id, 'start');
+                    $this->work($line->id, 'complete');
+                }
+            }
             if (! $o->customer_id && (int) $lines->sum('quoted') > 0) {
                 $checkout = $data['checkout'];
                 $checkout['amount'] = (int) $lines->sum('quoted');
@@ -268,7 +274,7 @@ final class Operations
 
     public function assign(int $lineId, ?int $employeeId, string $reason): int
     {
-        Access::require($this->actor, 'approve');
+        Access::require($this->actor, 'orders');
 
         return WriteTransaction::run(function () use ($lineId, $employeeId, $reason) {
             $line = $this->record('order_lines', $lineId);
@@ -276,7 +282,7 @@ final class Operations
             $this->check(in_array($line->state, ['pending', 'in_progress']), 'Final work cannot be reassigned.');
             if ($employeeId) {
                 $this->activeEmployee($employeeId);
-            }$this->reason(['reason' => $reason]);
+            }
             DB::table('order_lines')->where('id', $lineId)->update(['employee_id' => $employeeId]);
             $this->audit('work.assigned', 'order_lines', $lineId, $reason, $line, ['employee_id' => $employeeId]);
 
@@ -294,8 +300,6 @@ final class Operations
             $manager = Access::allows($this->actor, 'approve');
             if (! $manager) {
                 $this->check($line->employee_id === Access::employee($this->actor)->id, 'Only the assigned employee may update this work.');
-            } else {
-                $this->reason($data);
             }
             $this->check(in_array($action, ['start', 'complete']), 'Invalid work action.');
             if ($action === 'start') {

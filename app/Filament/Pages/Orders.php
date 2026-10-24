@@ -9,11 +9,13 @@ use Illuminate\Contracts\Support\Htmlable;
 
 class Orders extends Page
 {
+    protected static bool $shouldRegisterNavigation = false;
+
     protected string $view = 'filament.pages.workspace';
 
     protected static ?string $slug = 'orders';
 
-    protected static ?string $title = 'Customers & orders';
+    protected static ?string $title = 'Service orders';
 
     protected static ?string $navigationLabel = 'Customers & orders';
 
