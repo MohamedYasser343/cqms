@@ -1289,5 +1289,15 @@
     "Other open drawers": "الخزائن المفتوحة للموظفين الآخرين",
     "You are closing another employee’s drawer. Count its cash and explain why you are closing it.": "أنت تغلق خزنة موظف آخر. عُدّ النقد الموجود بها ووضّح سبب إغلاقها.",
     "Past handovers": "التسليمات السابقة",
-    "No past handovers yet.": "لا توجد تسليمات سابقة بعد."
+    "No past handovers yet.": "لا توجد تسليمات سابقة بعد.",
+    "Good morning, :name": "صباح الخير، :name",
+    "Good afternoon, :name": "مساء الخير، :name",
+    "Good evening, :name": "مساء الخير، :name",
+    "Welcome back": "أهلًا بيك من تاني",
+    "Today’s orders and your team’s work are right here. Start whenever you’re ready.": "طلبات النهارده وشغل الفريق قدامك، تقدر تبدأ من هنا.",
+    "Your drawer is open and ready for your next sale.": "خزنتك مفتوحة وجاهزة، تقدر تسجّل البيعة الجاية.",
+    "Ready for your next sale? Your shortcuts are right here.": "جاهز للبيعة الجاية؟ كل اللي محتاجه قدامك هنا.",
+    "You have :count services waiting for you.": "عندك :count خدمة مستنياك، تقدر تبدأ من هنا.",
+    "You’re all caught up, :name. No services are waiting for you.": "كده كله تمام يا :name، مفيش خدمات مستنياك.",
+    "Your reports and sales records are ready to review.": "التقارير وسجل البيع جاهزين، تقدر تراجعهم من هنا."
 }

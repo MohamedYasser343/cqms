@@ -27,7 +27,22 @@ final class DailyWorkspace
         $employees = $user->canDo('orders') ? DB::table('employees')->where('active', 1)->orderBy('name')->get() : collect();
         $openSession = $user->canDo('cash') ? DB::table('cash_sessions')->where('cashier_id', $user->id)->whereNull('closed_at')->first() : null;
         $money = fn (int $amount): string => __($settings['currency'] ?? '').' '.Money::decimal($amount, (int) ($settings['precision'] ?? 2));
+        $localNow = now($settings['timezone'] ?? 'Africa/Cairo');
+        $firstName = preg_split('/\s+/u', trim($user->name), 2)[0];
+        $greeting = match (true) {
+            $localNow->hour >= 5 && $localNow->hour < 12 => 'Good morning, :name',
+            $localNow->hour >= 12 && $localNow->hour < 17 => 'Good afternoon, :name',
+            default => 'Good evening, :name',
+        };
+        $welcomeMessage = match (true) {
+            $user->canDo('approve') => __('Today’s orders and your team’s work are right here. Start whenever you’re ready.'),
+            $user->canDo('cash') && $openSession !== null => __('Your drawer is open and ready for your next sale.'),
+            $user->canDo('cash') => __('Ready for your next sale? Your shortcuts are right here.'),
+            $user->canDo('work') && $work->total() > 0 => __('You have :count services waiting for you.', ['count' => $work->total()]),
+            $user->canDo('work') => __('You’re all caught up, :name. No services are waiting for you.', ['name' => $firstName]),
+            default => __('Your reports and sales records are ready to review.'),
+        };
 
-        return compact('employee', 'user', 'settings', 'work', 'salesLog', 'materials', 'materialReturns', 'employees', 'openSession', 'money');
+        return compact('employee', 'user', 'settings', 'work', 'salesLog', 'materials', 'materialReturns', 'employees', 'openSession', 'money', 'localNow', 'firstName', 'greeting', 'welcomeMessage');
     }
 }

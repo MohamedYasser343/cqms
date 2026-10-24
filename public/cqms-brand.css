@@ -125,6 +125,7 @@ body.fi-body, .fi-main, .fi-simple-layout { background: var(--cq-paper); color: 
 .cq-daily-heading { background: var(--cq-navy); color: #fff; border-radius: var(--cq-radius); padding: 26px 28px; gap: 20px; }
 .cq-daily-heading p { color: #c3d0ea; font-size: 12px; }
 .cq-daily-heading h2 { font-size: 24px; font-weight: 700; margin-top: 6px; line-height: 1.6; }
+.cq-daily-heading .cq-welcome-message { font-size: 14px; line-height: 1.8; margin-top: 8px; max-width: 560px; }
 .cq-daily-heading .cq-link { color: #b7f3f5; }
 .cq-daily-heading .cq-button.secondary { background: #ffffff12; border-color: #ffffff30; color: #fff; }
 .cq-task-actions.cq-daily-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
