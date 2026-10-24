@@ -1,5 +1,4 @@
 <x-filament-panels::page>
-<link rel="stylesheet" href="{{ asset('cqms.css') }}?v={{ filemtime(public_path('cqms.css')) }}">
 @php
     $money=fn($amount)=>__($settings['currency']??'—').' '.number_format($amount/(10**(int)($settings['precision']??2)),(int)($settings['precision']??2));
     $time=fn($value)=>\App\Domain\LocalTime::display($value);
@@ -48,16 +47,7 @@
 @endif
 
 @if($section==='cash')
-<div class="cq-hero"><div><div class="cq-eyebrow">{{ __('Drawer responsibility') }}</div><h2>{{ __('Cash sessions') }}</h2><p>{{ __('Reconcile the cash you handle.') }}</p></div></div>
-@if(!$open_session)<div class="cq-card"><h3>{{ __('Open your cash session') }}</h3><x-op action="open-session" label="Open cash session"><x-select label="Cash drawer" name="drawer_id">@foreach($drawers as $d)<option value="{{ $d->id }}">{{ $d->name }}</option>@endforeach</x-select><x-field label="Opening float (minor units)" name="opening_float" type="number" min="0" value="0" required/></x-op></div>@endif
-@foreach($sessions as $s)<div class="cq-card"><h3>{{ $s->drawer_name }} · {{ $s->cashier_name }}</h3><p><bdi>{{ $s->reference }}</bdi> · {{ __('Started') }} {{ $time($s->opened_at) }} <span class="cq-badge">{{ $s->closed_at?__('Closed'):__('Open') }}</span></p><div class="cq-grid">@foreach(['opening_float'=>'Opening float','expected'=>'Expected cash','counted'=>'Counted cash','variance'=>'Variance'] as $key=>$label)<div class="cq-metric"><span>{{ __($label) }}</span><strong>{{ $money($key==='expected'&&!$s->closed_at?\App\Domain\Ledger::expected($s->id):($s->$key??0)) }}</strong></div>@endforeach</div>
-@php $movements=\Illuminate\Support\Facades\DB::table('cash_movements')->where('session_id',$s->id)->get();$commerceMovements=\Illuminate\Support\Facades\DB::table('commerce_settlements')->whereIn('movement_id',$movements->pluck('id'))->get()->keyBy('movement_id');$manualMovements=$movements->reject(fn($movement)=>$commerceMovements->has($movement->id)); @endphp
-<div class="cq-guide">@foreach(['payment','refund','paid_in','paid_out','safe_drop'] as $kind)<span>{{ __($kind) }}: <bdi>{{ $money($manualMovements->where('kind',$kind)->sum('amount')) }}</bdi></span>@endforeach</div>
-<table class="cq-table"><thead><tr><th>{{ __('Movement') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Posted') }}</th><th>{{ __('Reason') }}</th></tr></thead><tbody>@foreach($movements as $m)<tr><td>@if($commerceMovements->has($m->id))@php $transaction=$commerceMovements->get($m->id); @endphp<a class="cq-link" href="{{ route('commerce.print',['kind'=>'settlement','id'=>$transaction->id]) }}">{{ __($transaction->document_type==='sale'?($transaction->original_id?'Product refund paid':'Product collection'):($transaction->original_id?'Supplier refund received':'Supplier payment')) }}</a>@else{{ __($m->kind) }}@endif</td><td>{{ $money($m->direction*$m->amount) }}</td><td>{{ $time($m->posted_at) }}</td><td>{{ $m->reason }}</td></tr>@endforeach</tbody></table>
-@if(!$s->closed_at)
-@if($s->cashier_id===$user->id)<details class="cq-detail"><summary>{{ __('Record cash movement') }}</summary><x-op action="movement" :id="$s->id" label="Record movement"><x-select label="Movement type" name="kind"><option value="safe_drop">{{ __('Safe drop') }}</option>@if($manager)<option value="paid_in">{{ __('Paid in') }}</option><option value="paid_out">{{ __('Paid out') }}</option>@endif</x-select><x-field label="Movement amount (minor units)" name="amount" type="number" min="1" required/><x-field label="Movement category" name="category" required/><x-field label="Movement reason" name="reason" required/></x-op></details>@endif
-<details class="cq-detail"><summary>{{ $s->cashier_id===$user->id?__('Close session'):__('Manager forced closure') }}</summary><x-op action="close-session" :id="$s->id" label="Close cash session"><x-field label="Counted cash (minor units)" name="counted" type="number" min="0" required/><x-field label="Variance or forced closure reason" name="reason"/></x-op></details>
-@else<p class="cq-meta">{{ __('Closed') }} {{ $time($s->closed_at) }} · {{ $s->reason }}</p>@if($manager&&!\Illuminate\Support\Facades\DB::table('cash_reviews')->where('session_id',$s->id)->exists())<x-op action="review-session" :id="$s->id" label="Record variance review"><x-field label="Review comment" name="reason" required/></x-op>@endif<a class="cq-link" href="/print/session/{{ $s->id }}">{{ __('Print reconciliation') }}</a>@endif</div>@endforeach
+@include('filament.pages.cash-handover')
 @endif
 
 @if($section==='schedule')

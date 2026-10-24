@@ -85,7 +85,7 @@ test('AT-57 AT-58 charts reconcile receipts, refunds, service value and cash var
     const request=await post(page,'refund-request',order,{amount:10000,method_id:2,reason:'Return approved credit',allocations:{[allocation]:10000}});expect(request.status).toBe(200);
     await page.goto('/admin/orders?order='+order);f=form(page,'refund-approve',request.body.id);await f.getByLabel('Refund review reason').fill('Verified service credit');await save(f,'Approve refund');
     f=form(page,'disburse',request.body.id);await f.getByLabel('External refund evidence').fill('CARD-RETURN-100');await save(f,'Disburse refund');
-    await page.goto('/admin/cash');const session=db('SELECT id FROM cash_sessions')[0].id;await page.getByText('Close session',{exact:true}).click();f=form(page,'close-session',session);await f.getByLabel('Counted cash',{exact:true}).fill('190');await f.getByLabel('Variance or forced closure reason').fill('Actual short count verified');await save(f,'Close cash session');
+    await page.goto('/admin/cash');const session=db('SELECT id FROM cash_sessions')[0].id;f=form(page,'close-session',session);await f.getByLabel('Counted cash',{exact:true}).fill('190');await f.getByLabel('Explain the difference').fill('Actual short count verified');await save(f,'Close drawer');
     const localDate=utc=>new Date(utc+'Z').toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
     const from=localDate(db('SELECT opened_at FROM cash_sessions')[0].opened_at);
     const to=localDate(db('SELECT posted_at FROM refunds')[0].posted_at);

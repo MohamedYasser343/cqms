@@ -58,6 +58,13 @@ final class Workspace
             $data['drawers'] = DB::table('drawers')->where('active', 1)->get();
             $data['open_session'] = DB::table('cash_sessions')->where('cashier_id', $u->id)->whereNull('closed_at')->first();
         }
+        if ($section === 'cash') {
+            $cashSessions = DB::table('cash_sessions as s')->join('users as u', 'u.id', '=', 's.cashier_id')->join('drawers as d', 'd.id', '=', 's.drawer_id')->select('s.*', 'u.name as cashier_name', 'd.name as drawer_name');
+            $data['current_cash_session'] = (clone $cashSessions)->where('s.cashier_id', $u->id)->whereNull('s.closed_at')->first();
+            $data['other_open_cash_sessions'] = $manager ? (clone $cashSessions)->where('s.cashier_id', '!=', $u->id)->whereNull('s.closed_at')->orderByDesc('s.id')->get() : collect();
+            $data['closed_cash_sessions'] = (clone $cashSessions)->whereNotNull('s.closed_at')->when(! $manager, fn ($query) => $query->where('s.cashier_id', $u->id))->orderByDesc('s.id')->paginate(10, ['*'], 'cash_history_page')->withQueryString();
+            $data['busy_drawer_ids'] = DB::table('cash_sessions')->whereNull('closed_at')->pluck('drawer_id')->all();
+        }
         if ($section === 'schedule') {
             $data = array_merge($data, VisualPlanning::week($u, 'schedule'));
         }

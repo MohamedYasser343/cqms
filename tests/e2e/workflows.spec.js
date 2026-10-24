@@ -13,7 +13,7 @@ test('AT-18 real deposit across sessions, completion, final collection and closu
   await p.locator(`[name="allocations[money__${lines[0].id}]"]`).fill('200.00');await p.locator(`[name="allocations[money__${lines[1].id}]"]`).fill('100.00');await save(p,'Receive payment');
   await expect(page.locator('[data-metric="due"]')).toContainText('700.00');
   const receipt=db(`SELECT * FROM payments WHERE order_id=${id}`)[0];expect(receipt.amount).toBe(30000);expect(receipt.change).toBe(10000);expect((await post(page,'payment',id,{amount:30000,method_id:1,tendered:40000,request_key:receipt.request_key})).body.id).toBe(receipt.id);expect(db(`SELECT COUNT(*) n FROM cash_movements WHERE payment_id=${receipt.id}`)[0].n).toBe(1);
-  await page.goto('/admin/cash');const session=db('SELECT * FROM cash_sessions WHERE cashier_id=1 AND closed_at IS NULL')[0];const close=form(page,'close-session',session.id);await close.locator('..').locator(':scope > summary').click();await close.getByLabel('Counted cash').fill('500.00');await save(close,'Close cash session');
+  await page.goto('/admin/cash');const session=db('SELECT * FROM cash_sessions WHERE cashier_id=1 AND closed_at IS NULL')[0];const close=form(page,'close-session',session.id);await close.getByLabel('Counted cash').fill('500.00');await save(close,'Close drawer');
   const employeeContext=await browser.newContext();const employeePage=await employeeContext.newPage();await login(employeePage,'employee');await employeePage.goto('/admin/work');
   for(const line of lines){await save(form(employeePage,'start',line.id),'Start work');await expect(employeePage.locator('.cq-notice')).toContainText('Saved successfully');await save(form(employeePage,'complete',line.id),'Complete work');}
   await employeeContext.close();

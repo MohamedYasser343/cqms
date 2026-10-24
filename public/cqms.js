@@ -175,7 +175,24 @@
         const change=form.querySelector('[data-entry-change]');
         if(change){const tender=parseUnits(form.querySelector('[name="checkout[money__tendered]"]').value,form.cqPrecision),amount=parseUnits(form.querySelector('[name="checkout[money__amount]"]').value,form.cqPrecision);change.textContent=tender!==null&&amount!==null&&tender>=amount?form.cqCurrency+' '+decimalAmount(tender-amount,form.cqPrecision):'—';}
     };
+    const syncCashHandover = form => {
+        if (!form.hasAttribute('data-cash-close')) return;
+        const precision = Number(form.dataset.cashPrecision);
+        const counted = parseUnits(form.querySelector('[name="money__counted"]').value, precision);
+        const difference = counted === null ? null : counted - BigInt(form.dataset.expectedCash);
+        const needsReason = form.dataset.forcedClose === '1' || (difference !== null && difference !== 0n);
+        toggleField(form, 'reason', needsReason);
+        const reason = form.querySelector('[name="reason"]');
+        reason.required = needsReason;
+        reason.disabled = !needsReason;
+        const labels = JSON.parse(form.dataset.cashLabels);
+        const output = form.querySelector('[data-cash-difference]');
+        output.dataset.state = difference === null ? 'empty' : difference === 0n ? 'matched' : 'different';
+        output.textContent = difference === null ? labels.empty : difference === 0n ? labels.matches :
+            (difference < 0n ? labels.short : labels.over) + ' ' + form.dataset.cashCurrency + ' ' + decimalAmount(difference < 0n ? -difference : difference, precision);
+    };
     const syncChoices = form => {
+        syncCashHandover(form);
         syncStockTotal(form);
         syncServiceTotal(form);
         syncReturnTotal(form);

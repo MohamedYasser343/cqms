@@ -6,10 +6,10 @@
 <label>{{ __('Paper layout') }} <select name="paper"><option value="a4" @selected($layout['paper']==='a4')>A4</option><option value="receipt" @selected($layout['paper']==='receipt')>{{ __('Receipt') }}</option></select></label>
 <label>{{ __('Receipt width (mm)') }} <input name="width" type="number" min="58" max="100" value="{{ $layout['width'] }}" required></label>
 <label>{{ __('Paper margin (mm)') }} <input name="margin" type="number" min="0" max="20" value="{{ $layout['margin'] }}" required></label>
-<button>{{ __('Apply print layout') }}</button>
+<button type="submit">{{ __('Apply print layout') }}</button>
 </form>
 <p>{{ __('Choose the printer and matching paper in your browser print dialog.') }}</p>
-<button type="button" data-toggle-paper>{{ __('Toggle receipt / A4') }}</button><button type="button" onclick="document.getElementById('reprint').hidden=false;window.print()">{{ __('Print / reprint') }}</button><a href="{{ $backUrl }}">{{ __('Back to workspace') }}</a>
+<button type="button" class="print-action" onclick="document.getElementById('reprint').hidden=false;window.print()">{{ __('Print / reprint') }}</button><button type="button" data-toggle-paper>{{ __('Toggle receipt / A4') }}</button><a href="{{ $backUrl }}">{{ __('Back to workspace') }}</a>
 </div>
 <script>
 const paperSelect=document.querySelector('[name="paper"]');

@@ -1,1 +1,4 @@
-<a href="{{ route('language',app()->getLocale()==='ar'?'en':'ar') }}" lang="{{ app()->getLocale()==='ar'?'en':'ar' }}" style="padding:6px 12px;border:1px solid #cbdad2;border-radius:7px;font-size:12px;margin-inline:12px">{{ app()->getLocale()==='ar'?'English':'العربية' }}</a>
+<a class="cq-language-switch" href="{{ route('language',app()->getLocale()==='ar'?'en':'ar') }}" lang="{{ app()->getLocale()==='ar'?'en':'ar' }}" hreflang="{{ app()->getLocale()==='ar'?'en':'ar' }}">
+    <span class="cq-language-icon" aria-hidden="true">@svg('heroicon-o-language', 'fi-icon')</span>
+    <span>{{ app()->getLocale()==='ar'?'English':'العربية' }}</span>
+</a>

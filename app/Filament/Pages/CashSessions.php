@@ -15,7 +15,7 @@ class CashSessions extends Page
 
     protected static ?string $slug = 'cash';
 
-    protected static ?string $title = 'Cash sessions';
+    protected static ?string $title = 'Cash handover';
 
     protected static ?string $navigationLabel = 'Cash sessions';
 

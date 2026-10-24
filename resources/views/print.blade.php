@@ -1,13 +1,57 @@
-<!doctype html><html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}"><head><meta charset="utf-8"><title>{{ $record->reference }} · {{ __('Cyber Queen') }}</title><link rel="stylesheet" href="{{ asset('cqms.css') }}"><style>body{font-size:14px;color:#183c38;margin:30px auto;max-width:760px;padding:20px;box-sizing:border-box}h1{font-size:26px}table{width:100%;border-collapse:collapse;margin:24px 0}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:start}button,a{padding:10px;border:1px solid #aaa;background:white;color:#124b43;cursor:pointer}.totals{margin-inline-start:auto;max-width:350px}p{line-height:1.7}.receipt{box-sizing:border-box;max-width:{{ $layout['width'] }}mm;font-size:12px}.receipt h1{font-size:18px}.controls{display:flex;gap:8px;flex-wrap:wrap}@media print{.controls{display:none}body{margin:0;max-width:none;padding:0}.receipt{width:{{ $layout['width'] }}mm;padding:0}a{display:none}}.receipt table{table-layout:fixed}.receipt td,.receipt th{padding:6px 2px;overflow-wrap:anywhere}.controls input{width:80px;border:1px solid #aaa;padding:6px}.controls select{border:1px solid #aaa;padding:6px}.controls label{display:flex;gap:6px;align-items:center}.controls p,.controls form{width:100%}.controls{margin-bottom:20px}</style></head><body class="{{ $layout['paper']==='receipt'?'receipt':'' }}" data-receipt-width="{{ $layout['width'] }}" data-print-margin="{{ $layout['margin'] }}">
+<!doctype html>
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $record->reference }} · {{ __('Cyber Queen') }}</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="stylesheet" href="{{ asset('cqms-print.css') }}?v={{ filemtime(public_path('cqms-print.css')) }}">
+</head>
+<body class="{{ $layout['paper']==='receipt'?'receipt':'' }}" style="--receipt-width:{{ $layout['width'] }}mm" data-receipt-width="{{ $layout['width'] }}" data-print-margin="{{ $layout['margin'] }}">
 <x-print-controls :layout="$layout" :back-url="($kind==='session'?\App\Filament\Pages\CashSessions::getUrl():\App\Filament\Pages\Orders::getUrl(['order'=>$order->id]))"/>
-<h1>{{ $settings['organization']??__('Cyber Queen') }}</h1><p>{{ __($kind) }} {{ __($kind==='payment'||$kind==='refund'?'receipt':'summary') }}<br><strong data-reference><bdi>{{ $record->reference }}</bdi></strong><br><span id="reprint" hidden>{{ __('Reprint — same reference') }}</span><br>{{ \App\Domain\LocalTime::display($record->posted_at??$record->issued_at??$record->opened_at) }}</p>
-<p>{{ __('Cashier') }}: {{ $actorName }}@if($methodName)<br>{{ __('Payment method') }}: {{ __($methodName) }}@endif</p>
-@if($order)<p>{{ __('Order') }}: <bdi>{{ $order->reference }}</bdi><br>{{ __('Customer') }}: {{ $customer->name??__('Walk-in') }}</p>@endif
-@php $money=fn($n)=>__($settings['currency']??'').' '.number_format(($n??0)/(10**(int)($settings['precision']??2)),(int)($settings['precision']??2)); @endphp
-<table><thead><tr><th>{{ __($kind==='session'?'Movement':'Service / allocation') }}</th><th>{{ __('Amount') }}</th>@if($kind==='order')<th>{{ __('Employee') }}</th><th>{{ __('Delivery') }}</th>@endif</tr></thead><tbody>@foreach($rows as $row)<tr><td>{{ $row->name??__($row->kind??'') }} @if(isset($row->reference))<br>{{ __('Original') }}: <bdi>{{ $row->reference }}</bdi>@endif</td><td><bdi>{{ $money($row->quoted??(($row->direction??1)*$row->amount)) }}</bdi></td>@if($kind==='order')<td>{{ $row->employee_name??__('Unassigned') }}</td><td>{{ __($row->state) }}</td>@endif</tr>@endforeach</tbody></table>
-@if($refundReason)<p>{{ __('Refund reason') }}: {{ $refundReason }}</p>@endif
-@if($drawerName)<p>{{ __('Cash drawer') }}: {{ $drawerName }} · {{ $record->forced?__('Forced closure'):__('Normal closure') }}<br>{{ __('Review status') }}: {{ $review?__('Reviewed'):__('Not reviewed') }} @if($review) · {{ $review->reason }}@endif</p>@endif
-<table class="totals">@foreach($totals as $label=>$amount)@if($amount!==null)<tr><td>{{ __($label) }}</td><td><bdi>{{ $money($amount) }}</bdi></td></tr>@endif @endforeach</table>
-@if($kind==='order'&&request('internal'))<p>{{ __('Internal work notes') }}: {{ $order->notes }}</p>@endif
-@if($kind==='session')<p>{{ __('Reconciliation explanation') }}: {{ $record->reason }}<br>{{ __('Closed') }}: {{ \App\Domain\LocalTime::display($record->closed_at) }}</p>@endif
-</body></html>
+@php
+    $money=fn($n)=>__($settings['currency']??'').' '.number_format(($n??0)/(10**(int)($settings['precision']??2)),(int)($settings['precision']??2));
+    $documentTitle=match($kind) {
+        'order'=>__('Order summary'),
+        'payment'=>__('Payment receipt'),
+        'refund'=>__('Refund receipt'),
+        'session'=>__('Cash session summary'),
+    };
+    $primaryTotal=match($kind) {
+        'order'=>'Current amount due',
+        'payment'=>'This receipt',
+        'refund'=>'This refund',
+        'session'=>'Expected',
+    };
+@endphp
+<main class="print-document">
+    <x-print-header :organization="$settings['organization']??__('Cyber Queen')" :title="$documentTitle" :reference="$record->reference" :date="\App\Domain\LocalTime::display($record->posted_at??$record->issued_at??$record->opened_at)"/>
+    <dl class="print-meta">
+        <div><dt>{{ __('Cashier') }}</dt><dd>{{ $actorName }}</dd></div>
+        @if($methodName)<div><dt>{{ __('Payment method') }}</dt><dd>{{ __($methodName) }}</dd></div>@endif
+        @if($order)
+            <div><dt>{{ __('Customer') }}</dt><dd>{{ $customer->name??__('Walk-in') }}</dd></div>
+            <div><dt>{{ __('Order') }}</dt><dd><bdi>{{ $order->reference }}</bdi></dd></div>
+        @endif
+        @if($drawerName)
+            <div><dt>{{ __('Cash drawer') }}</dt><dd>{{ $drawerName }} · {{ $record->forced?__('Forced closure'):__('Normal closure') }}</dd></div>
+            <div><dt>{{ __('Review status') }}</dt><dd>{{ $review?__('Reviewed'):__('Not reviewed') }} @if($review) · {{ $review->reason }}@endif</dd></div>
+        @endif
+    </dl>
+    <table class="print-items">
+        <thead><tr><th>{{ __($kind==='session'?'Movement':'Service / allocation') }}</th><th>{{ __('Amount') }}</th>@if($kind==='order')<th>{{ __('Employee') }}</th><th>{{ __('Delivery') }}</th>@endif</tr></thead>
+        <tbody>@foreach($rows as $row)<tr>
+            <td>{{ $row->name??__($row->kind??'') }} @if(isset($row->reference))<small>{{ __('Original') }}: <bdi>{{ $row->reference }}</bdi></small>@endif</td>
+            <td data-label="{{ __('Amount') }}"><bdi>{{ $money($row->quoted??(($row->direction??1)*$row->amount)) }}</bdi></td>
+            @if($kind==='order')<td data-label="{{ __('Employee') }}">{{ $row->employee_name??__('Unassigned') }}</td><td data-label="{{ __('Delivery') }}">{{ __($row->state) }}</td>@endif
+        </tr>@endforeach</tbody>
+    </table>
+    @if($refundReason)<p class="print-note"><strong>{{ __('Refund reason') }}:</strong> {{ $refundReason }}</p>@endif
+    <table class="print-totals totals">
+        @foreach($totals as $label=>$amount)@if($amount!==null)<tr @class(['print-total-primary'=>$label===$primaryTotal])><td>{{ __($label) }}</td><td><bdi>{{ $money($amount) }}</bdi></td></tr>@endif @endforeach
+    </table>
+    @if($kind==='order'&&request('internal'))<p class="print-note"><strong>{{ __('Internal work notes') }}:</strong> {{ $order->notes }}</p>@endif
+    @if($kind==='session')<footer class="print-footer"><p>{{ __('Reconciliation explanation') }}: {{ $record->reason }}</p><p>{{ __('Closed') }}: {{ \App\Domain\LocalTime::display($record->closed_at) }}</p></footer>@endif
+</main>
+</body>
+</html>

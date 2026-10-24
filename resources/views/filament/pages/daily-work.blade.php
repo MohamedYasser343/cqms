@@ -3,16 +3,17 @@
 @php $workLabels=['pending'=>'Waiting to start','in_progress'=>'In progress','completed'=>'Finished','canceled'=>'Canceled']; @endphp
 @if(session('success'))<div class="cq-notice cq-saved-notice" role="status"><span>{{ session('saved_sale')?__('Saved to the sales log.'):session('success') }}</span>@if(session('saved_sale'))<a class="cq-link" href="#sales-log">{{ __('View sales log') }}</a>@endif @if(session('commerce_receipt'))<a class="cq-link cq-receipt-link" href="{{ route('commerce.print',['kind'=>'settlement','id'=>session('commerce_receipt')]) }}">{{ __('Print saved payment receipt') }}</a>@elseif(session('saved_sale.kind')==='service')<a class="cq-link" href="{{ url('/print/order/'.session('saved_sale.id')) }}">{{ __('Print order') }}</a>@endif</div>@endif
 @if($errors->any())<div class="cq-errors" role="alert">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
-<div class="cq-daily-heading"><div><p>{{ now(\App\Domain\LocalTime::zone())->locale(app()->getLocale())->translatedFormat('l, d F') }}</p></div>
+<div class="cq-daily-heading"><div><p>{{ now(\App\Domain\LocalTime::zone())->locale(app()->getLocale())->translatedFormat('l, d F') }}</p><h2>{{ __('A simple start to your day.') }}</h2></div>
 <div class="cq-actions">@if($user->canDo('orders')||$user->canDo('product_sales')||$user->canDo('read'))<a class="cq-link" href="#sales-log">{{ __('Sales log') }}</a>@endif
 @if($user->canDo('cash')&&$openSession)<a class="cq-button secondary" href="{{ \App\Filament\Pages\CashSessions::getUrl() }}">{{ __('Cash handover') }}</a>@endif</div></div>
 <div class="cq-task-actions cq-daily-shortcuts">
-@if($user->canDo('orders'))<a class="cq-task-action" href="{{ \App\Filament\Pages\Orders::getUrl() }}"><strong>{{ __('New service order') }}</strong><span>{{ __('Choose services, assign work and take payment.') }}</span></a>@endif
-@if($user->canDo('product_sales'))<a class="cq-task-action" href="{{ \App\Filament\Pages\ProductSales::getUrl() }}"><strong>{{ __('Sell products') }}</strong><span>{{ __('Choose products and take payment.') }}</span></a>@endif
-@if($user->canDo('purchasing'))<a class="cq-task-action" href="{{ \App\Filament\Pages\Purchasing::getUrl() }}"><strong>{{ __('Record a purchase') }}</strong><span>{{ __('Add goods and record what you paid.') }}</span></a>@endif
+@if($user->canDo('orders'))<a class="cq-task-action" href="{{ \App\Filament\Pages\Orders::getUrl() }}"><span class="cq-task-icon" aria-hidden="true">@svg('heroicon-o-document-plus', 'fi-icon')</span><span class="cq-task-copy"><strong>{{ __('New service order') }}</strong><span>{{ __('Choose services, assign work and take payment.') }}</span></span></a>@endif
+@if($user->canDo('product_sales'))<a class="cq-task-action" href="{{ \App\Filament\Pages\ProductSales::getUrl() }}"><span class="cq-task-icon" aria-hidden="true">@svg('heroicon-o-shopping-bag', 'fi-icon')</span><span class="cq-task-copy"><strong>{{ __('Sell products') }}</strong><span>{{ __('Choose products and take payment.') }}</span></span></a>@endif
+@if($user->canDo('purchasing'))<a class="cq-task-action" href="{{ \App\Filament\Pages\Purchasing::getUrl() }}"><span class="cq-task-icon" aria-hidden="true">@svg('heroicon-o-cube', 'fi-icon')</span><span class="cq-task-copy"><strong>{{ __('Record a purchase') }}</strong><span>{{ __('Add goods and record what you paid.') }}</span></span></a>@endif
 </div>
 @if($user->canDo('work'))
-<div class="cq-section-heading"><h2>{{ __('Work to finish') }}</h2><a class="cq-link" href="{{ \App\Filament\Pages\MyWork::getUrl(['work_state'=>'completed']) }}">{{ __('Completed work') }}</a></div>
+<section class="cq-work-section" aria-labelledby="cq-work-heading">
+<div class="cq-section-heading"><h2 id="cq-work-heading">{{ __('Work to finish') }}</h2><a class="cq-link" href="{{ \App\Filament\Pages\MyWork::getUrl(['work_state'=>'completed']) }}">{{ __('Completed work') }}</a></div>
 <div class="cq-work-grid">
 @forelse($work as $line)
 <div class="cq-card cq-work-card" data-work-state="{{ $line->state }}"><div class="cq-section-heading"><h3>{{ $line->name }}</h3><span class="cq-badge cq-state-{{ $line->state }}">{{ __($workLabels[$line->state]??$line->state) }}</span></div><div class="cq-work-identity"><strong>{{ $line->customer_name??__('Walk-in') }}</strong><span>{{ __('Assigned to') }}: {{ $line->employee_name??__('Unassigned') }}</span><bdi>{{ $line->reference }}</bdi></div>
@@ -23,6 +24,7 @@
 @empty<div class="cq-empty">{{ __('No work waiting.') }}</div>@endforelse
 </div>
 @if(method_exists($work,'links')){{ $work->links() }}@endif
+</section>
 @endif
 @if($user->canDo('orders')||$user->canDo('product_sales')||$user->canDo('read'))
 <section class="cq-sales-log" id="sales-log">

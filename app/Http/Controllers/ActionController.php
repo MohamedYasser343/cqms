@@ -142,10 +142,10 @@ final class ActionController
             'schedule' => 'The shift is saved and visible to the assigned employee.',
             'cancel-schedule' => 'The shift is canceled. The calendar is updated.',
             'open-session' => 'Your drawer is ready for cash collections.',
-            'close-session' => 'This cash session is closed. Print its reconciliation; open a new session before collecting more cash.',
+            'close-session' => 'The drawer is closed. You can print its summary.',
             default => 'The change is saved. Check the updated record before your next action.',
         };
 
-        return redirect($target)->with('success', __('Saved successfully.'))->with('next_step', __($next))->with('commerce_receipt', $receipt)->with('saved_sale', in_array($action, ['service-order', 'product-sale'], true) ? ['kind' => $action === 'service-order' ? 'service' : 'product', 'id' => $result] : null);
+        return redirect($target)->with('success', __('Saved successfully.'))->with('next_step', __($next))->with('commerce_receipt', $receipt)->with('saved_sale', in_array($action, ['service-order', 'product-sale'], true) ? ['kind' => $action === 'service-order' ? 'service' : 'product', 'id' => $result] : null)->with('closed_cash_session', $action === 'close-session' ? $result : null);
     }
 }

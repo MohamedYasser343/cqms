@@ -20,6 +20,7 @@ test('Phase 7 complete-scope reports exports and immutable receipt layouts in Ar
  for(const locale of ['ar','en']){
   await page.goto('/language/'+locale);
   await page.goto('/admin/reports');
+  await expect(page.locator('.cq-report-print-header')).toBeHidden();
   await expect(page.getByText(locale==='ar'?'الأرصدة المستحقة للموردين':'Supplier balances owed',{exact:true})).toBeVisible();
   for(const width of [360,768,1440]){
    await page.setViewportSize({width,height:1000});await page.goto('/admin/reports');
@@ -35,6 +36,7 @@ test('Phase 7 complete-scope reports exports and immutable receipt layouts in Ar
  await page.locator('body').screenshot({path:'test-results/phase7-receipt-ar.png'});
  await page.locator('[name=width]').fill('58');await page.locator('[name=margin]').fill('1');await page.getByRole('button',{name:'تطبيق تنسيق الطباعة',exact:true}).click();await expect(page.locator('body')).toHaveAttribute('data-receipt-width','58');await expect(page.locator('[data-reference]')).toHaveText(receipts[0].reference);await page.locator('body').screenshot({path:'test-results/phase7-receipt-ar-58.png'});
  await page.getByRole('button',{name:'التبديل بين الإيصال وA4',exact:true}).click();await expect(page.locator('body')).not.toHaveClass('receipt');
+ await page.locator('[name=margin]').fill('12');await page.getByRole('button',{name:'تطبيق تنسيق الطباعة',exact:true}).click();await expect(page.locator('body')).toHaveAttribute('data-print-margin','12');
  await page.emulateMedia({media:'print'});await expect(page.locator('.controls')).toBeHidden();await page.pdf({path:'test-results/phase7-receipt-a4-ar.pdf',format:'A4'});
  expect(db('select count(*) n from commerce_settlements')[0].n).toBe(2);expect(db('select quantity,stock_value from stock_items')[0]).toEqual({quantity:1000,stock_value:200});
 });
@@ -49,10 +51,10 @@ test('Dynamic printer settings apply to service receipts without creating anothe
  const reference=db('select reference from payments')[0].reference;
  await page.goto('/language/ar');await page.goto('/print/payment/'+payment.body.id+'?paper=receipt&width=58&margin=1');
  await expect(page.locator('body')).toHaveClass('receipt');await expect(page.locator('body')).toHaveAttribute('data-receipt-width','58');
- expect((await page.locator('body').boundingBox()).width).toBeLessThanOrEqual(220);
- expect(await page.evaluate(()=>document.body.scrollWidth<=document.body.clientWidth+1)).toBe(true);
+ expect((await page.locator('.print-document').boundingBox()).width).toBeLessThanOrEqual(220);
+ expect(await page.locator('.print-document').evaluate(document=>document.scrollWidth<=document.clientWidth+1)).toBe(true);
  await page.locator('body').screenshot({path:'test-results/phase7-service-receipt-ar-58.png'});
- await page.emulateMedia({media:'print'});expect((await page.locator('body').boundingBox()).width).toBeLessThanOrEqual(212);await page.pdf({path:'test-results/phase7-service-receipt-ar-58.pdf',width:'58mm',height:'200mm',printBackground:true});await page.emulateMedia({media:'screen'});
+ await page.emulateMedia({media:'print'});expect((await page.locator('.print-document').boundingBox()).width).toBeLessThanOrEqual(212);await page.pdf({path:'test-results/phase7-service-receipt-ar-58.pdf',width:'58mm',height:'200mm',printBackground:true});await page.emulateMedia({media:'screen'});
  await page.locator('[name=width]').fill('100');await page.getByRole('button',{name:'تطبيق تنسيق الطباعة',exact:true}).click();
  await expect(page.locator('body')).toHaveAttribute('data-receipt-width','100');await expect(page.locator('[data-reference]')).toHaveText(reference);
  expect(db('select count(*) n from payments')[0].n).toBe(1);expect(db("select value from settings where key='receipt_width'")[0].value).toBe('80');

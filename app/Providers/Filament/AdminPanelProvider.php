@@ -31,12 +31,17 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName(fn () => __('Cyber Queen'))
+            ->brandLogo(fn () => new HtmlString(view('components.brand')->render()))
+            ->brandLogoHeight('2.75rem')
+            ->favicon(asset('favicon.ico').'?v='.filemtime(public_path('favicon.ico')))
+            ->renderHook(PanelsRenderHook::TOPBAR_START, fn () => view('components.brand-mobile'))
             ->renderHook(PanelsRenderHook::TOPBAR_END, fn () => view('components.language-switch'))
-            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('<link rel="stylesheet" href="'.asset('cqms.css').'?v='.filemtime(public_path('cqms.css')).'"><script src="'.asset('cqms.js').'?v='.filemtime(public_path('cqms.js')).'" defer></script>'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('<link rel="stylesheet" href="'.asset('cqms.css').'?v='.filemtime(public_path('cqms.css')).'"><link rel="stylesheet" href="'.asset('cqms-brand.css').'?v='.filemtime(public_path('cqms-brand.css')).'"><link rel="stylesheet" href="'.asset('cqms-print.css').'?v='.filemtime(public_path('cqms-print.css')).'" media="print"><script src="'.asset('cqms.js').'?v='.filemtime(public_path('cqms.js')).'" defer></script>'))
             ->homeUrl('/admin/dashboard')
             ->defaultThemeMode(ThemeMode::Light)
             ->colors([
-                'primary' => Color::Teal,
+                'primary' => Color::hex('#7B2CBF'),
+                'info' => Color::hex('#007E8A'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
