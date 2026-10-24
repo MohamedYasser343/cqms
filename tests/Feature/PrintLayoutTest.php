@@ -3,9 +3,11 @@
 namespace Tests\Feature;
 
 use App\Domain\Administration;
+use App\Domain\DailyOperations;
 use App\Domain\Inventory;
 use App\Domain\Operations;
 use App\Domain\ProductSales;
+use App\Domain\Purchasing;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
@@ -58,11 +60,90 @@ class PrintLayoutTest extends TestCase
         $this->assertSame(1000, (int) DB::table('stock_items')->value('quantity'));
     }
 
+    public function test_customer_identity_prints_only_for_registered_customers_on_all_document_layouts(): void
+    {
+        $service = DB::table('services')->value('id');
+        $order = (new DailyOperations($this->actor))->serviceOrder($this->keyed([
+            'collect_now' => '1',
+            'lines' => [['service_id' => $service]],
+            'checkout' => ['method_id' => 1, 'external_reference' => 'ANONYMOUS-SERVICE'],
+        ]));
+        $payment = DB::table('payments')->where('order_id', $order)->value('id');
+        $sale = (new ProductSales($this->actor))->create($this->keyed([
+            'lines' => [['item_id' => DB::table('stock_items')->value('id'), 'quantity' => '1']],
+            'checkout' => ['amount' => 1000, 'method_id' => 1, 'external_reference' => 'ANONYMOUS-PRODUCT'],
+        ]));
+        $settlement = DB::table('commerce_settlements')->where('document_type', 'sale')->where('document_id', $sale)->value('id');
+        $anonymousPaths = ['/print/order/'.$order, '/print/payment/'.$payment, '/commerce/print/sale/'.$sale, '/commerce/print/settlement/'.$settlement];
+
+        foreach (['a4', 'receipt'] as $paper) {
+            foreach ($anonymousPaths as $path) {
+                $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get($path.'?paper='.$paper.'&width=58')
+                    ->assertOk()
+                    ->assertDontSee('<dt>Customer</dt>', false)
+                    ->assertDontSee('Walk-in');
+            }
+            foreach ($this->paths as $path) {
+                $this->get($path.'?paper='.$paper.'&width=58')
+                    ->assertOk()
+                    ->assertSee('<dt>Customer</dt>', false)
+                    ->assertSee('Buyer');
+            }
+        }
+    }
+
+    public function test_purchase_documents_keep_the_supplier_identity_on_all_layouts(): void
+    {
+        $purchasing = new Purchasing($this->actor);
+        $supplier = $purchasing->supplier($this->keyed(['name' => 'Print supplier', 'contact' => '020']));
+        $purchase = $purchasing->create($this->keyed([
+            'supplier_id' => $supplier,
+            'lines' => [['item_id' => DB::table('stock_items')->value('id'), 'quantity' => '1', 'unit_price' => 200]],
+        ]));
+        foreach (['a4', 'receipt'] as $paper) {
+            $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get('/commerce/print/purchase/'.$purchase.'?paper='.$paper.'&width=58')
+                ->assertOk()
+                ->assertSee('<dt>Supplier</dt>', false)
+                ->assertSee('Print supplier');
+        }
+    }
+
     public function test_invalid_print_dimensions_are_rejected_on_both_document_types(): void
     {
         foreach ([$this->paths[0], $this->paths[2]] as $path) {
             foreach (['width=0', 'width=101', 'width=58;display:none', 'margin=-1', 'margin=21', 'paper=unknown'] as $query) {
                 $this->actingAs($this->actor)->getJson($path.'?'.$query)->assertUnprocessable();
+            }
+        }
+    }
+
+    public function test_discounted_service_receipt_keeps_historical_gross_after_order_revision(): void
+    {
+        $service = DB::table('services')->value('id');
+        $order = (new DailyOperations($this->actor))->serviceOrder($this->keyed(['customer_id' => DB::table('customers')->value('id'), 'collect_now' => '2', 'lines' => [['service_id' => $service]], 'discount' => ['kind' => 'percent', 'percent' => '20'], 'checkout' => ['amount' => 400, 'method_id' => 1, 'external_reference' => 'DISCOUNTED']]));
+        $payment = DB::table('payments')->where('order_id', $order)->value('id');
+        (new Operations($this->actor))->revise($order, ['customer_accepted' => true, 'reason' => 'Add another requested service', 'line' => ['service_id' => $service]]);
+        foreach (['a4', 'receipt'] as $paper) {
+            $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get('/print/payment/'.$payment.'?paper='.$paper.'&width=58')->assertOk()
+                ->assertSee('<td>Original total</td><td><bdi>EGP 10.00</bdi>', false)
+                ->assertSee('<td>Discount</td><td><bdi>EGP 2.00</bdi>', false)
+                ->assertSee('<td>Net total</td><td><bdi>EGP 8.00</bdi>', false);
+            $this->get('/print/order/'.$order.'?paper='.$paper.'&width=58')->assertOk()
+                ->assertSee('<td>Original total</td><td><bdi>EGP 20.00</bdi>', false);
+        }
+    }
+
+    public function test_discounted_product_receipts_show_original_discount_and_net_without_anonymous_customer(): void
+    {
+        $sale = (new ProductSales($this->actor))->create($this->keyed(['lines' => [['item_id' => DB::table('stock_items')->value('id'), 'quantity' => '1']], 'discount' => ['kind' => 'fixed', 'amount' => 250], 'checkout' => ['amount' => 750, 'method_id' => 1, 'external_reference' => 'DISCOUNT-SALE']]));
+        $payment = DB::table('commerce_settlements')->where('document_id', $sale)->where('document_type', 'sale')->value('id');
+        foreach (['a4', 'receipt'] as $paper) {
+            foreach (['/commerce/print/sale/'.$sale, '/commerce/print/settlement/'.$payment] as $path) {
+                $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get($path.'?paper='.$paper.'&width=58')->assertOk()
+                    ->assertSee('<td>Original total</td><td><bdi>EGP 10.00</bdi>', false)
+                    ->assertSee('<td>Discount</td><td><bdi>EGP 2.50</bdi>', false)
+                    ->assertSee('<td>Net total</td><td><bdi>EGP 7.50</bdi>', false)
+                    ->assertDontSee('<dt>Customer</dt>', false)->assertDontSee('Walk-in');
             }
         }
     }

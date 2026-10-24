@@ -30,7 +30,7 @@
         <div><dt>{{ __('Cashier') }}</dt><dd>{{ $actorName }}</dd></div>
         @if($methodName)<div><dt>{{ __('Payment method') }}</dt><dd>{{ __($methodName) }}</dd></div>@endif
         @if($order)
-            <div><dt>{{ __('Customer') }}</dt><dd>{{ $customer->name??__('Walk-in') }}</dd></div>
+            @if($order->customer_id&&$customer)<div><dt>{{ __('Customer') }}</dt><dd>{{ $customer->name }}</dd></div>@endif
             <div><dt>{{ __('Order') }}</dt><dd><bdi>{{ $order->reference }}</bdi></dd></div>
         @endif
         @if($drawerName)
@@ -41,7 +41,7 @@
     <table class="print-items">
         <thead><tr><th>{{ __($kind==='session'?'Movement':'Service / allocation') }}</th><th>{{ __('Amount') }}</th>@if($kind==='order')<th>{{ __('Employee') }}</th><th>{{ __('Delivery') }}</th>@endif</tr></thead>
         <tbody>@foreach($rows as $row)<tr>
-            <td>{{ $row->name??__($row->kind??'') }} @if(isset($row->reference))<small>{{ __('Original') }}: <bdi>{{ $row->reference }}</bdi></small>@endif</td>
+            <td>{{ $row->name??__($row->kind??'') }} @if(($row->discount_amount??0)>0)<small>{{ __('Line discount') }}: {{ $money($row->discount_amount) }}</small>@endif @if(isset($row->reference))<small>{{ __('Original') }}: <bdi>{{ $row->reference }}</bdi></small>@endif</td>
             <td data-label="{{ __('Amount') }}"><bdi>{{ $money($row->quoted??(($row->direction??1)*$row->amount)) }}</bdi></td>
             @if($kind==='order')<td data-label="{{ __('Employee') }}">{{ $row->employee_name??__('Unassigned') }}</td><td data-label="{{ __('Delivery') }}">{{ __($row->state) }}</td>@endif
         </tr>@endforeach</tbody>

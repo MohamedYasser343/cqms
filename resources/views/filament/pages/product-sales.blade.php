@@ -8,7 +8,8 @@
 <x-op action="product-sale" label="Create product sale" data-entry-workspace="sale">
 <div class="cq-entry-layout"><div class="cq-entry-main"><x-entry-catalog/>
 <section class="cq-selection"><div class="cq-picker-heading"><h2>{{ __('Selected products') }}</h2><span class="cq-count" data-entry-count>0</span></div><p class="cq-selection-empty" data-entry-empty hidden>{{ __('No products selected. Choose a product above to begin.') }}</p><x-stock-lines :items="$items"/></section></div>
-<aside class="cq-checkout"><div class="cq-checkout-heading"><h2>{{ __('Payment and save') }}</h2></div><p class="cq-checkout-total"><span>{{ __('Total') }}</span><strong data-entry-total aria-live="polite">—</strong></p>
+<aside class="cq-checkout"><div class="cq-checkout-heading"><h2>{{ __('Payment and save') }}</h2></div><x-sale-discount/>
+<p class="cq-checkout-total"><span>{{ __('Total') }}</span><strong data-entry-total aria-live="polite">—</strong></p>
 <x-select label="Collect now" name="collect_now" data-entry-choice><option value="1" data-choice-label="{{ __('Paid in full now') }}">{{ __('Collect full payment now') }}</option><option value="2" data-choice-label="{{ __('Part paid now') }}">{{ __('Collect part now — named customer required') }}</option><option value="0" data-choice-label="{{ __('Pay later') }}">{{ __('Collect later — named customer required') }}</option></x-select>
 <details class="cq-advanced cq-customer-panel" data-customer-details><summary>{{ __('Customer details') }} <small>{{ __('Optional for full payment') }}</small></summary><x-select label="Customer" name="customer_id"><option value="">{{ __('Anonymous walk-in — full payment now') }}</option>@foreach($customers as $customer)<option value="{{ $customer->id }}">{{ $customer->name }} · {{ $customer->contact }}</option>@endforeach</x-select></details>
 <x-field label="Checkout amount" name="checkout[amount]" :money="true"/>

@@ -10,7 +10,7 @@ final class DailyOperations extends CommerceAction
     public function serviceOrder(array $data): int
     {
         Access::require($this->actor, 'orders');
-        validator($data, ['collect_now' => 'required|in:0,1,2', 'finished' => 'sometimes|boolean', 'checkout' => 'nullable|array', 'customer' => 'nullable|array', 'customer.name' => 'nullable|required_with:customer.contact|string|max:160', 'customer.contact' => 'nullable|required_with:customer.name|string|max:160'])->validate();
+        validator($data, ['collect_now' => 'required|in:0,1,2', 'finished' => 'sometimes|boolean', 'checkout' => 'nullable|array', 'discount' => 'nullable|array', 'customer' => 'nullable|array', 'customer.name' => 'nullable|required_with:customer.contact|string|max:160', 'customer.contact' => 'nullable|required_with:customer.name|string|max:160'])->validate();
         $key = $data['request_key'] ?? '';
 
         return $this->atomic('daily.service', $data, function (array $data) use ($key): int {
@@ -19,13 +19,30 @@ final class DailyOperations extends CommerceAction
                 $data['customer_id'] = $operations->customer($data['customer']);
             }
             $collect = (string) $data['collect_now'];
-            $this->check($collect === '1' || ! empty($data['customer_id']), 'Choose or add a customer when payment will be collected later.');
             $id = $operations->draft($data);
-            $total = (int) DB::table('order_lines')->where('order_id', $id)->sum('quoted');
+            $lines = DB::table('order_lines')->where('order_id', $id)->orderBy('sequence')->get();
+            $discount = SaleDiscount::calculate($lines->pluck('quoted')->all(), $data['discount'] ?? []);
+            if ($discount['discount_kind'] !== null) {
+                DB::table('orders')->where('id', $id)->update(array_intersect_key($discount, array_flip(['discount_kind', 'discount_value', 'discount_amount'])));
+                foreach ($lines as $index => $line) {
+                    DB::table('order_lines')->where('id', $line->id)->update(['quoted' => $line->quoted - $discount['allocations'][$index], 'discount_amount' => $discount['allocations'][$index]]);
+                }
+                SaleDiscount::audit($this->actor, 'orders', $id, $discount, $this->currency());
+            }
+            $total = $discount['total'];
             $checkout = $data['checkout'] ?? [];
+            if ($total === 0) {
+                validator($checkout, ['amount' => 'sometimes|integer|min:0|max:0'])->validate();
+                $collect = '1';
+            }
+            $this->check($collect === '1' || ! empty($data['customer_id']), 'Choose or add a customer when payment will be collected later.');
             $checkout['request_key'] = (string) Uuid::uuid5(Uuid::NAMESPACE_URL, $key.':service-payment');
             if ($collect === '1') {
                 $checkout['amount'] = $total;
+            }
+            if ($collect === '2') {
+                validator($checkout, ['amount' => 'required|integer|min:0|max:100000000000'])->validate();
+                $this->check((int) $checkout['amount'] <= $total, 'The payment exceeds the remaining balance.');
             }
             if ($collect !== '0' && $total > 0) {
                 $this->prepareCashCheckout($checkout);

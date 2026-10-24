@@ -18,7 +18,7 @@
 <main class="print-document">
     <x-print-header :organization="$settings['organization']??__('Cyber Queen')" :title="$documentTitle" :reference="$payment?->reference??$document->reference" :date="\App\Domain\LocalTime::display($payment?->posted_at??$document->posted_at)"/>
     <dl class="print-meta">
-        <div><dt>{{ __($purchase?'Supplier':'Customer') }}</dt><dd>{{ $purchase?$document->supplier_name:($document->customer_id?$document->customer_name:__('Walk-in')) }}</dd></div>
+        @if($purchase||($document->customer_id&&filled($document->customer_name)))<div><dt>{{ __($purchase?'Supplier':'Customer') }}</dt><dd>{{ $purchase?$document->supplier_name:$document->customer_name }}</dd></div>@endif
         <div><dt>{{ __('Cashier') }}</dt><dd>{{ $actorName }}</dd></div>
         <div><dt>{{ __('Reference') }}</dt><dd><bdi>{{ $document->reference }}</bdi></dd></div>
         @if($payment)
@@ -32,13 +32,18 @@
     <table class="print-items">
         <thead><tr><th>{{ __('Stock item') }}</th><th>{{ __('Quantity') }}</th><th>{{ __('Unit price') }}</th><th>{{ __('Amount') }}</th></tr></thead>
         <tbody>@foreach($lines as $line)<tr>
-            <td>{{ $line->name }}</td>
+            <td>{{ $line->name }}@if(($line->discount_amount??0)>0)<small>{{ __('Line discount') }}: {{ $money($line->discount_amount) }}</small>@endif</td>
             <td data-label="{{ __('Quantity') }}">{{ \App\Domain\Money::decimal($line->quantity,3) }} {{ $line->unit }}</td>
             <td data-label="{{ __('Unit price') }}"><bdi>{{ $money($line->unit_price) }}</bdi></td>
             <td data-label="{{ __('Amount') }}"><bdi>{{ $money($line->amount) }}</bdi></td>
         </tr>@endforeach</tbody>
     </table>
     <table class="print-totals totals">
+        @if(!$purchase&&($document->discount_amount??0)>0)
+        <tr><td>{{ __('Original total') }}</td><td><bdi>{{ $money($lines->sum('amount')+$document->discount_amount) }}</bdi></td></tr>
+        <tr><td>{{ __('Discount') }}</td><td><bdi>{{ $money($document->discount_amount) }}</bdi></td></tr>
+        <tr><td>{{ __('Net total') }}</td><td><bdi>{{ $money($lines->sum('amount')) }}</bdi></td></tr>
+        @endif
         @if($payment)
             <tr class="print-total-primary"><td>{{ __('This receipt') }}</td><td><bdi>{{ $money($payment->amount) }}</bdi></td></tr>
             @if($payment->tendered!==null)<tr><td>{{ __('Tendered') }}</td><td><bdi>{{ $money($payment->tendered) }}</bdi></td></tr><tr><td>{{ __('Change') }}</td><td><bdi>{{ $money($payment->change) }}</bdi></td></tr>@endif

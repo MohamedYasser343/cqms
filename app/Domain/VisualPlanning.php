@@ -13,9 +13,9 @@ final class VisualPlanning
     public static function week(User $user, string $section): array
     {
         Access::require($user, 'view_schedule');
-        $input = ['week' => request('week', now(LocalTime::zone())->startOfWeek(CarbonImmutable::MONDAY)->format('Y-m-d')), 'employee_filter' => request('employee_filter')];
+        $input = ['week' => request('week', now(LocalTime::zone())->startOfWeek(CarbonImmutable::SATURDAY)->format('Y-m-d')), 'employee_filter' => request('employee_filter')];
         validator($input, ['week' => 'required|date_format:Y-m-d', 'employee_filter' => 'nullable|integer|exists:employees,id'])->validate();
-        $week = CarbonImmutable::parse($input['week'], LocalTime::zone())->startOfWeek(CarbonImmutable::MONDAY);
+        $week = CarbonImmutable::parse($input['week'], LocalTime::zone())->startOfWeek(CarbonImmutable::SATURDAY);
         $end = $week->addWeek();
         $startUtc = $week->utc()->format('Y-m-d H:i:s');
         $endUtc = $end->utc()->format('Y-m-d H:i:s');

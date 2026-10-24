@@ -18,7 +18,7 @@ test('AT-55 one-screen order keeps multiple services through server rejection in
  expect(await f.getByLabel('الخدمة',{exact:true}).evaluate(input=>input.validity.valueMissing)).toBe(true);
  await f.getByLabel('العميل',{exact:true}).selectOption('1');await f.getByLabel('الدفع',{exact:true}).selectOption('0');
  await f.getByLabel('الخدمة',{exact:true}).selectOption('1');await f.getByLabel('تعيين الموظف').selectOption('5');
- await f.getByRole('button',{name:'إضافة خدمة أخرى'}).click();await f.getByLabel('الخدمة',{exact:true}).nth(1).selectOption('2');
+ await f.getByRole('button',{name:'إضافة خدمة كمان'}).click();await f.getByLabel('الخدمة',{exact:true}).nth(1).selectOption('2');
  await f.locator('[name="lines[0][money__quoted]"]').fill('450');
  const key=await f.locator('[name="request_key"]').inputValue();await save(f,'حفظ الطلب');
  await expect(page.locator('.cq-errors')).toBeVisible();f=form(page,'service-order');await expectSingleSave(f);
@@ -67,7 +67,7 @@ test('AT-55 normal account and shift forms save once while stock adjustment reta
 
 for(const locale of ['ar','en'])test(`optional customer and removable service rows preserve order and legacy draft values through validation ${locale}`,async({page})=>{
  test.setTimeout(120000);await login(page,'admin',locale);await page.goto('/admin/orders');
- const labels=locale==='ar'?{customer:'العميل',service:'الخدمة',employee:'تعيين الموظف',add:'إضافة خدمة أخرى',remove:'إزالة الخدمة',placeholder:'عميل عابر أو عميل جديد'}:{customer:'Customer',service:'Service',employee:'Assign employee',add:'Add another service',remove:'Remove service',placeholder:'Walk-in or new customer'};
+ const labels=locale==='ar'?{customer:'العميل',service:'الخدمة',employee:'تعيين الموظف',add:'إضافة خدمة كمان',remove:'إزالة الخدمة',placeholder:'عميل مش مسجل أو عميل جديد'}:{customer:'Customer',service:'Service',employee:'Assign employee',add:'Add another service',remove:'Remove service',placeholder:'Walk-in or new customer'};
  let f=form(page,'service-order');await expect(f.getByLabel(labels.customer,{exact:true})).toHaveValue('');await expect(f.getByLabel(labels.customer,{exact:true}).locator('option:checked')).toHaveText(labels.placeholder);
  await f.getByLabel(labels.customer,{exact:true}).selectOption('1');await f.getByLabel(locale==='ar'?'الدفع':'Payment',{exact:true}).selectOption('0');
  await expect(f.getByRole('button',{name:labels.remove,exact:true})).toBeDisabled();

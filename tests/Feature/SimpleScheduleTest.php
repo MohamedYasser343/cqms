@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Domain\Administration;
+use App\Domain\VisualPlanning;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -26,6 +28,24 @@ class SimpleScheduleTest extends TestCase
         $this->employee = User::factory()->create(['roles' => ['employee'], 'active' => true]);
         $this->employeeId = DB::table('employees')->insertGetId(['user_id' => $this->employee->id, 'code' => 'SIMPLE', 'name' => 'Scheduled employee']);
         DB::table('settings')->insert(['key' => 'timezone', 'value' => 'Africa/Cairo']);
+    }
+
+    public function test_schedule_week_starts_on_saturday_in_the_business_timezone(): void
+    {
+        $this->travelTo(Carbon::parse('2026-10-23 22:00:00', 'UTC'));
+        $week = VisualPlanning::week($this->manager, 'schedule');
+        $this->assertSame('2026-10-24', $week['week']);
+        $this->assertSame('2026-10-30', $week['week_end']);
+        $this->assertSame('2026-10-17', $week['previous_week']);
+        $this->assertSame('2026-10-31', $week['next_week']);
+        $this->assertSame(['2026-10-24', '2026-10-25', '2026-10-26', '2026-10-27', '2026-10-28', '2026-10-29', '2026-10-30'], array_column($week['days'], 'date'));
+        foreach (['2026-10-26', '2026-10-30'] as $date) {
+            request()->merge(['week' => $date]);
+            $this->assertSame('2026-10-24', VisualPlanning::week($this->manager, 'schedule')['week']);
+        }
+        request()->merge(['week' => '2026-10-31']);
+        $this->assertSame('2026-10-31', VisualPlanning::week($this->manager, 'schedule')['week']);
+        $this->travelBack();
     }
 
     public function test_one_save_makes_a_shift_visible_to_its_employee_without_breaks_or_a_reason(): void

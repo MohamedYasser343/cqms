@@ -284,7 +284,14 @@ final class Operations
                 $this->activeEmployee($employeeId);
             }
             DB::table('order_lines')->where('id', $lineId)->update(['employee_id' => $employeeId]);
-            $this->audit('work.assigned', 'order_lines', $lineId, $reason, $line, ['employee_id' => $employeeId]);
+            $order = $this->record('orders', $line->order_id);
+            $before = (array) $line;
+            $before['employee_name'] = $line->employee_id ? DB::table('employees')->where('id', $line->employee_id)->value('name') : null;
+            $this->audit('work.assigned', 'order_lines', $lineId, $reason, $before, [
+                'employee_id' => $employeeId,
+                'employee_name' => $employeeId ? DB::table('employees')->where('id', $employeeId)->value('name') : null,
+                'assignment_context' => ['service_name' => $line->name, 'order_reference' => $order->reference, 'customer_name' => $order->customer_id ? DB::table('customers')->where('id', $order->customer_id)->value('name') : null],
+            ]);
 
             return $lineId;
         });

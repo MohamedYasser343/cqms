@@ -143,14 +143,14 @@ test('Manage shows review requests only while pending and each request opens its
  expect((await post(page,'financial-reject',request.body.id,{reason:'Reviewed service request'})).status).toBe(200);
  expect((await post(page,'note-approve',note.body.id,{reason:'Reviewed discrepancy note'})).status).toBe(200);
  await page.goto('/admin/manage');await expect(page.locator('[data-pending-reviews]')).toHaveCount(0);
- await page.goto('/admin/approvals');await expect(page.getByText('لا توجد طلبات تحتاج مراجعة.',{exact:true})).toBeVisible();
+ await page.goto('/admin/approvals');await expect(page.getByText('مفيش طلبات محتاجة مراجعة.',{exact:true})).toBeVisible();
 });
 
 test('compact selected rows expose changes on demand and keep payment choices together',async({page})=>{
  test.setTimeout(120000);await login(page);
  for(const locale of ['en','ar']){
   await page.goto('/language/'+locale);await page.setViewportSize({width:1440,height:1000});await page.goto('/admin/orders');const f=form(page,'service-order');
-  await expect(f.locator('[data-save-hint]')).toHaveText(locale==='ar'?'اختر خدمة للبدء.':'Choose a service to begin.');
+  await expect(f.locator('[data-save-hint]')).toHaveText(locale==='ar'?'اختار خدمة عشان تبدأ.':'Choose a service to begin.');
   await f.locator('[data-catalog-item="1"]').click();await f.locator('[data-catalog-item="2"]').click();
   const row=f.locator('[data-line]').first();await expect(row.locator('[data-row-name]')).toHaveText('Service A');await expect(row.locator('.cq-row-selector')).not.toHaveAttribute('open','');
   await expect(row.getByLabel(locale==='ar'?'الخدمة':'Service',{exact:true})).toBeHidden();await expect(row.locator('[data-service-row-price]')).toContainText('600.00');

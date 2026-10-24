@@ -9,12 +9,13 @@ final class ProductSales extends CommerceAction
     public function create(array $data): int
     {
         Access::require($this->actor, 'product_sales');
-        validator($data, ['customer_id' => 'nullable|integer', 'lines' => 'required|array|min:1|max:50', 'lines.*.item_id' => 'required|integer', 'lines.*.quantity' => 'required|string', 'lines.*.unit_price' => 'nullable|integer|min:0|max:100000000000'])->validate();
+        validator($data, ['customer_id' => 'nullable|integer', 'discount' => 'nullable|array', 'lines' => 'required|array|min:1|max:50', 'lines.*.item_id' => 'required|integer', 'lines.*.quantity' => 'required|string', 'lines.*.unit_price' => 'nullable|integer|min:0|max:100000000000'])->validate();
 
         return $this->atomic('sale.create', $data, function (array $data) {
             $customer = ! empty($data['customer_id']) ? $this->record('customers', (int) $data['customer_id']) : null;
-            $id = DB::table('product_sales')->insertGetId(['reference' => Operations::reference('PSL'), 'customer_id' => $customer?->id, 'customer_name' => $customer?->name ?? __('Anonymous walk-in'), 'actor_id' => $this->actor->id, 'posted_at' => Operations::now()] + $this->currency());
             $total = 0;
+            $lines = [];
+            $remainingStock = [];
             foreach ($data['lines'] as $input) {
                 $item = $this->record('stock_items', (int) $input['item_id']);
                 $this->check($item->active && in_array($item->kind, ['retail', 'both']), 'Choose an active retail product.');
@@ -27,13 +28,28 @@ final class ProductSales extends CommerceAction
                 $amount = self::proportional($price, $quantity, 1000);
                 $total += $amount;
                 $this->check($total <= 100000000000, 'The amount is too large.');
-                $this->check($quantity <= $item->quantity, 'Not enough stock. Check the available quantity before continuing.');
-                $cost = self::proportional($item->stock_value, $quantity, $item->quantity);
-                $line = DB::table('product_sale_lines')->insertGetId(['sale_id' => $id, 'item_id' => $item->id, 'name' => $item->name, 'unit' => $item->unit, 'quantity' => $quantity, 'unit_price' => $price, 'amount' => $amount, 'cost' => $cost]);
-                (new Inventory($this->actor))->move($item->id, -$quantity, -$cost, 'sale', 'product_sale_lines', $line);
+                $remainingStock[$item->id] ??= ['quantity' => $item->quantity, 'value' => $item->stock_value];
+                $this->check($quantity <= $remainingStock[$item->id]['quantity'], 'Not enough stock. Check the available quantity before continuing.');
+                $cost = self::proportional($remainingStock[$item->id]['value'], $quantity, $remainingStock[$item->id]['quantity']);
+                $remainingStock[$item->id]['quantity'] -= $quantity;
+                $remainingStock[$item->id]['value'] -= $cost;
+                $lines[] = ['item_id' => $item->id, 'name' => $item->name, 'unit' => $item->unit, 'quantity' => $quantity, 'unit_price' => $price, 'amount' => $amount, 'cost' => $cost];
             }
+            $discount = SaleDiscount::calculate(array_column($lines, 'amount'), $data['discount'] ?? []);
+            $total = $discount['total'];
+            $currency = $this->currency();
+            $id = DB::table('product_sales')->insertGetId(['reference' => Operations::reference('PSL'), 'customer_id' => $customer?->id, 'customer_name' => $customer?->name ?? __('Anonymous walk-in'), 'actor_id' => $this->actor->id, 'posted_at' => Operations::now()] + $currency + array_intersect_key($discount, array_flip(['discount_kind', 'discount_value', 'discount_amount'])));
+            foreach ($lines as $index => $input) {
+                $input['discount_amount'] = $discount['allocations'][$index];
+                $input['amount'] -= $input['discount_amount'];
+                $line = DB::table('product_sale_lines')->insertGetId(['sale_id' => $id] + $input);
+                (new Inventory($this->actor))->move($input['item_id'], -$input['quantity'], -$input['cost'], 'sale', 'product_sale_lines', $line);
+            }
+            SaleDiscount::audit($this->actor, 'product_sales', $id, $discount, $currency);
             if (! empty($data['checkout'])) {
+                validator($data['checkout'], ['amount' => $total === 0 ? 'sometimes|integer|min:0|max:0' : 'required|integer|min:0|max:100000000000'])->validate();
                 $this->check(($customer !== null && empty($data['checkout']['full'])) || (int) ($data['checkout']['amount'] ?? 0) === $total, 'Immediate checkout must collect the full product total.');
+                $this->check((int) ($data['checkout']['amount'] ?? 0) <= $total, 'The payment exceeds the remaining balance.');
                 if ($total > 0) {
                     $this->prepareCashCheckout($data['checkout']);
                     (new CommerceSettlement($this->actor))->post('sale', $id, 1, $data['checkout'], $this->balance($id));

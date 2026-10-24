@@ -75,7 +75,7 @@ final class Workspace
             $data['backups'] = DB::table('backup_runs')->orderByDesc('id')->limit(10)->get();
         }
         if ($section === 'audit') {
-            $data['events'] = DB::table('audit_events as a')->leftJoin('users as u', 'u.id', '=', 'a.actor_id')->select('a.*', 'u.name as actor_name')->when(request('search'), fn ($q) => $q->where('a.action', 'like', '%'.request('search').'%'))->orderByDesc('a.id')->paginate(30);
+            $data = array_merge($data, AuditHistory::data($u, $data['settings']));
         }
 
         return $data;

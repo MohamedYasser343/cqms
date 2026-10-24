@@ -58,9 +58,7 @@
 @endif
 @if($section==='administration')@include('filament.pages.administration')@endif
 @if($section==='reports')@include('filament.pages.reports')@endif
-@if($section==='audit')<div class="cq-card"><h3>{{ __('Audit trail') }}</h3><form class="cq-page-filter"><x-field label="Action search" name="search" :value="request('search')"/><button class="cq-button">{{ __('Search') }}</button></form><table class="cq-table"><thead><tr><th>{{ __('Time') }}</th><th>{{ __('Actor') }}</th><th>{{ __('Action') }}</th><th>{{ __('Record') }}</th><th>{{ __('Reason') }}</th></tr></thead><tbody>@foreach($events as $event)<tr><td>{{ $time($event->posted_at) }}</td><td>{{ $event->actor_name }}</td><td>{{ __($event->action) }}</td><td>{{ __($event->entity_type) }} #{{ $event->entity_id }}</td><td>{{ $event->reason }}@if($event->before_json||$event->after_json)<details><summary>{{ __('Changes') }}</summary><pre dir="ltr" style="max-width:400px;white-space:pre-wrap">{{ $event->before_json }}
-→
-{{ $event->after_json }}</pre></details>@endif</td></tr>@endforeach</tbody></table>{{ $events->links() }}</div>@endif
+@if($section==='audit')@include('filament.pages.audit-history')@endif
 </div>
 <script>
 window.cqAddLine=function(){let container=document.getElementById('order-lines'),row=container.firstElementChild.cloneNode(true),index=container.children.length;row.querySelectorAll('[data-choice-search],.cq-field-error').forEach(el=>el.remove());row.querySelectorAll('[data-error-id]').forEach(el=>{el.removeAttribute('aria-describedby');el.removeAttribute('aria-invalid');delete el.dataset.errorId;});row.querySelectorAll('select').forEach(el=>{delete el.dataset.searchReady;Array.from(el.options).forEach(option=>option.hidden=false);});row.querySelectorAll('details').forEach(el=>el.open=false);row.querySelectorAll('input,select').forEach(el=>{el.name=el.name.replace(/lines\[\d+\]/,'lines['+index+']');el.value=el.dataset.defaultValue||'';});delete row.dataset.summaryValue;row.hidden=false;row.dataset.manual='1';container.appendChild(row);document.dispatchEvent(new Event('cqms:forms-updated'))};

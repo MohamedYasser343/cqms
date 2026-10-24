@@ -20,6 +20,7 @@
 </div>
 <aside class="cq-checkout">
 <div class="cq-checkout-heading"><h2>{{ __('Payment and save') }}</h2></div>
+<x-sale-discount/>
 <p class="cq-checkout-total"><span>{{ __('Total') }}</span><strong data-service-total aria-live="polite">—</strong></p>
 <x-select label="Payment" name="collect_now" data-entry-choice><option value="1">{{ __('Paid in full now') }}</option><option value="2">{{ __('Part paid now') }}</option><option value="0">{{ __('Pay later') }}</option></x-select>
 <details class="cq-advanced cq-customer-panel" data-customer-details><summary>{{ __('Customer details') }} <small>{{ __('Optional for full payment') }}</small></summary>

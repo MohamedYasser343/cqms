@@ -102,12 +102,12 @@ class VisualManagementTest extends TestCase
         $employee = DB::table('employees')->insertGetId(['user_id' => $first->id, 'code' => 'ONE', 'name' => 'One']);
         $other = DB::table('employees')->insertGetId(['user_id' => $second->id, 'code' => 'TWO', 'name' => 'Two']);
         $staff = new Staffing($this->administrator);
-        $published = $staff->schedule(['employee_id' => $employee, 'starts_at' => '2026-10-11T22:00', 'ends_at' => '2026-10-12T06:00', 'status' => 'published', 'reason' => 'Overnight test']);
+        $published = $staff->schedule(['employee_id' => $employee, 'starts_at' => '2026-10-09T22:00', 'ends_at' => '2026-10-10T06:00', 'status' => 'published', 'reason' => 'Overnight test']);
         DB::table('schedule_entries')->insert(['employee_id' => $employee, 'starts_at' => '2026-10-13 06:00:00', 'ends_at' => '2026-10-13 14:00:00', 'status' => 'draft', 'reason' => 'Legacy draft', 'actor_id' => $this->administrator->id]);
         $staff->schedule(['employee_id' => $other, 'starts_at' => '2026-10-12T09:00', 'ends_at' => '2026-10-12T17:00', 'status' => 'published', 'reason' => 'Other person']);
         request()->merge(['week' => '2026-10-14', 'employee_filter' => $other]);
         $view = VisualPlanning::week($first, 'schedule');
-        $this->assertSame('2026-10-12', $view['week']);
+        $this->assertSame('2026-10-10', $view['week']);
         $this->assertSame([$published], $view['schedules']->pluck('id')->all());
         $this->assertSame([$employee], $view['planner_employees']->pluck('id')->all());
         $entry = $view['schedules']->first();

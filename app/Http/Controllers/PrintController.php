@@ -46,6 +46,9 @@ final class PrintController
                 $ledger = array_replace($ledger, json_decode($record->receipt_snapshot, true));
             }$rows = $ledger['lines'];
             $totals = ['Service charge' => $ledger['charge'], 'Credits' => $ledger['credits'], 'Net retained' => $ledger['retained'], 'Current amount due' => $ledger['due'], 'Current refund due' => $ledger['refund_due']];
+            if (($order->discount_amount ?? 0) > 0) {
+                $totals = ['Original total' => $ledger['charge'] + $ledger['credits'] + $order->discount_amount, 'Discount' => $order->discount_amount, 'Credits' => $ledger['credits'], 'Net total' => $ledger['charge'], 'Net retained' => $ledger['retained'], 'Current amount due' => $ledger['due'], 'Current refund due' => $ledger['refund_due']];
+            }
             if ($kind === 'payment') {
                 $rows = DB::table('payment_allocations as a')->join('order_lines as l', 'l.id', '=', 'a.line_id')->where('a.payment_id', $id)->select('l.name', 'a.amount')->get();
                 $totals = ['This receipt' => $record->amount, 'Tendered' => $record->tendered, 'Change' => $record->change] + $totals;

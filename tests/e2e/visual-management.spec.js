@@ -19,12 +19,12 @@ test('Arabic one-save calendar, overlap recovery, editing and overnight continui
     await employee.goto('/admin/schedule?week=2026-10-05&employee_filter=6');await expect(employee.locator('[data-shift]')).toHaveCount(1);
     await page.locator('[data-add-shift][data-date="2026-10-05"]').click();
     assignment=form(page,'schedule');const key=await assignment.locator('[name="request_key"]').inputValue();
-    await save(assignment,'إضافة الوردية');await expect(page.locator('.cq-errors')).toContainText('تتداخل');
+    await save(assignment,'إضافة الوردية');await expect(page.locator('.cq-errors')).toContainText('متداخلة');
     await expect(form(page,'schedule').getByLabel('بداية الوردية',{exact:true})).toHaveValue('2026-10-05T09:00');
     await expect(form(page,'schedule').locator('[name="request_key"]')).toHaveValue(key);
     assignment=form(page,'schedule');await assignment.getByLabel('بداية الوردية',{exact:true}).fill('2026-10-05T17:00');await assignment.getByLabel('نهاية الوردية',{exact:true}).fill('2026-10-05T19:00');
     await save(assignment,'إضافة الوردية');await expect(page.locator('.cq-notice')).toBeVisible();
-    const overnight=await post(page,'schedule',null,{employee_id:5,starts_at:'2026-10-11T22:00',ends_at:'2026-10-12T06:00'});expect(overnight.status).toBe(200);
+    const overnight=await post(page,'schedule',null,{employee_id:5,starts_at:'2026-10-09T22:00',ends_at:'2026-10-10T06:00'});expect(overnight.status).toBe(200);
     await page.goto('/admin/schedule?week=2026-10-05&employee_filter=5');await expect(page.locator(`[data-shift="${overnight.body.id}"]`)).toContainText('22:00–24:00');
     await page.locator(`[data-shift="${shift.id}"]`).click();const edit=form(page,'schedule',shift.id);
     await edit.getByLabel('نهاية الوردية',{exact:true}).fill('2026-10-05T16:00');await save(edit,'حفظ الوردية');await expect(page.locator('.cq-notice')).toBeVisible();
@@ -120,6 +120,6 @@ test('AT-56 AT-58 empty charts, local assets and real report read failure recove
         await expect(page.getByRole('alert')).toContainText('التقارير غير متاحة مؤقتًا');
         await expect(page.locator('[data-chart]')).toHaveCount(0);
     } finally { execute('ALTER TABLE payments_unavailable RENAME TO payments'); }
-    await page.getByRole('link',{name:'إعادة المحاولة',exact:true}).click();await expect(page.locator('[data-chart]')).toHaveCount(6);
+    await page.getByRole('link',{name:'حاول تاني',exact:true}).click();await expect(page.locator('[data-chart]')).toHaveCount(6);
     await page.goto('/language/en');await page.goto('/admin/reports?from=2025-01-01&to=2025-01-31');await expect(page.locator('html')).toHaveAttribute('dir','ltr');await expect(page.locator('[data-chart="collection-trend"]')).toContainText('No collections or refunds');
 });

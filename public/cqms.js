@@ -18,6 +18,29 @@
         const scale=10n**BigInt(precision), value=BigInt(amount);
         return String(value/scale)+(precision?'.'+String(value%scale).padStart(precision,'0'):'');
     };
+    const discountTotal = (form, subtotal, precision, currency, valid) => {
+        const panel=form.querySelector('[data-sale-discount]');
+        if(!panel)return {total:subtotal,valid};
+        const kind=panel.querySelector('[name="discount[kind]"]').value;
+        const fixed=panel.querySelector('[name="discount[money__amount]"]'),percent=panel.querySelector('[name="discount[percent]"]');
+        fixed.disabled=kind!=='fixed';fixed.required=kind==='fixed';fixed.closest('.cq-field').hidden=kind!=='fixed';
+        percent.disabled=kind!=='percent';percent.required=kind==='percent';percent.closest('.cq-field').hidden=kind!=='percent';
+        const input=kind==='fixed'?fixed:percent;
+        const value=kind?parseUnits(input.value,kind==='percent'?2:precision):0n;
+        const discount=kind==='percent'&&value!==null?(subtotal*value+5000n)/10000n:value;
+        const good=value!==null&&discount>=0n&&discount<=subtotal&&(kind!=='percent'||value<=10000n);
+        form.dataset.zeroTotal=valid&&good&&subtotal-discount===0n?'1':'0';
+        panel.dataset.invalid=good?'0':'1';
+        panel.querySelector('[data-discount-error]').hidden=good||!input.value||!valid;
+        fixed.setCustomValidity('');percent.setCustomValidity('');
+        if(kind&&!good&&input.value)input.setCustomValidity(panel.dataset.discountErrorLabel);
+        panel.querySelector('[data-discount-breakdown]').hidden=!kind;
+        panel.querySelector('[data-discount-free]').hidden=form.dataset.zeroTotal!=='1';
+        panel.querySelector('[data-discount-subtotal]').textContent=valid?currency+' '+decimalAmount(subtotal,precision):'—';
+        panel.querySelector('[data-discount-amount]').textContent=valid&&good?'− '+currency+' '+decimalAmount(discount,precision):'—';
+        panel.querySelector('[data-discount-summary]').textContent=kind?panel.dataset.discountLabel+' · '+(good?(kind==='percent'?decimalAmount(value,2)+'%':currency+' '+decimalAmount(discount,precision)):'—'):panel.dataset.discountEmptyLabel;
+        return {total:good?subtotal-discount:subtotal,valid:valid&&good};
+    };
     const syncStockTotal = form => {
         const container=form.querySelector('[data-stock-lines]');
         if(!container || !container.querySelector('[data-stock-total]'))return;
@@ -35,6 +58,7 @@
             if(lineTotal)lineTotal.textContent=container.dataset.stockCurrency+' '+decimalAmount(amount,precision);
             total+=amount;
         }
+        const discounted=discountTotal(form,total,precision,container.dataset.stockCurrency,valid);total=discounted.total;valid=discounted.valid;
         const scale=10n**BigInt(precision);
         const decimal=String(total/scale)+(precision?'.'+String(total%scale).padStart(precision,'0'):'');
         container.querySelector('[data-stock-total]').textContent=valid?container.dataset.stockCurrency+' '+decimal:'—';
@@ -67,6 +91,7 @@
             if(price===null){valid=false;const output=row.querySelector('[data-service-row-price]');if(output)output.textContent='—';continue;}total+=price;
             const output=row.querySelector('[data-service-row-price]');if(output)output.textContent=lines.dataset.currency+' '+decimalAmount(price,Number(lines.dataset.precision));
         }
+        const discounted=discountTotal(form,total,Number(lines.dataset.precision),lines.dataset.currency,valid);total=discounted.total;valid=discounted.valid;
         const display=valid?decimalAmount(total,Number(lines.dataset.precision)):'';
         form.querySelector('[data-service-total]').textContent=valid?lines.dataset.currency+' '+display:'—';
         const amount=form.querySelector('[name="checkout[money__amount]"]');
@@ -154,7 +179,7 @@
         }
         form.querySelector('[data-entry-count]').textContent=String(chosen.length);
         form.querySelector('[data-entry-empty]').hidden=chosen.length>0;
-        form.querySelector('[data-review-start]').disabled=chosen.length===0;
+        form.querySelector('[data-review-start]').disabled=chosen.length===0||form.querySelector('[data-sale-discount]')?.dataset.invalid==='1';
         const saveHint=form.querySelector('[data-save-hint]');if(saveHint)saveHint.textContent=chosen.length?saveHint.dataset.readyHint:saveHint.dataset.emptyHint;
         form.querySelectorAll('[data-catalog-item]').forEach(button=>{
             const selected=chosen.filter(row=>entrySelect(row).value===button.dataset.catalogItem);
@@ -167,7 +192,7 @@
         });
         const customerHint=form.querySelector('[data-customer-details] summary small');if(customerHint)customerHint.hidden=form.querySelector('[name="collect_now"]')?.value!=='1';
         const payment=form.querySelector('[data-entry-payment]');
-        if(payment)payment.hidden=form.querySelector('[name="collect_now"]')?.value==='0'||form.querySelector('[name="pay_now"]')?.value==='0';
+        if(payment)payment.hidden=form.querySelector('[name="collect_now"]')?.value==='0'||form.querySelector('[name="pay_now"]')?.value==='0'||form.dataset.zeroTotal==='1';
         const stockTotal=form.querySelector('[data-stock-total]'),total=form.querySelector('[data-entry-total]');
         if(stockTotal&&total)total.textContent=stockTotal.textContent;
         const mobile=form.querySelector('.cq-mobile-summary');mobile.hidden=chosen.length===0||form.dataset.checkoutVisible==='1';
@@ -209,14 +234,14 @@
         const customer=form.querySelector('[name="customer_id"]');
         if (collect && customer) {
             if(form.dataset.operation==='service-order') {
-                const needsCustomer=collect.value!=='1'&&!customer.value;
+                const needsCustomer=collect.value!=='1'&&!customer.value&&form.dataset.zeroTotal!=='1';
                 form.querySelector('[data-new-customer]').hidden=Boolean(customer.value);
                 for(const name of ['customer[name]','customer[contact]']) {
                     const field=form.querySelector(`[name="${name}"]`);field.required=needsCustomer;field.disabled=Boolean(customer.value);
                 }
                 if(needsCustomer)form.querySelector('[data-customer-details]').open=true;
             } else {
-                if(form.dataset.entryWorkspace){customer.required=collect.value!=='1';if(customer.required)form.querySelector('[data-customer-details]').open=true;}
+                if(form.dataset.entryWorkspace){customer.required=collect.value!=='1'&&form.dataset.zeroTotal!=='1';if(customer.required)form.querySelector('[data-customer-details]').open=true;}
                 else {for (const option of collect.options) option.disabled=option.value!=='1' && !customer.value;if (!customer.value && collect.value!=='1') collect.value='1';}
             }
             const amount=form.querySelector('[name="checkout[money__amount]"]');
@@ -243,7 +268,7 @@
             }
         }
         if (collect) {
-            form.querySelectorAll('[name^="checkout["]').forEach(input=>{input.disabled=collect.value==='0';input.closest('.cq-field').hidden=collect.value==='0';});
+            form.querySelectorAll('[name^="checkout["]').forEach(input=>{input.disabled=collect.value==='0'||form.dataset.zeroTotal==='1';input.closest('.cq-field').hidden=collect.value==='0'||form.dataset.zeroTotal==='1';});
         }
         const policy = form.querySelector('[name="policy"]');
         if (policy) {
@@ -263,7 +288,7 @@
         }
         form.querySelectorAll('[data-cash-warning]').forEach(warning=>warning.hidden=method?.selectedOptions[0]?.dataset.kind!=='cash' || collect?.value==='0' || pay?.value==='0');
         form.querySelectorAll('[data-checkout-cash]').forEach(section=>{
-            const show=method?.selectedOptions[0]?.dataset.kind==='cash' && collect?.value!=='0' && pay?.value!=='0';
+            const show=method?.selectedOptions[0]?.dataset.kind==='cash' && collect?.value!=='0' && pay?.value!=='0' && form.dataset.zeroTotal!=='1';
             section.hidden=!show;
             section.querySelectorAll('input,select').forEach(input=>{
                 input.disabled=!show;input.required=show;

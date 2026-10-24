@@ -2,9 +2,10 @@
 $canEdit=$user->canDo($isPurchase?'purchasing':'product_sales');
 $canReturn=$user->canDo($isPurchase?'purchasing':'inventory');
 @endphp
-<div class="cq-card"><h3><bdi>{{ $selected->reference }}</bdi> · {{ $isPurchase?$selected->supplier_name:($selected->customer_id?$selected->customer_name:__('Walk-in')) }}</h3>
+<div class="cq-card"><div class="cq-document-heading"><div><h3><bdi>{{ $selected->reference }}</bdi> · {{ $isPurchase?$selected->supplier_name:($selected->customer_id?$selected->customer_name:__('Walk-in')) }}</h3>
 @if($isPurchase)<p class="cq-badge">{{ __($lines->every(fn($line)=>$line->received===$line->quantity)?'Received in full':($lines->sum('received')>0?'Partially received':'Waiting for receipt')) }}</p>@endif
-<a class="cq-link" href="{{ route('commerce.print',['kind'=>$isPurchase?'purchase':'sale','id'=>$selected->id]) }}">{{ __('Print goods document') }}</a>
+</div><a class="cq-button cq-document-print" href="{{ route('commerce.print',['kind'=>$isPurchase?'purchase':'sale','id'=>$selected->id]) }}">@svg('heroicon-o-printer', 'fi-icon')<span>{{ __('Print goods document') }}</span></a></div>
+@if(!$isPurchase&&($selected->discount_amount??0)>0)<p class="cq-discount-saved">{{ __('Original total') }}: <bdi>{{ $money($lines->sum('amount')+$selected->discount_amount) }}</bdi> · {{ __('Discount') }}: <strong><bdi>{{ $money($selected->discount_amount) }}</bdi></strong></p>@endif
 @if($isPurchase)<p class="cq-notice-next">{{ __('Purchase total') }}: <strong>{{ $money($lines->sum('amount')) }}</strong></p>@endif
 @if(!$isPurchase || $lines->sum('received')>0)
 <div class="cq-grid cq-outcome-metrics"><div class="cq-metric"><span>{{ __($isPurchase?'Received goods value':'Total') }}</span><strong>{{ $money($balance['charge']) }}</strong></div><div class="cq-metric {{ $balance['due']>0?'cq-balance-due':'cq-balance-settled' }}"><span>{{ __('Remaining payment') }}</span><strong>{{ $money($balance['due']) }}</strong></div>@if($balance['refund_due']>0)<div class="cq-metric cq-balance-due"><span>{{ __($isPurchase?'Supplier owes back':'Refunds due') }}</span><strong>{{ $money($balance['refund_due']) }}</strong></div>@endif</div>
