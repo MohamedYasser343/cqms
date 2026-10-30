@@ -17,9 +17,9 @@ test('one save creates a visible shift; staff cannot change schedules or see pee
  await employee.reload();await expect(employee.locator('[data-shift]')).toHaveCount(0);expect(db('SELECT COUNT(*) n FROM cash_sessions')[0].n).toBe(0);await ctx.close();
 });
 
-test('attendance, clock actions and complex scheduling actions are removed',async({page})=>{
- await login(page);await expect(page.locator('a[href$="/admin/attendance"], a[href$="/admin/review"]')).toHaveCount(0);
- for(const route of ['/admin/attendance','/admin/review','/staff/5/attendance'])expect((await page.request.get(route)).status()).toBe(404);
+test('attendance is restored while legacy scheduling actions stay unavailable',async({page})=>{
+ await login(page);await expect(page.locator('a[href$="/admin/attendance"]')).toHaveCount(1);
+ for(const route of ['/admin/review','/staff/5/attendance'])expect((await page.request.get(route)).status()).toBe(404);
  for(const action of ['clock-in','clock-out','correction','correction-approve','correction-reject','template','generate','publish'])expect((await post(page,action,1,{})).status).toBe(404);
  expect(db('SELECT COUNT(*) n FROM attendance_intervals')[0].n).toBe(0);
  await page.goto('/admin/approvals');await expect(page.getByRole('heading',{name:'Requests needing review',exact:true})).toBeVisible();

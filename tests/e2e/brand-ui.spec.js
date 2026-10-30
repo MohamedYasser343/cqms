@@ -4,7 +4,7 @@ import {login, post, reset} from './helpers.js';
 
 test.beforeEach(() => reset());
 
-test('login shows the Cyber Queen identity and a working favicon', async ({page}) => {
+test('login shows the Queen Library identity and a working favicon', async ({page}) => {
   await page.goto('/admin/login');
   const logo = page.locator('.cq-brand img:visible');
   await expect(logo).toBeVisible();

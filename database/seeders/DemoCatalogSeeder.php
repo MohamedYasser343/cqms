@@ -24,7 +24,7 @@ class DemoCatalogSeeder extends Seeder
         }
 
         WriteTransaction::run(function () use ($actor): void {
-            foreach (['organization' => 'Cyber Queen', 'currency' => 'EGP', 'precision' => '2', 'timezone' => 'Africa/Cairo', 'receipt_width' => '80'] as $key => $value) {
+            foreach (['organization' => 'Queen Library', 'currency' => 'EGP', 'precision' => '2', 'timezone' => 'Africa/Cairo', 'receipt_width' => '80'] as $key => $value) {
                 DB::table('settings')->insertOrIgnore(['key' => $key, 'value' => $value]);
             }
             DB::table('drawers')->insertOrIgnore(['code' => 'MAIN', 'name' => 'الخزنة الرئيسية', 'active' => 1]);

@@ -86,7 +86,7 @@
         for(const row of lines.querySelectorAll('[data-line]')) {
             const service=row.querySelector('[name$="[service_id]"]');
             if(!service.value){valid=false;const output=row.querySelector('[data-service-row-price]');if(output)output.textContent='—';continue;}
-            const override=row.querySelector('[name$="[money__quoted]"]');
+            const override=row.querySelector(service.value==='other'?'[name$="[money__custom_price]"]':'[name$="[money__quoted]"]');
             const price=override?.value?parseUnits(override.value,Number(lines.dataset.precision)):BigInt(service.selectedOptions[0].dataset.price);
             if(price===null){valid=false;const output=row.querySelector('[data-service-row-price]');if(output)output.textContent='—';continue;}total+=price;
             const output=row.querySelector('[data-service-row-price]');if(output)output.textContent=lines.dataset.currency+' '+decimalAmount(price,Number(lines.dataset.precision));
@@ -136,7 +136,7 @@
         const container=form.querySelector('[data-service-lines], [data-stock-lines]');
         form.cqPrecision=Number(container.dataset.precision??container.dataset.stockPrecision);
         form.cqCurrency=container.dataset.currency??container.dataset.stockCurrency;
-        form.cqCatalog=Array.from(source.options).filter(option=>option.value).map(option=>({id:option.value,name:option.dataset.name||option.textContent,code:option.dataset.code||'',price:BigInt(option.dataset.price??option.dataset.stockPrice??0),quantity:BigInt(option.dataset.quantity??0),unit:option.dataset.unit||''}));
+        form.cqCatalog=Array.from(source.options).filter(option=>option.value&&option.value!=='other').map(option=>({id:option.value,name:option.dataset.name||option.textContent,code:option.dataset.code||'',price:BigInt(option.dataset.price??option.dataset.stockPrice??0),quantity:BigInt(option.dataset.quantity??0),unit:option.dataset.unit||''}));
         form.cqCatalogLimit=12;
         const catalog=form.querySelector('[data-entry-catalog]');catalog.hidden=false;renderCatalog(form);
         const initial=new URLSearchParams(location.search).get('item');
@@ -163,6 +163,10 @@
         const rows=entryRows(form),chosen=rows.filter(row=>entrySelect(row).value);
         for(const row of rows){
             const select=entrySelect(row),selector=row.querySelector('.cq-row-selector');
+            const custom=row.querySelector('[data-custom-service]');
+            if(custom){custom.hidden=select.value!=='other';custom.querySelectorAll('input').forEach(input=>{input.disabled=custom.hidden;input.required=!custom.hidden;});}
+            const overrides=row.querySelector('.cq-row-price-options .cq-advanced');
+            if(overrides){overrides.hidden=select.value==='other';overrides.querySelectorAll('input').forEach(input=>input.disabled=select.value==='other');}
             if(select.value)row.dataset.selected='1';else if(row.dataset.selected)row.dataset.manual='1';
             row.hidden=!select.value&&!row.dataset.manual;
             if(selector){
@@ -593,6 +597,14 @@
         if(choice){const group=choice.closest('[data-entry-choice-group]'),select=group.closest('form').querySelector(`[name="${group.dataset.entryChoiceGroup}"]`);select.value=choice.dataset.choiceValue;select.dispatchEvent(new Event('change',{bubbles:true}));}
         const more=event.target.closest('[data-catalog-more]');
         if(more){const form=more.closest('form');form.cqCatalogLimit+=12;renderCatalog(form);syncEntry(form);}
+        const customService=event.target.closest('[data-add-custom-service]');
+        if(customService){
+            const form=customService.closest('form');
+            let row=entryRows(form).find(row=>!entrySelect(row).value);
+            if(!row){window.cqAddLine();row=entryRows(form).at(-1);}
+            entrySelect(row).value='other';entrySelect(row).dispatchEvent(new Event('change',{bubbles:true}));
+            row.querySelector('[name$="[custom_name]"]').focus();return;
+        }
         const tile=event.target.closest('[data-catalog-item]');
         if(tile){
             const form=tile.closest('form'),rows=entryRows(form),stock=form.dataset.entryWorkspace!=='service';

@@ -5,8 +5,8 @@ import {login,form,save,db,post,reset} from './helpers.js';
 const keyed=data=>({...data,request_key:randomUUID()});
 test.beforeEach(()=>reset());
 
-test('daily navigation has five destinations and a cashier records service, payment and completion with one save',async({page,browser})=>{
- await login(page);await expect(page.locator('.fi-sidebar-item-btn')).toHaveCount(5);
+test('daily navigation includes customers and attendance and a cashier records service, payment and completion with one save',async({page,browser})=>{
+ await login(page);await expect(page.locator('.fi-sidebar-item-btn')).toHaveCount(7);
  await expect(page.getByRole('link',{name:/^New service order/})).toBeVisible();
  const context=await browser.newContext();const cashier=await context.newPage();await login(cashier,'cashier');
  await cashier.getByRole('link',{name:/^New service order/}).click();const f=form(cashier,'service-order');
@@ -43,7 +43,7 @@ test('purchase, full receipt and supplier payment are saved together without lea
  const supplier=(await post(page,'supplier',null,keyed({name:'Quick supplier',contact:'010'}))).body.id;
  await page.goto('/admin/purchasing');const f=form(page,'quick-purchase');await f.getByLabel('Supplier',{exact:true}).selectOption(String(supplier));
  await f.getByLabel('Stock item',{exact:true}).selectOption(String(item));await f.getByLabel('Quantity',{exact:true}).fill('3');await f.getByLabel('Purchase unit price',{exact:true}).fill('2');
- await f.getByLabel('Cash drawer',{exact:true}).selectOption('1');await f.getByLabel('Opening float',{exact:true}).fill('100');
+ await expect(f.locator('[data-checkout-cash]')).toHaveCount(0);
  expect(db('select count(*) n from cash_sessions')[0].n).toBe(0);await expect(f.getByLabel('Quantity',{exact:true})).toHaveValue('3');
  await save(f,'Save purchase');await expect(page).toHaveURL(/purchase=\d+/);
  expect(db('select quantity,stock_value from stock_items where id='+item)[0]).toEqual({quantity:3000,stock_value:600});
@@ -200,31 +200,17 @@ test('service and product saves return home and the shared log finds the origina
 });
 
 
-test('cash opening is part of purchase save and disappears for noncash or deferred payment',async({page})=>{
+test('supplier cash payment is recorded without opening or changing a drawer',async({page})=>{
  await login(page,'admin','ar');
  const item=(await post(page,'stock-item',null,keyed({name:'منتج اختبار النقدية',kind:'retail',unit:'piece',price:500,active:1}))).body.id;
  const supplier=(await post(page,'supplier',null,keyed({name:'مورد اختبار النقدية',contact:'010'}))).body.id;
  await page.goto('/admin/purchasing');const f=form(page,'quick-purchase');
  await f.locator(`[data-catalog-item="${item}"]`).click();await f.locator('[name="supplier_id"]').selectOption(String(supplier));
  await f.locator('[name="lines[0][quantity]"]').fill('2');await f.locator('[name="lines[0][money__unit_price]"]').fill('20');
- await expect(page.locator('form[data-operation="open-session"]')).toHaveCount(0);
- await expect(f.locator('[data-checkout-cash]')).toBeVisible();
- await f.locator('[name="checkout[drawer_id]"]').selectOption('1');
- await f.locator('[name="checkout[money__opening_float]"]').fill('100');
- await f.locator('[name="checkout[method_id]"]').selectOption('2');await expect(f.locator('[data-checkout-cash]')).toBeHidden();
- await f.locator('[name="checkout[method_id]"]').selectOption('1');
- await f.locator('[name="pay_now"]').selectOption('0');await expect(f.locator('[data-checkout-cash]')).toBeHidden();
- await f.locator('[name="pay_now"]').selectOption('1');await expect(f.locator('[data-checkout-cash]')).toBeVisible();
- await f.locator('[name="checkout[money__opening_float]"]').fill('10');await save(f,'حفظ المشتريات');
- await expect(page.locator('.cq-errors').first()).toBeVisible();expect(db('select count(*) n from cash_sessions')[0].n).toBe(0);expect(db('select count(*) n from purchases')[0].n).toBe(0);
- await expect(f.locator('[name="supplier_id"]')).toHaveValue(String(supplier));await expect(f.locator('[name="checkout[money__opening_float]"]')).toHaveValue('10');
- await expect(f.locator('[data-catalog-search]')).toHaveValue('');
- await f.locator('[name="checkout[money__opening_float]"]').fill('100');
- for(const width of [390,1440]){await page.setViewportSize({width,height:1000});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`test-results/integrated-cash-purchase-ar-${width}.png`,fullPage:true});}
- expect(db('select count(*) n from cash_sessions')[0].n).toBe(0);
+ await expect(f.locator('[data-checkout-cash]')).toHaveCount(0);
  await save(f,'حفظ المشتريات');await expect(page.locator('.cq-notice').first()).toBeVisible();
- expect(db('select count(*) n from cash_sessions')[0].n).toBe(1);expect(db('select opening_float from cash_sessions')[0].opening_float).toBe(10000);
- expect(db('select sum(direction*amount) n from cash_movements')[0].n).toBe(-4000);
+ expect(db('select count(*) n from cash_sessions')[0].n).toBe(0);
+ expect(db('select count(*) n from cash_movements')[0].n).toBe(0);
+ expect(db('select amount,movement_id from commerce_settlements')[0]).toEqual({amount:4000,movement_id:null});
  expect(db('select quantity from stock_items where id='+item)[0].quantity).toBe(2000);
- await page.goto('/admin/orders');await expect(form(page,'service-order').locator('[data-checkout-cash]')).toHaveCount(0);
 });

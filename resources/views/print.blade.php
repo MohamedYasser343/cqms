@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $record->reference }} · {{ __('Cyber Queen') }}</title>
+    <title>{{ $record->reference }} · {{ __('Queen Library') }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('cqms-print.css') }}?v={{ filemtime(public_path('cqms-print.css')) }}">
 </head>
-<body class="{{ $layout['paper']==='receipt'?'receipt':'' }}" style="--receipt-width:{{ $layout['width'] }}mm" data-receipt-width="{{ $layout['width'] }}" data-print-margin="{{ $layout['margin'] }}">
+<body class="{{ $layout['paper']==='receipt'?'receipt':'' }}" style="--receipt-width:{{ $layout['width'] }}mm" data-receipt-width="{{ $layout['width'] }}" data-print-margin="{{ $layout['margin'] }}" data-paper="{{ $layout['paper'] }}">
 <x-print-controls :layout="$layout" :back-url="($kind==='session'?\App\Filament\Pages\CashSessions::getUrl():\App\Filament\Pages\Orders::getUrl(['order'=>$order->id]))"/>
 @php
     $money=fn($n)=>__($settings['currency']??'').' '.number_format(($n??0)/(10**(int)($settings['precision']??2)),(int)($settings['precision']??2));
@@ -25,7 +25,7 @@
     };
 @endphp
 <main class="print-document">
-    <x-print-header :organization="$settings['organization']??__('Cyber Queen')" :title="$documentTitle" :reference="$record->reference" :date="\App\Domain\LocalTime::display($record->posted_at??$record->issued_at??$record->opened_at)"/>
+    <x-print-header :organization="$settings['organization']??__('Queen Library')" :title="$documentTitle" :reference="$record->reference" :date="\App\Domain\LocalTime::display($record->posted_at??$record->issued_at??$record->opened_at)"/>
     <dl class="print-meta">
         <div><dt>{{ __('Cashier') }}</dt><dd>{{ $actorName }}</dd></div>
         @if($methodName)<div><dt>{{ __('Payment method') }}</dt><dd>{{ __($methodName) }}</dd></div>@endif

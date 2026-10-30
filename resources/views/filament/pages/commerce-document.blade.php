@@ -23,6 +23,7 @@ $canReturn=$user->canDo($isPurchase?'purchasing':'inventory');
 </div>@endif @endforeach</div>
 </x-op></details>
 @endif
+@if($isPurchase)<p class="cq-notice-next">{{ __('Supplier payments are recorded separately and do not change the cash drawer.') }}</p>@endif
 @if($canEdit && $balance['due']>0)
 <details class="cq-card" @if(!$isPurchase || !$lines->contains(fn($line)=>$line->quantity>$line->received)) open @endif><summary>{{ __($isPurchase?'Record supplier payment':'Collect product payment') }}</summary><x-op :action="$isPurchase?'supplier-pay':'product-collect'" :id="$selected->id" :compact="true" :label="$isPurchase?'Record supplier payment':'Collect product payment'"><x-commerce-payment :methods="$methods" :purchase="$isPurchase" :amount="$balance['due']" :open-session="$openSession"/></x-op></details>
 @endif

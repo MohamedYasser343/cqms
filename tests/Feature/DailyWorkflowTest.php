@@ -93,28 +93,27 @@ class DailyWorkflowTest extends TestCase
         $this->assertSame(7000, Ledger::expected($session->id));
     }
 
-    public function test_cash_purchase_opens_the_drawer_and_deducts_supplier_payment_once(): void
+    public function test_cash_purchase_is_recorded_once_without_opening_or_deducting_a_drawer(): void
     {
         $drawer = DB::table('drawers')->insertGetId(['code' => 'COUNTER', 'name' => 'Counter', 'active' => 1]);
         $data = ['supplier_id' => $this->supplier, 'lines' => [['item_id' => $this->item, 'quantity' => '2', 'unit_price' => 200]], 'received_now' => '1', 'pay_now' => '1', 'checkout' => ['method_id' => 2, 'drawer_id' => $drawer, 'opening_float' => 1000], 'request_key' => (string) Str::uuid()];
         $id = $this->postJson('/actions/quick-purchase', $data)->assertOk()->json('id');
         $this->postJson('/actions/quick-purchase', $data)->assertOk()->assertJsonPath('id', $id);
-        $this->assertDatabaseCount('cash_sessions', 1);
-        $this->assertDatabaseCount('cash_movements', 1);
-        $this->assertSame(600, Ledger::expected(DB::table('cash_sessions')->value('id')));
+        $this->assertDatabaseCount('cash_sessions', 0);
+        $this->assertDatabaseCount('cash_movements', 0);
         $this->assertDatabaseHas('stock_items', ['id' => $this->item, 'quantity' => 2000]);
         $this->assertDatabaseHas('commerce_settlements', ['document_id' => $id, 'amount' => 400]);
     }
 
-    public function test_failed_cash_purchase_does_not_leave_an_open_drawer_or_stock(): void
+    public function test_cash_purchase_does_not_depend_on_drawer_funds(): void
     {
         $drawer = DB::table('drawers')->insertGetId(['code' => 'COUNTER', 'name' => 'Counter', 'active' => 1]);
         $data = ['supplier_id' => $this->supplier, 'lines' => [['item_id' => $this->item, 'quantity' => '2', 'unit_price' => 200]], 'received_now' => '1', 'pay_now' => '1', 'checkout' => ['method_id' => 2, 'drawer_id' => $drawer, 'opening_float' => 100], 'request_key' => (string) Str::uuid()];
-        $this->postJson('/actions/quick-purchase', $data)->assertUnprocessable();
+        $this->postJson('/actions/quick-purchase', $data)->assertOk();
         $this->assertDatabaseCount('cash_sessions', 0);
         $this->assertDatabaseCount('cash_movements', 0);
-        $this->assertDatabaseCount('purchases', 0);
-        $this->assertDatabaseCount('stock_movements', 0);
+        $this->assertDatabaseCount('purchases', 1);
+        $this->assertDatabaseCount('stock_movements', 1);
     }
 
     public function test_inline_drawer_opening_preserves_ownership_and_cash_permissions(): void
@@ -231,7 +230,7 @@ class DailyWorkflowTest extends TestCase
 
     public function test_invalid_purchase_payment_rolls_back_stock_and_purchase(): void
     {
-        $data = ['supplier_id' => $this->supplier, 'lines' => [['item_id' => $this->item, 'quantity' => '2', 'unit_price' => 200]], 'received_now' => '1', 'pay_now' => '1', 'checkout' => ['method_id' => 2], 'request_key' => (string) Str::uuid()];
+        $data = ['supplier_id' => $this->supplier, 'lines' => [['item_id' => $this->item, 'quantity' => '2', 'unit_price' => 200]], 'received_now' => '1', 'pay_now' => '1', 'checkout' => ['method_id' => 1], 'request_key' => (string) Str::uuid()];
         $this->postJson('/actions/quick-purchase', $data)->assertUnprocessable();
         $this->assertDatabaseCount('purchases', 0);
         $this->assertDatabaseCount('stock_movements', 0);
@@ -276,14 +275,14 @@ class DailyWorkflowTest extends TestCase
         $this->get('/admin/dashboard')->assertOk()->assertDontSee('/actions/finish-service/'.$line, false);
     }
 
-    public function test_daily_navigation_has_only_five_destinations_and_forms_have_no_wizard(): void
+    public function test_daily_navigation_includes_customers_and_attendance_and_forms_have_no_wizard(): void
     {
         $admin = User::factory()->create(['roles' => ['admin'], 'active' => true]);
         $this->actingAs($admin);
         $page = $this->get('/admin/dashboard')->assertOk();
         $html = $page->getContent();
         preg_match_all('/class="fi-sidebar-item-btn"/', $html, $links);
-        $this->assertCount(5, $links[0]);
+        $this->assertCount(7, $links[0]);
         foreach (['/admin/orders', '/admin/product-sales', '/admin/purchasing'] as $url) {
             $page = $this->get($url)->assertOk()->assertDontSee('data-guided', false);
             if ($url === '/admin/orders') {

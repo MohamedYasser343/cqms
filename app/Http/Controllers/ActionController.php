@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Administration;
+use App\Domain\Attendance;
 use App\Domain\Corrections;
 use App\Domain\DailyOperations;
 use App\Domain\Inventory;
@@ -11,6 +12,7 @@ use App\Domain\Operations;
 use App\Domain\ProductSales;
 use App\Domain\Purchasing;
 use App\Domain\Staffing;
+use App\Filament\Pages\Customers;
 use App\Filament\Pages\Overview;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -90,6 +92,9 @@ final class ActionController
                 'service' => $op->service($data, $id), 'customer' => $op->customer($data), 'draft' => $op->draft($data), 'issue' => $op->issue($id, $data), 'revise' => $op->revise($id, $data), 'assign' => $op->assign($id, ! empty($data['employee_id']) ? (int) $data['employee_id'] : null, $data['reason'] ?? ''),
                 'start','complete' => $op->work($id, $action, $data),'payment' => $op->payment($id, $data),'credit' => $op->credit($id, $data),'cancel-line' => $op->credit($id, $data, true),'refund-request' => $op->requestRefund($id, $data),'refund-approve' => $op->reviewRefund($id, 'approve', $data),'refund-reject' => $op->reviewRefund($id, 'reject', $data),'refund-cancel' => $op->reviewRefund($id, 'cancel', $data),'disburse' => $op->disburse($id, $data),'close-order' => $op->closeOrder($id),'reopen' => $op->reopen($id, $data),
                 'open-session' => $op->openSession($data),'movement' => $op->movement($id, $data),'close-session' => $op->closeSession($id, $data),'review-session' => $op->reviewSession($id, $data),
+                'attendance-in' => (new Attendance($request->user()))->clockIn(),
+                'attendance-out' => (new Attendance($request->user()))->clockOut(),
+                'attendance-correct' => (new Attendance($request->user()))->correct($id, $data),
                 'schedule' => $staff->schedule($data, $id), 'cancel-schedule' => $staff->cancel($id),
                 'settings' => $admin->settings($data),'user' => $admin->user($data, $id),'drawer' => $admin->master('drawers', $data, $id),'method' => $admin->master('payment_methods', $data, $id),default => abort(404),
             };
@@ -110,6 +115,9 @@ final class ActionController
         }
         if (in_array($action, ['product-sale', 'service-order'], true)) {
             $target = Overview::getUrl(isAbsolute: false);
+        }
+        if ($action === 'customer') {
+            $target = Customers::getUrl(['customer' => $result], isAbsolute: false);
         }
         if ($action === 'draft') {
             $target = '/admin/orders?order='.$result;

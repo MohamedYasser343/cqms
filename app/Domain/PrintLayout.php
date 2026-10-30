@@ -11,7 +11,7 @@ final class PrintLayout
      */
     public static function fromRequest(Request $request, array $settings): array
     {
-        $input = $request->validate(['paper' => 'nullable|in:a4,receipt', 'width' => 'nullable|integer|min:58|max:100', 'margin' => 'nullable|integer|min:0|max:20']);
+        $input = $request->validate(['paper' => 'nullable|in:a4,a5,receipt', 'width' => 'nullable|integer|min:58|max:100', 'margin' => 'nullable|integer|min:0|max:20']);
         $paper = $input['paper'] ?? 'a4';
 
         return [

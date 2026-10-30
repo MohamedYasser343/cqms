@@ -123,3 +123,8 @@ html[dir=rtl] .controls select{background-position:left 12px center}
     .cq-report-details{border-top:1px solid #ccc;margin-top:12px;padding-top:12px}
     .cq-report-details>summary{font-weight:700;font-size:12px!important}
 }
+
+body[data-paper=a5] .print-document{max-width:148mm;min-height:180mm;padding:8mm}
+body[data-paper=a5] .print-header{gap:12px;flex-wrap:wrap}
+body[data-paper=a5] .print-brand h1{font-size:18px}
+@media print{body[data-paper=a5] .print-document{max-width:100%;min-height:0;padding:0}}

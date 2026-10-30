@@ -76,7 +76,7 @@ class PrintLayoutTest extends TestCase
         $settlement = DB::table('commerce_settlements')->where('document_type', 'sale')->where('document_id', $sale)->value('id');
         $anonymousPaths = ['/print/order/'.$order, '/print/payment/'.$payment, '/commerce/print/sale/'.$sale, '/commerce/print/settlement/'.$settlement];
 
-        foreach (['a4', 'receipt'] as $paper) {
+        foreach (['a4', 'a5', 'receipt'] as $paper) {
             foreach ($anonymousPaths as $path) {
                 $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get($path.'?paper='.$paper.'&width=58')
                     ->assertOk()
@@ -100,11 +100,20 @@ class PrintLayoutTest extends TestCase
             'supplier_id' => $supplier,
             'lines' => [['item_id' => DB::table('stock_items')->value('id'), 'quantity' => '1', 'unit_price' => 200]],
         ]));
-        foreach (['a4', 'receipt'] as $paper) {
+        foreach (['a4', 'a5', 'receipt'] as $paper) {
             $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get('/commerce/print/purchase/'.$purchase.'?paper='.$paper.'&width=58')
                 ->assertOk()
                 ->assertSee('<dt>Supplier</dt>', false)
                 ->assertSee('Print supplier');
+        }
+    }
+
+    public function test_all_print_paths_offer_real_a5_and_a4_paper_sizes(): void
+    {
+        foreach ($this->paths as $path) {
+            foreach (['a5' => 'A5', 'a4' => 'A4'] as $paper => $size) {
+                $this->actingAs($this->actor)->get($path.'?paper='.$paper)->assertOk()->assertSee('@page{size:'.$size.';margin:12mm}', false)->assertSee('data-paper="'.$paper.'"', false);
+            }
         }
     }
 
@@ -123,7 +132,7 @@ class PrintLayoutTest extends TestCase
         $order = (new DailyOperations($this->actor))->serviceOrder($this->keyed(['customer_id' => DB::table('customers')->value('id'), 'collect_now' => '2', 'lines' => [['service_id' => $service]], 'discount' => ['kind' => 'percent', 'percent' => '20'], 'checkout' => ['amount' => 400, 'method_id' => 1, 'external_reference' => 'DISCOUNTED']]));
         $payment = DB::table('payments')->where('order_id', $order)->value('id');
         (new Operations($this->actor))->revise($order, ['customer_accepted' => true, 'reason' => 'Add another requested service', 'line' => ['service_id' => $service]]);
-        foreach (['a4', 'receipt'] as $paper) {
+        foreach (['a4', 'a5', 'receipt'] as $paper) {
             $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get('/print/payment/'.$payment.'?paper='.$paper.'&width=58')->assertOk()
                 ->assertSee('<td>Original total</td><td><bdi>EGP 10.00</bdi>', false)
                 ->assertSee('<td>Discount</td><td><bdi>EGP 2.00</bdi>', false)
@@ -137,7 +146,7 @@ class PrintLayoutTest extends TestCase
     {
         $sale = (new ProductSales($this->actor))->create($this->keyed(['lines' => [['item_id' => DB::table('stock_items')->value('id'), 'quantity' => '1']], 'discount' => ['kind' => 'fixed', 'amount' => 250], 'checkout' => ['amount' => 750, 'method_id' => 1, 'external_reference' => 'DISCOUNT-SALE']]));
         $payment = DB::table('commerce_settlements')->where('document_id', $sale)->where('document_type', 'sale')->value('id');
-        foreach (['a4', 'receipt'] as $paper) {
+        foreach (['a4', 'a5', 'receipt'] as $paper) {
             foreach (['/commerce/print/sale/'.$sale, '/commerce/print/settlement/'.$payment] as $path) {
                 $this->actingAs($this->actor)->withSession(['locale' => 'en'])->get($path.'?paper='.$paper.'&width=58')->assertOk()
                     ->assertSee('<td>Original total</td><td><bdi>EGP 10.00</bdi>', false)

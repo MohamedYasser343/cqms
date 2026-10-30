@@ -3,6 +3,7 @@
 namespace App\Domain;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 
 final class DailyOperations extends CommerceAction
@@ -18,6 +19,24 @@ final class DailyOperations extends CommerceAction
             if (empty($data['customer_id']) && ! empty($data['customer']['name'])) {
                 $data['customer_id'] = $operations->customer($data['customer']);
             }
+            validator($data, [
+                'lines' => 'required|array|min:1|max:100',
+                'lines.*.service_id' => 'required',
+                'lines.*.custom_name' => 'nullable|string|max:160',
+                'lines.*.custom_price' => 'nullable|integer|min:1|max:100000000000',
+            ])->validate();
+            foreach ($data['lines'] as &$line) {
+                if (($line['service_id'] ?? null) !== 'other') {
+                    continue;
+                }
+                $name = trim($line['custom_name'] ?? '');
+                $this->check($name !== '' && isset($line['custom_price']), 'Enter the new service name and price.');
+                $service = ['code' => 'CUSTOM-'.str_replace('-', '', (string) Str::uuid()), 'name' => $name, 'price' => $line['custom_price'], 'policy' => 'flexible', 'active' => 1];
+                $line['service_id'] = DB::table('services')->insertGetId($service);
+                unset($line['quoted'], $line['reason']);
+                DB::table('audit_events')->insert(['actor_id' => $this->actor->id, 'action' => 'service.custom_created', 'entity_type' => 'services', 'entity_id' => $line['service_id'], 'after_json' => json_encode($service), 'posted_at' => Operations::now()]);
+            }
+            unset($line);
             $collect = (string) $data['collect_now'];
             $id = $operations->draft($data);
             $lines = DB::table('order_lines')->where('order_id', $id)->orderBy('sequence')->get();
@@ -95,7 +114,6 @@ final class DailyOperations extends CommerceAction
                 $checkout['amount'] = $purchase->balance($id)['due'];
                 $checkout['request_key'] = (string) Uuid::uuid5(Uuid::NAMESPACE_URL, $key.':supplier-payment');
                 if ($checkout['amount'] > 0) {
-                    $this->prepareCashCheckout($checkout);
                     $purchase->pay($id, $checkout);
                 }
             }

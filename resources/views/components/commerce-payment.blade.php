@@ -14,5 +14,5 @@
 @if(!$purchase && !$refund)<x-field label="Cash tender" name="tendered" :money="true" help="Enter the cash handed over. Change is calculated from tender minus payment."/>@endif
 <x-field label="External reference" name="external_reference"/>
 @if($refund)<x-field label="Return reason" name="reason" required/>@endif
-@if(!$openSession)<p class="cq-notice-next" data-cash-warning>{{ __('Cash needs your open cash session.') }} <a class="cq-link" href="{{ \App\Filament\Pages\CashSessions::getUrl() }}" target="_blank" rel="noopener">{{ __('Open cash session') }}</a></p>@endif
+@if(!$openSession && !$purchase)<p class="cq-notice-next" data-cash-warning>{{ __('Cash needs your open cash session.') }} <a class="cq-link" href="{{ \App\Filament\Pages\CashSessions::getUrl() }}" target="_blank" rel="noopener">{{ __('Open cash session') }}</a></p>@endif
 </div>

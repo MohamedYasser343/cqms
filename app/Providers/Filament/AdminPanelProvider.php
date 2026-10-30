@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName(fn () => __('Cyber Queen'))
+            ->brandName(fn () => __('Queen Library'))
             ->brandLogo(fn () => new HtmlString(view('components.brand')->render()))
             ->brandLogoHeight('2.75rem')
             ->favicon(asset('favicon.ico').'?v='.filemtime(public_path('favicon.ico')))

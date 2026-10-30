@@ -35,7 +35,7 @@ test('Phase 7 complete-scope reports exports and immutable receipt layouts in Ar
  await page.goto('/commerce/print/settlement/'+receipts[0].id+'?paper=receipt');await expect(page.locator('body')).toHaveClass('receipt');await expect(page.locator('[data-reference]')).toHaveText(receipts[0].reference);
  await page.locator('body').screenshot({path:'test-results/phase7-receipt-ar.png'});
  await page.locator('[name=width]').fill('58');await page.locator('[name=margin]').fill('1');await page.getByRole('button',{name:'تطبيق تنسيق الطباعة',exact:true}).click();await expect(page.locator('body')).toHaveAttribute('data-receipt-width','58');await expect(page.locator('[data-reference]')).toHaveText(receipts[0].reference);await page.locator('body').screenshot({path:'test-results/phase7-receipt-ar-58.png'});
- await page.getByRole('button',{name:'التبديل بين الإيصال وA4',exact:true}).click();await expect(page.locator('body')).not.toHaveClass('receipt');
+ await page.getByRole('button',{name:'تبديل A5 / A4',exact:true}).click();await expect(page.locator('body')).not.toHaveClass('receipt');
  await page.locator('[name=margin]').fill('12');await page.getByRole('button',{name:'تطبيق تنسيق الطباعة',exact:true}).click();await expect(page.locator('body')).toHaveAttribute('data-print-margin','12');
  await page.emulateMedia({media:'print'});await expect(page.locator('.controls')).toBeHidden();await page.pdf({path:'test-results/phase7-receipt-a4-ar.pdf',format:'A4'});
  expect(db('select count(*) n from commerce_settlements')[0].n).toBe(2);expect(db('select quantity,stock_value from stock_items')[0]).toEqual({quantity:1000,stock_value:200});

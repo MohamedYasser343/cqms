@@ -30,7 +30,7 @@ final class CommerceSettlement extends CommerceAction
         $tender = null;
         $change = null;
         $reference = Operations::reference($type === 'sale' ? ($refund ? 'PRF' : 'PRC') : ($refund ? 'SRF' : 'SPY'));
-        if ($method->kind === 'cash') {
+        if ($method->kind === 'cash' && $type === 'sale') {
             Access::require($this->actor, 'cash');
             $session = DB::table('cash_sessions')->where('cashier_id', $this->actor->id)->whereNull('closed_at')->first();
             $this->check((bool) $session, 'Open your own cash session before posting cash.');

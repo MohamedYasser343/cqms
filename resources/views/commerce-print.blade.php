@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $payment?->reference??$document->reference }} · {{ __('Cyber Queen') }}</title>
+    <title>{{ $payment?->reference??$document->reference }} · {{ __('Queen Library') }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('cqms-print.css') }}?v={{ filemtime(public_path('cqms-print.css')) }}">
 </head>
-<body class="{{ $layout['paper']==='receipt'?'receipt':'' }}" style="--receipt-width:{{ $layout['width'] }}mm" data-receipt-width="{{ $layout['width'] }}" data-print-margin="{{ $layout['margin'] }}">
+<body class="{{ $layout['paper']==='receipt'?'receipt':'' }}" style="--receipt-width:{{ $layout['width'] }}mm" data-receipt-width="{{ $layout['width'] }}" data-print-margin="{{ $layout['margin'] }}" data-paper="{{ $layout['paper'] }}">
 <x-print-controls :layout="$layout" :back-url="($purchase?\App\Filament\Pages\Purchasing::getUrl(['purchase'=>$document->id]):\App\Filament\Pages\ProductSales::getUrl(['sale'=>$document->id]))"/>
 @php
     $money=fn($amount)=>__($settings['currency']).' '.\App\Domain\Money::decimal((int)$amount,(int)$settings['precision']);
@@ -16,7 +16,7 @@
         : __($purchase?'Purchasing':'Product sales');
 @endphp
 <main class="print-document">
-    <x-print-header :organization="$settings['organization']??__('Cyber Queen')" :title="$documentTitle" :reference="$payment?->reference??$document->reference" :date="\App\Domain\LocalTime::display($payment?->posted_at??$document->posted_at)"/>
+    <x-print-header :organization="$settings['organization']??__('Queen Library')" :title="$documentTitle" :reference="$payment?->reference??$document->reference" :date="\App\Domain\LocalTime::display($payment?->posted_at??$document->posted_at)"/>
     <dl class="print-meta">
         @if($purchase||($document->customer_id&&filled($document->customer_name)))<div><dt>{{ __($purchase?'Supplier':'Customer') }}</dt><dd>{{ $purchase?$document->supplier_name:$document->customer_name }}</dd></div>@endif
         <div><dt>{{ __('Cashier') }}</dt><dd>{{ $actorName }}</dd></div>

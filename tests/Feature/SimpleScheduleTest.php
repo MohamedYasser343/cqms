@@ -54,14 +54,14 @@ class SimpleScheduleTest extends TestCase
         $this->assertDatabaseHas('schedule_entries', ['employee_id' => $this->employeeId, 'status' => 'published']);
         $this->actingAs($this->employee)->get('/staff/'.$this->employeeId.'/schedule')->assertOk()->assertJsonCount(1)->assertJsonMissingPath('0.break_minutes');
         $page = $this->get('/admin/schedule')->assertOk();
-        $page->assertDontSee('name="break_minutes"', false)->assertDontSee('name="reason"', false)->assertDontSee('/admin/attendance', false);
+        $page->assertDontSee('name="break_minutes"', false)->assertDontSee('name="reason"', false)->assertSee('/admin/attendance', false);
     }
 
-    public function test_removed_attendance_pages_and_actions_are_unavailable_even_to_administrators(): void
+    public function test_old_complex_scheduling_and_review_endpoints_remain_unavailable(): void
     {
         $administrator = User::factory()->create(['roles' => ['admin'], 'active' => true]);
         $this->actingAs($administrator);
-        foreach (['/admin/attendance', '/admin/review', '/staff/'.$this->employeeId.'/attendance'] as $path) {
+        foreach (['/admin/review', '/staff/'.$this->employeeId.'/attendance'] as $path) {
             $this->get($path)->assertNotFound();
         }
         foreach (['clock-in', 'clock-out', 'correction', 'correction-approve', 'correction-reject', 'template', 'generate', 'publish'] as $action) {
@@ -88,14 +88,14 @@ class SimpleScheduleTest extends TestCase
         $this->assertDatabaseCount('cash_sessions', 0);
     }
 
-    public function test_dashboard_and_reports_have_no_attendance_features_and_financial_approvals_remain(): void
+    public function test_schedule_remains_simple_and_financial_approvals_remain(): void
     {
         $administrator = User::factory()->create(['roles' => ['admin'], 'active' => true]);
         (new Administration($administrator))->settings(['organization' => 'Simple schedule', 'currency' => 'EGP', 'precision' => 2, 'timezone' => 'Africa/Cairo', 'receipt_width' => 80]);
         $this->actingAs($administrator);
         foreach (['/admin/dashboard', '/admin/reports', '/admin/schedule'] as $path) {
             $page = $this->get($path)->assertOk();
-            foreach (['My attendance', 'Attendance review', 'Planned versus actual hours', 'Attendance timing exceptions', 'Break minutes', '/admin/attendance'] as $text) {
+            foreach (['My attendance', 'Attendance review', 'Planned versus actual hours', 'Attendance timing exceptions', 'Break minutes'] as $text) {
                 $page->assertDontSee($text, false);
             }
         }

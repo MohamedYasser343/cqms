@@ -43,6 +43,8 @@ final class DailyWorkspace
             default => __('Your reports and sales records are ready to review.'),
         };
 
-        return compact('employee', 'user', 'settings', 'work', 'salesLog', 'materials', 'materialReturns', 'employees', 'openSession', 'money', 'localNow', 'firstName', 'greeting', 'welcomeMessage');
+        $canClockIn = Attendance::canClockIn($user);
+
+        return compact('canClockIn', 'employee', 'user', 'settings', 'work', 'salesLog', 'materials', 'materialReturns', 'employees', 'openSession', 'money', 'localNow', 'firstName', 'greeting', 'welcomeMessage');
     }
 }

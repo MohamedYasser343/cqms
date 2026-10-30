@@ -24,7 +24,7 @@ Artisan::command('cqms:install', function () {
     validator(compact('name', 'email', 'password', 'currency', 'precision'), ['name' => 'required', 'email' => 'required|email', 'password' => 'required|min:12', 'currency' => 'required|regex:/^[A-Z]{3}$/', 'precision' => 'integer|min:0|max:3'])->validate();
     WriteTransaction::run(function () use ($name, $email, $password, $currency, $precision) {
         $user = User::create(['name' => $name, 'email' => $email, 'password' => $password, 'roles' => ['admin'], 'active' => true]);
-        (new Administration($user))->settings(['organization' => 'Cyber Queen', 'currency' => $currency, 'precision' => $precision, 'timezone' => 'Africa/Cairo', 'receipt_width' => 80]);
+        (new Administration($user))->settings(['organization' => 'Queen Library', 'currency' => $currency, 'precision' => $precision, 'timezone' => 'Africa/Cairo', 'receipt_width' => 80]);
         DB::table('drawers')->insert(['code' => 'MAIN', 'name' => 'Main drawer']);
         DB::table('payment_methods')->insert([['code' => 'CASH', 'name' => 'Cash', 'kind' => 'cash', 'reference_required' => 0], ['code' => 'CARD', 'name' => 'Card (manual)', 'kind' => 'noncash', 'reference_required' => 1], ['code' => 'BANK', 'name' => 'Bank transfer (manual)', 'kind' => 'noncash', 'reference_required' => 1]]);
     });
@@ -81,7 +81,7 @@ Artisan::command('cqms:test-seed', function () {
     DB::table('drawers')->insert([['code' => 'MAIN', 'name' => 'Main drawer'], ['code' => 'SECOND', 'name' => 'Second drawer']]);
     DB::table('payment_methods')->insert([['code' => 'CASH', 'name' => 'Cash', 'kind' => 'cash', 'reference_required' => 0], ['code' => 'CARD', 'name' => 'Card (manual)', 'kind' => 'noncash', 'reference_required' => 1]]);
     $admin = User::where('email', 'admin@cqms.test')->first();
-    (new Administration($admin))->settings(['organization' => 'Cyber Queen Test', 'currency' => 'EGP', 'precision' => 2, 'timezone' => 'Africa/Cairo', 'receipt_width' => 80]);
+    (new Administration($admin))->settings(['organization' => 'Queen Library Test', 'currency' => 'EGP', 'precision' => 2, 'timezone' => 'Africa/Cairo', 'receipt_width' => 80]);
     $op = new Operations($admin);
     $op->service(['code' => 'A', 'name' => 'Service A', 'price' => 60000, 'policy' => 'deposit', 'active' => 1]);
     $op->service(['code' => 'B', 'name' => 'Service B', 'price' => 40000, 'policy' => 'deposit', 'active' => 1]);

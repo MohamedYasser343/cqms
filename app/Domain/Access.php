@@ -9,10 +9,10 @@ final class Access
 {
     private const GRANTS = [
         'admin' => ['*'],
-        'manager' => ['catalog', 'orders', 'work', 'approve', 'cash', 'schedule', 'view_schedule', 'reports', 'audit', 'staff', 'inventory', 'purchasing', 'product_sales'],
-        'cashier' => ['orders', 'work', 'cash', 'view_schedule', 'product_sales', 'purchasing'],
+        'manager' => ['customers', 'catalog', 'orders', 'work', 'approve', 'cash', 'schedule', 'view_schedule', 'reports', 'audit', 'staff', 'inventory', 'purchasing', 'product_sales'],
+        'cashier' => ['customers', 'orders', 'work', 'cash', 'view_schedule', 'product_sales', 'purchasing'],
         'employee' => ['work', 'view_schedule'],
-        'reviewer' => ['read', 'reports', 'audit'],
+        'reviewer' => ['customers', 'read', 'reports', 'audit'],
     ];
 
     public static function allows(User $user, string $permission): bool

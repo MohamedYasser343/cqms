@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 final class AuditHistory
 {
     private const ACTIONS = [
+        'auth.login' => 'System login', 'attendance.in' => 'Arrival recorded', 'attendance.out' => 'Departure recorded', 'attendance.corrected' => 'Attendance corrected', 'service.custom_created' => 'Custom service created',
         'discount.applied' => 'Sale discount applied',
         'work.assigned' => 'Service employee changed', 'work.start' => 'Service started', 'work.complete' => 'Service completed', 'work.gate_override' => 'Service started with a payment exception',
         'catalog.saved' => 'Service details saved', 'customer.created' => 'Customer added', 'price.override' => 'Service price changed',
@@ -25,12 +26,13 @@ final class AuditHistory
     ];
 
     private const TABLES = [
-        'orders' => 'Service order', 'order_lines' => 'Service', 'payments' => 'Payment', 'refund_requests' => 'Refund request', 'refunds' => 'Refund', 'cash_sessions' => 'Cash drawer session', 'cash_movements' => 'Cash movement',
+        'attendance_intervals' => 'Attendance', 'orders' => 'Service order', 'order_lines' => 'Service', 'payments' => 'Payment', 'refund_requests' => 'Refund request', 'refunds' => 'Refund', 'cash_sessions' => 'Cash drawer session', 'cash_movements' => 'Cash movement',
         'services' => 'Service', 'customers' => 'Customer', 'users' => 'User', 'employees' => 'Employee', 'drawers' => 'Cash drawer', 'payment_methods' => 'Payment method', 'schedule_entries' => 'Appointment', 'shift_templates' => 'Shift',
         'financial_requests' => 'Financial request', 'financial_corrections' => 'Correction note', 'stock_items' => 'Product', 'stock_movements' => 'Stock movement', 'suppliers' => 'Supplier', 'purchases' => 'Purchase', 'purchase_receipts' => 'Goods receipt', 'purchase_returns' => 'Supplier return', 'product_sales' => 'Product sale', 'product_returns' => 'Product return', 'commerce_settlements' => 'Payment receipt',
     ];
 
     private const FIELDS = [
+        'effective_in' => 'Arrival', 'effective_out' => 'Departure', 'original_in' => 'Original arrival', 'original_out' => 'Original departure',
         'subtotal' => 'Original total', 'discount_kind' => 'Discount type', 'discount_value' => 'Discount value', 'discount_amount' => 'Discount', 'total' => 'Net total',
         'customer_id' => 'Customer', 'supplier_id' => 'Supplier', 'method_id' => 'Payment method', 'drawer_id' => 'Cash drawer', 'order_id' => 'Service order', 'service_id' => 'Service', 'item_id' => 'Product',
         'name' => 'Name', 'contact' => 'Contact', 'notes' => 'Notes', 'employee_id' => 'Assigned employee', 'state' => 'Work status', 'status' => 'Status', 'active' => 'Active', 'roles' => 'Roles',
@@ -244,7 +246,7 @@ final class AuditHistory
         if (in_array($field, ['price', 'quoted', 'catalog', 'amount', 'counted', 'expected', 'variance', 'opening_float', 'unit_price', 'unit_cost', 'required_deposit', 'subtotal', 'discount_value', 'discount_amount', 'total'], true) && is_numeric($value)) {
             return __($snapshot['currency'] ?? $this->settings['currency'] ?? '').' '.($value < 0 ? '-' : '').Money::decimal(abs((int) $value), (int) ($snapshot['precision'] ?? $this->settings['precision'] ?? 2));
         }
-        if (in_array($field, ['starts_at', 'ends_at', 'started_at', 'completed_at'], true)) {
+        if (in_array($field, ['starts_at', 'ends_at', 'started_at', 'completed_at', 'effective_in', 'effective_out', 'original_in', 'original_out'], true)) {
             return CarbonImmutable::parse($value, 'UTC')->setTimezone($this->settings['timezone'] ?? 'Africa/Cairo')->locale(app()->getLocale())->translatedFormat('d M Y H:i P');
         }
         if (is_array($value)) {

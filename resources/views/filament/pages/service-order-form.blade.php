@@ -3,12 +3,14 @@
 <div class="cq-entry-layout">
 <div class="cq-entry-main">
 <x-entry-catalog :service="true"/>
+<button type="button" class="cq-button secondary" data-add-custom-service>{{ __('Other service') }}</button>
 <section class="cq-selection"><div class="cq-picker-heading"><h2>{{ __('Selected services') }}</h2><span class="cq-count" data-entry-count>0</span></div>
 <p class="cq-selection-empty" data-entry-empty hidden>{{ __('No services selected. Choose a service above to begin.') }}</p>
 <div id="order-lines" data-service-lines data-precision="{{ (int)($settings['precision']??2) }}" data-currency="{{ __($settings['currency']??'') }}">
 <div class="cq-line-form" data-line>
 <details class="cq-row-selector" open><summary><strong data-row-name>{{ __('Choose service') }}</strong><span>{{ __('Change service') }}</span></summary>
-<x-select label="Service" name="lines[0][service_id]" required><option value="">{{ __('Choose service') }}</option>@foreach($services->where('active',1) as $service)<option value="{{ $service->id }}" data-name="{{ $service->name }}" data-code="{{ $service->code }}" data-price="{{ $service->price }}">{{ $service->name }} · {{ $money($service->price) }}</option>@endforeach</x-select></details>
+<x-select label="Service" name="lines[0][service_id]" required><option value="">{{ __('Choose service') }}</option>@foreach($services->where('active',1) as $service)<option value="{{ $service->id }}" data-name="{{ $service->name }}" data-code="{{ $service->code }}" data-price="{{ $service->price }}">{{ $service->name }} · {{ $money($service->price) }}</option>@endforeach<option value="other" data-price="0">{{ __('Other service') }}</option></x-select></details>
+<div data-custom-service hidden><x-field label="New service name" name="lines[0][custom_name]" maxlength="160"/><x-field label="Custom service price" name="lines[0][custom_price]" :money="true"/></div>
 <x-select label="Assign employee" name="lines[0][employee_id]" :data-default-value="$employee?->id??''"><option value="">{{ __('Assign later') }}</option>@foreach($employees as $person)<option value="{{ $person->id }}" @selected($person->user_id===$user->id)>{{ $person->user_id===$user->id?__('Me'):$person->name }}</option>@endforeach</x-select>
 <div class="cq-row-price-options"><output class="cq-row-price" data-service-row-price aria-live="polite">—</output>
 @if($manager)<details class="cq-advanced cq-line-options"><summary>{{ __('Change price') }}</summary><x-field label="Quoted price override" name="lines[0][quoted]"/><x-field label="Price override reason" name="lines[0][reason]"/></details>@endif</div>
@@ -24,7 +26,7 @@
 <p class="cq-checkout-total"><span>{{ __('Total') }}</span><strong data-service-total aria-live="polite">—</strong></p>
 <x-select label="Payment" name="collect_now" data-entry-choice><option value="1">{{ __('Paid in full now') }}</option><option value="2">{{ __('Part paid now') }}</option><option value="0">{{ __('Pay later') }}</option></x-select>
 <details class="cq-advanced cq-customer-panel" data-customer-details><summary>{{ __('Customer details') }} <small>{{ __('Optional for full payment') }}</small></summary>
-<x-select label="Customer" name="customer_id"><option value="">{{ __('Walk-in or new customer') }}</option>@foreach($customers as $customer)<option value="{{ $customer->id }}">{{ $customer->name }} · {{ $customer->contact }}</option>@endforeach</x-select>
+<x-select label="Customer" name="customer_id"><option value="">{{ __('Walk-in or new customer') }}</option>@foreach($customers as $customer)<option value="{{ $customer->id }}" @selected((string)request('customer')===(string)$customer->id)>{{ $customer->name }} · {{ $customer->contact }}</option>@endforeach</x-select>
 <div data-new-customer><x-field label="Customer name" name="customer[name]"/><x-field label="Phone or email" name="customer[contact]"/></div>
 </details>
 <x-field label="Amount paid" name="checkout[amount]" :money="true"/>

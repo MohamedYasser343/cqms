@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 final class SalesLog
 {
-    public static function entries(User $user): LengthAwarePaginator
+    public static function entries(User $user, ?int $customerId = null): LengthAwarePaginator
     {
         $filters = validator(request()->only('sales_search', 'sales_kind'), ['sales_search' => 'nullable|string|max:160', 'sales_kind' => 'nullable|in:service,product'])->validate();
         $search = trim($filters['sales_search'] ?? '');
@@ -21,6 +21,10 @@ final class SalesLog
         $products = DB::table('product_sales as o')->leftJoin('customers as c', 'c.id', '=', 'o.customer_id')
             ->when(! ($user->canDo('product_sales') || $user->canDo('read')) || $kind === 'service', fn (Builder $query): Builder => $query->whereRaw('0=1'))
             ->selectRaw("'product' as kind, o.id, o.reference, CASE WHEN o.customer_id IS NULL THEN NULL ELSE o.customer_name END as customer_name, o.posted_at as occurred_at, 'issued' as lifecycle");
+        if ($customerId !== null) {
+            $services->where('o.customer_id', $customerId);
+            $products->where('o.customer_id', $customerId);
+        }
         foreach ([[$services, 'order_lines', 'order_id'], [$products, 'product_sale_lines', 'sale_id']] as [$query, $lines, $foreign]) {
             if ($search !== '') {
                 $query->where(function (Builder $query) use ($search, $lines, $foreign): void {
