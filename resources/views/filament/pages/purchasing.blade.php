@@ -21,7 +21,7 @@
 <details class="cq-card" @if($suppliers->isEmpty()||old('_operation')==='supplier') open @endif><summary>{{ __('Add a supplier') }}</summary><x-op action="supplier" label="Add supplier" data-inline-supplier><x-field label="Supplier name" name="name" required/><x-field label="Supplier contact" name="contact" required/></x-op></details>
 
 @if($selected)@include('filament.pages.commerce-document',['isPurchase'=>true])@endif
-<details class="cq-card" @if(request('q')||request('status')||request('documents_page')) open @endif><summary>{{ __('Recent purchases') }}</summary>@include('filament.pages.commerce-list',['isPurchase'=>true])</details>
+<details class="cq-card cq-jump-target" id="commerce-history" @if(!$user->canDo('purchasing')||request('q')||request('status')||request('documents_page')) open @endif><summary>{{ __('Recent purchases') }}</summary>@include('filament.pages.commerce-list',['isPurchase'=>true])</details>
 @if($user->canDo('purchasing'))<details class="cq-card"><summary>{{ __('Supplier details') }}</summary>@foreach($suppliers as $supplier)<details class="cq-detail"><summary>{{ $supplier->name }}</summary><x-op action="supplier" :id="$supplier->id" label="Save supplier"><x-field label="Supplier name" name="name" :value="$supplier->name" required/><x-field label="Supplier contact" name="contact" :value="$supplier->contact" required/><x-select label="Active" name="active"><option value="1" @selected($supplier->active)>{{ __('Active') }}</option><option value="0" @selected(!$supplier->active)>{{ __('Inactive') }}</option></x-select></x-op></details>@endforeach</details>@endif
 </div>
 </x-filament-panels::page>

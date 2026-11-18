@@ -17,13 +17,18 @@ class Overview extends Page
 
     protected static ?string $navigationLabel = 'Today';
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-home';
 
     protected static ?int $navigationSort = 0;
 
     public function getTitle(): string|Htmlable
     {
         return __(static::$title);
+    }
+
+    public function getHeading(): ?string
+    {
+        return null;
     }
 
     public static function getNavigationLabel(): string

@@ -3,14 +3,29 @@
 @php $workLabels=['pending'=>'Waiting to start','in_progress'=>'In progress','completed'=>'Finished','canceled'=>'Canceled']; @endphp
 @if(session('success'))<div class="cq-notice cq-saved-notice" role="status"><span>{{ session('saved_sale')?__('Saved to the sales log.'):session('success') }}</span>@if(session('saved_sale'))<a class="cq-link" href="#sales-log">{{ __('View sales log') }}</a>@endif @if(session('commerce_receipt'))<a class="cq-link cq-receipt-link" href="{{ route('commerce.print',['kind'=>'settlement','id'=>session('commerce_receipt')]) }}">{{ __('Print saved payment receipt') }}</a>@elseif(session('saved_sale.kind')==='service')<a class="cq-link" href="{{ url('/print/order/'.session('saved_sale.id')) }}">{{ __('Print order') }}</a>@endif</div>@endif
 @if($errors->any())<div class="cq-errors" role="alert">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
-<div class="cq-daily-heading"><div><p>{{ $localNow->locale(app()->getLocale())->translatedFormat('l, d F') }}</p><h2>{{ $firstName!==''?__($greeting,['name'=>$firstName]):__('Welcome back') }}</h2><p class="cq-welcome-message">{{ $welcomeMessage }}</p></div>
-<div class="cq-actions">@if($canClockIn)<x-op action="attendance-in" label="Record arrival" class="cq-arrival-form"/>@endif
-@if($user->canDo('orders')||$user->canDo('product_sales')||$user->canDo('read'))<a class="cq-link" href="#sales-log">{{ __('Sales log') }}</a>@endif
-@if($user->canDo('cash')&&$openSession)<a class="cq-button secondary" href="{{ \App\Filament\Pages\CashSessions::getUrl() }}">{{ __('Cash handover') }}</a>@endif</div></div>
-<div class="cq-task-actions cq-daily-shortcuts">
-@if($user->canDo('orders'))<a class="cq-task-action" href="{{ \App\Filament\Pages\Orders::getUrl() }}"><span class="cq-task-icon" aria-hidden="true">@svg('heroicon-o-document-plus', 'fi-icon')</span><span class="cq-task-copy"><strong>{{ __('New service order') }}</strong><span>{{ __('Choose services, assign work and take payment.') }}</span></span></a>@endif
-@if($user->canDo('product_sales'))<a class="cq-task-action" href="{{ \App\Filament\Pages\ProductSales::getUrl() }}"><span class="cq-task-icon" aria-hidden="true">@svg('heroicon-o-shopping-bag', 'fi-icon')</span><span class="cq-task-copy"><strong>{{ __('Sell products') }}</strong><span>{{ __('Choose products and take payment.') }}</span></span></a>@endif
-@if($user->canDo('purchasing'))<a class="cq-task-action" href="{{ \App\Filament\Pages\Purchasing::getUrl() }}"><span class="cq-task-icon" aria-hidden="true">@svg('heroicon-o-cube', 'fi-icon')</span><span class="cq-task-copy"><strong>{{ __('Record a purchase') }}</strong><span>{{ __('Add goods and record what you paid.') }}</span></span></a>@endif
+<div class="cq-counter">
+    <div class="cq-counter-intro">
+        <time datetime="{{ $localNow->toDateString() }}">
+            @svg('heroicon-o-calendar-days', 'fi-icon', ['aria-hidden' => 'true'])
+            {{ $localNow->locale(app()->getLocale())->translatedFormat('l, d F') }}
+        </time>
+        <h1>{{ __('Today') }}</h1>
+        <p>{{ $firstName !== '' ? __($greeting, ['name' => $firstName]) : __('Welcome back') }}</p>
+        <div class="cq-actions">
+            @if ($canClockIn)
+                <x-op action="attendance-in" label="Record arrival" class="cq-arrival-form" />
+            @endif
+            @if ($user->canDo('cash'))
+                <a class="cq-button secondary" href="{{ \App\Filament\Pages\CashSessions::getUrl() }}">
+                    {{ __($openSession ? 'Cash handover' : 'Open cash drawer') }}
+                </a>
+            @endif
+            @if ($user->canDo('orders') || $user->canDo('product_sales') || $user->canDo('read'))
+                <a class="cq-link" href="#sales-log">{{ __('Sales log') }}</a>
+            @endif
+        </div>
+    </div>
+    <x-counter-actions />
 </div>
 @if($user->canDo('work'))
 <section class="cq-work-section" aria-labelledby="cq-work-heading">
@@ -22,7 +37,12 @@
 @if($user->canDo('orders'))<details class="cq-detail"><summary>{{ __('Assign employee') }}</summary><x-op action="assign" :id="$line->id" label="Assign work"><x-select label="Assigned employee" name="employee_id"><option value="">{{ __('Unassigned') }}</option>@foreach($employees as $person)<option value="{{ $person->id }}" @selected($person->id===$line->employee_id)>{{ $person->name }}</option>@endforeach</x-select></x-op></details>@endif
 @include('filament.pages.service-materials')
 </div>
-@empty<div class="cq-empty">{{ __('You’re all caught up, :name. No services are waiting for you.',['name'=>$firstName]) }}</div>@endforelse
+@empty
+    <div class="cq-empty cq-work-empty">
+        @svg('heroicon-o-check-circle', 'fi-icon', ['aria-hidden' => 'true'])
+        <p>{{ __('No services are waiting for you.') }}</p>
+    </div>
+@endforelse
 </div>
 @if(method_exists($work,'links')){{ $work->links() }}@endif
 </section>

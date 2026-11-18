@@ -56,6 +56,10 @@ test('stock shows quantities and opens only the item selected; selling is a sing
  await post(page,'stock-adjust',item,keyed({direction:'in',quantity:'5',unit_cost:200,reason:'Opening stock'}));
  await page.goto('/admin/inventory');await expect(page.locator('form[data-operation="stock-item"]')).toHaveCount(1);
  await page.locator(`[data-stock-row="${item}"]`).getByRole('link',{name:'Simple retail',exact:true}).click();await expect(page.locator('form[data-operation="stock-item"]')).toHaveCount(2);
+ await expect(page.locator(`#item-${item}`).getByRole('heading',{name:'Simple retail',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Stock movement history',exact:true}).click();
+ await expect(page.locator('#stock-movements')).toHaveAttribute('open','');
+ await expect(page.locator('#stock-movements').getByRole('cell',{name:'Opening stock',exact:true})).toBeVisible();
  await page.getByRole('link',{name:'Sell products',exact:true}).click();const f=form(page,'product-sale');await f.getByLabel('Stock item',{exact:true}).selectOption(String(item));
  await f.getByLabel('Quantity',{exact:true}).fill('2');await f.getByLabel('Payment method',{exact:true}).selectOption('2');await f.getByLabel('External reference',{exact:true}).fill('SALE-10');
  await expect(f.locator('[data-review-confirm]')).toHaveCount(0);await save(f,'Create product sale');await openLoggedSale(page,'product');await expect(page).toHaveURL(/sale=\d+/);

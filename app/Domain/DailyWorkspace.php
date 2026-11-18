@@ -34,17 +34,8 @@ final class DailyWorkspace
             $localNow->hour >= 12 && $localNow->hour < 17 => 'Good afternoon, :name',
             default => 'Good evening, :name',
         };
-        $welcomeMessage = match (true) {
-            $user->canDo('approve') => __('Today’s orders and your team’s work are right here. Start whenever you’re ready.'),
-            $user->canDo('cash') && $openSession !== null => __('Your drawer is open and ready for your next sale.'),
-            $user->canDo('cash') => __('Ready for your next sale? Your shortcuts are right here.'),
-            $user->canDo('work') && $work->total() > 0 => __('You have :count services waiting for you.', ['count' => $work->total()]),
-            $user->canDo('work') => __('You’re all caught up, :name. No services are waiting for you.', ['name' => $firstName]),
-            default => __('Your reports and sales records are ready to review.'),
-        };
-
         $canClockIn = Attendance::canClockIn($user);
 
-        return compact('canClockIn', 'employee', 'user', 'settings', 'work', 'salesLog', 'materials', 'materialReturns', 'employees', 'openSession', 'money', 'localNow', 'firstName', 'greeting', 'welcomeMessage');
+        return compact('canClockIn', 'employee', 'user', 'settings', 'work', 'salesLog', 'materials', 'materialReturns', 'employees', 'openSession', 'money', 'localNow', 'firstName', 'greeting');
     }
 }

@@ -32,7 +32,7 @@
 @if($user->canDo('orders')&&!request('history'))
 @include('filament.pages.service-order-form')
 @endif
-<details class="cq-card" @if(request('history')||request('search')||request('orders_page')) open @endif><summary>{{ __('Find an order') }}</summary><form class="cq-page-filter"><input type="hidden" name="history" value="1"><x-field label="Find order or customer" name="search" :value="request('search')"/><button class="cq-button">{{ __('Search') }}</button></form>@include('filament.pages.order-table')</details>
+<details class="cq-card cq-jump-target" id="order-history" @if(!$user->canDo('orders')||request('history')||request('search')||request('orders_page')) open @endif><summary>{{ __('Find an order') }}</summary><form class="cq-page-filter"><input type="hidden" name="history" value="1"><x-field label="Find order or customer" name="search" :value="request('search')"/><button class="cq-button">{{ __('Search') }}</button></form>@include('filament.pages.order-table')</details>
 @else
 @if($user->canDo('orders')) @include('filament.pages.order-detail') @else @include('filament.pages.order-readonly') @endif
 @endif

@@ -1,9 +1,15 @@
-<div class="cq-entry-header"><a class="cq-link" href="{{ \App\Filament\Pages\Overview::getUrl() }}">{{ __('Back to today') }}</a></div>
+<div class="cq-entry-header">
+    <a class="cq-link" href="{{ \App\Filament\Pages\Overview::getUrl() }}">{{ __('Back to today') }}</a>
+    <a class="cq-button secondary cq-history-link" href="#order-history">
+        @svg('heroicon-o-magnifying-glass', 'fi-icon', ['aria-hidden' => 'true'])
+        {{ __('Order history') }}
+    </a>
+</div>
 <x-op action="service-order" label="Save order" data-entry-workspace="service">
 <div class="cq-entry-layout">
 <div class="cq-entry-main">
 <x-entry-catalog :service="true"/>
-<button type="button" class="cq-button secondary" data-add-custom-service>{{ __('Other service') }}</button>
+<button type="button" class="cq-button secondary cq-other-service" data-add-custom-service>{{ __('Other service') }}</button>
 <section class="cq-selection"><div class="cq-picker-heading"><h2>{{ __('Selected services') }}</h2><span class="cq-count" data-entry-count>0</span></div>
 <p class="cq-selection-empty" data-entry-empty hidden>{{ __('No services selected. Choose a service above to begin.') }}</p>
 <div id="order-lines" data-service-lines data-precision="{{ (int)($settings['precision']??2) }}" data-currency="{{ __($settings['currency']??'') }}">
@@ -22,7 +28,6 @@
 </div>
 <aside class="cq-checkout">
 <div class="cq-checkout-heading"><h2>{{ __('Payment and save') }}</h2></div>
-<x-sale-discount/>
 <p class="cq-checkout-total"><span>{{ __('Total') }}</span><strong data-service-total aria-live="polite">—</strong></p>
 <x-select label="Payment" name="collect_now" data-entry-choice><option value="1">{{ __('Paid in full now') }}</option><option value="2">{{ __('Part paid now') }}</option><option value="0">{{ __('Pay later') }}</option></x-select>
 <details class="cq-advanced cq-customer-panel" data-customer-details><summary>{{ __('Customer details') }} <small>{{ __('Optional for full payment') }}</small></summary>
@@ -36,6 +41,7 @@
 <details class="cq-advanced" data-cash-change><summary>{{ __('Calculate cash change') }}</summary><x-field label="Cash tender" name="checkout[tendered]" :money="true"/><p class="cq-change-result">{{ __('Change to return') }} <output data-entry-change>—</output></p></details>
 </div>
 <x-cash-opening :open-session="$open_session" :embedded="true"/>
+<x-sale-discount/>
 <div class="cq-save-zone" data-entry-submit><p data-save-hint data-empty-hint="{{ __('Choose a service to begin.') }}" data-ready-hint="{{ __('Ready to save the order.') }}">{{ __('Choose a service to begin.') }}</p></div>
 </aside>
 </div>

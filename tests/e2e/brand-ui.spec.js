@@ -15,6 +15,29 @@ test('login shows the Queen Library identity and a working favicon', async ({pag
   expect(response.ok()).toBe(true);
   await expect(page.locator('input[type="email"]')).toBeVisible();
   await expect(page.locator('input[type="password"]')).toBeVisible();
+  await page.getByRole('link', {name: 'English', exact: true}).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await expect(page.getByRole('button', {name: 'Sign in', exact: true})).toBeVisible();
+});
+
+test('the mobile transaction menu and history work with the keyboard', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 844});
+  await login(page, 'cashier');
+  await page.goto('/admin/customers');
+  const trigger = page.getByRole('button', {name: 'New transaction', exact: true});
+  await expect(trigger).toBeInViewport();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const order = page.getByRole('menuitem', {name: 'New service order', exact: true});
+  await expect(order).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press('Enter');
+  await order.press('Enter');
+  await expect(page).toHaveURL(/\/admin\/orders$/);
+  await page.getByRole('link', {name: 'Order history', exact: true}).press('Enter');
+  await expect(page.locator('#order-history')).toBeFocused();
+  await expect(page.getByLabel('Find order or customer')).toBeInViewport();
 });
 
 test('dark entry screens keep selected fields and cash change readable', async ({page}) => {

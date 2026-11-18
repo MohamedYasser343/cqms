@@ -1,4 +1,4 @@
-<div class="cq-hero"><div><h2>{{ __('Weekly schedule') }}</h2><p>{{ $manager?__('Choose an employee and shift times, then save. Employees see their shifts immediately.'):__('Your shifts for the week.') }}</p></div></div>
+<p class="cq-page-note">{{ $manager?__('Choose an employee and shift times, then save. Employees see their shifts immediately.'):__('Your shifts for the week.') }}</p>
 @include('filament.pages.calendar')
 @if($manager)
 <div class="cq-card" id="new-assignment"><h3>{{ __('Add shift') }}</h3>

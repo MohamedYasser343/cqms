@@ -48,7 +48,7 @@ class DailyWorkflowTest extends TestCase
     {
         $this->cashier->update(['name' => 'Nour Hassan']);
         $this->travelTo(Carbon::parse('2026-10-24 04:00:00', 'UTC'));
-        $this->get('/admin/dashboard')->assertOk()->assertSee('Good morning, Nour')->assertSee('Ready for your next sale? Your shortcuts are right here.');
+        $this->get('/admin/dashboard')->assertOk()->assertSee('Good morning, Nour')->assertSee('Start a transaction');
         $this->travelTo(Carbon::parse('2026-10-24 12:00:00', 'UTC'));
         $this->get('/admin/dashboard')->assertOk()->assertSee('Good afternoon, Nour');
         $this->travelTo(Carbon::parse('2026-10-24 17:00:00', 'UTC'));
@@ -56,22 +56,24 @@ class DailyWorkflowTest extends TestCase
         $this->travelBack();
     }
 
-    public function test_arabic_dashboard_uses_egyptian_copy_for_the_employee_and_manager(): void
+    public function test_arabic_dashboard_shows_actions_for_the_users_role(): void
     {
         $this->cashier->update(['name' => 'نور حسن', 'roles' => ['employee']]);
         $this->travelTo(Carbon::parse('2026-10-24 04:00:00', 'UTC'));
-        $this->withSession(['locale' => 'ar'])->get('/admin/dashboard')->assertOk()->assertSee('صباح الخير، نور')->assertSee('كده كله تمام يا نور، مفيش خدمات مستنياك.');
+        $this->withSession(['locale' => 'ar'])->get('/admin/dashboard')->assertOk()
+            ->assertSee('صباح الخير، نور')->assertSee('مافيش خدمات مستنياك.')->assertDontSee('معاملة جديدة');
         $this->cashier->update(['roles' => ['manager']]);
-        $this->get('/admin/dashboard')->assertOk()->assertSee('طلبات النهارده وشغل الفريق قدامك، تقدر تبدأ من هنا.');
+        $this->get('/admin/dashboard')->assertOk()->assertSee('ابدأ معاملة')->assertSee('معاملة جديدة');
         $this->travelBack();
     }
 
-    public function test_dashboard_cashier_message_reflects_their_own_open_drawer(): void
+    public function test_dashboard_cash_action_reflects_their_own_open_drawer(): void
     {
+        $this->get('/admin/dashboard')->assertOk()->assertSee('Open cash drawer')->assertDontSee('Cash handover');
         $drawer = DB::table('drawers')->insertGetId(['code' => 'WELCOME', 'name' => 'Welcome drawer', 'active' => 1]);
         (new Operations($this->cashier))->openSession(['drawer_id' => $drawer, 'opening_float' => 0]);
-        $this->get('/admin/dashboard')->assertOk()->assertSee('Your drawer is open and ready for your next sale.');
-        $this->withSession(['locale' => 'ar'])->get('/admin/dashboard')->assertOk()->assertSee('خزنتك مفتوحة وجاهزة، تقدر تسجّل البيعة الجاية.');
+        $this->get('/admin/dashboard')->assertOk()->assertSee('Cash handover')->assertDontSee('Open cash drawer');
+        $this->withSession(['locale' => 'ar'])->get('/admin/dashboard')->assertOk()->assertSee('تسليم النقدية');
     }
 
     public function test_cash_drawer_opens_with_the_service_payment_and_retries_do_not_duplicate_cash(): void
