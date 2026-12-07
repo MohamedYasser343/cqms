@@ -31,7 +31,7 @@ test('agent creates a custom service, views customer history, and prints A5 or A
  await expect(page.getByRole('link',{name:'All customers',exact:true})).toHaveAttribute('href',/search=010555444/);
  await page.getByRole('link',{name:'Customer history',exact:true}).press('Enter');
  await expect(page.locator('#customer-history')).toBeFocused();
- expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  await page.setViewportSize({width:1440,height:1000});
  await page.screenshot({path:'test-results/library-customer-profile-en.png',fullPage:true});
  const order=db('select id from orders order by id desc limit 1')[0].id;
