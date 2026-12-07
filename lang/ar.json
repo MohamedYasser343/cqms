@@ -1038,6 +1038,7 @@
     "Choose the service and enter the material actually used or wasted. This step changes stock, not the customer price.": "اختار الخدمة واكتب الخامة اللي اتستخدمت أو اتهدرت فعلًا. الخطوة دي بتغيّر المخزون ومش بتغيّر سعر العميل.",
     "Return only unused material from this original movement. Waste cannot be returned.": "رجّع بس الخامة اللي متستخدمتش من الحركة الأصلية دي. الهدر مينفعش يرجع.",
     "Payment method kind is locked after the first posting.": "مينفعش تغيّر نوع طريقة الدفع بعد تسجيل أول حركة بيها.",
+    "Currency and precision are locked once prices, orders, or cash sessions have been recorded.": "مينفعش تغيّر العملة أو عدد الخانات العشرية بعد تسجيل أسعار أو طلبات أو جلسات خزنة.",
     "Currency and precision are locked after stock pricing or an issued order.": "مينفعش تغيّر العملة أو عدد الخانات العشرية بعد تسعير المخزون أو تأكيد طلب.",
     "Find item by name or code": "دوّر على صنف بالاسم أو الكود",
     "Find purchase by reference or supplier": "دوّر على مشتريات بالمرجع أو المورد",

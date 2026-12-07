@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class DomainIntegrityTest extends TestCase
@@ -46,6 +47,109 @@ class DomainIntegrityTest extends TestCase
         foreach (['', '-wal', '-shm'] as $suffix) {
             @unlink($this->databasePath.$suffix);
         }parent::tearDown();
+    }
+
+    public function test_currency_precision_is_locked_after_opening_a_cash_session(): void
+    {
+        $admin = new Administration($this->administrator);
+        $settings = ['organization' => 'Test', 'currency' => 'EGP', 'precision' => 3, 'timezone' => 'Africa/Cairo', 'receipt_width' => 80];
+        $admin->settings($settings);
+        $drawer = DB::table('drawers')->insertGetId(['code' => 'MAIN', 'name' => 'Main drawer']);
+        $this->operations->openSession(['drawer_id' => $drawer, 'opening_float' => 1000]);
+        $this->assertPrecisionLocked($admin, array_replace($settings, ['precision' => 2]));
+
+    }
+
+    public function test_currency_precision_is_locked_after_saving_a_service_price(): void
+    {
+        $admin = new Administration($this->administrator);
+        $settings = ['organization' => 'Test', 'currency' => 'EGP', 'precision' => 3, 'timezone' => 'Africa/Cairo', 'receipt_width' => 80];
+        $admin->settings($settings);
+        $this->operations->service(['code' => 'PRINT', 'name' => 'Print', 'price' => 1000, 'policy' => 'before', 'active' => 1]);
+        $this->assertPrecisionLocked($admin, array_replace($settings, ['precision' => 2]));
+    }
+
+    private function assertPrecisionLocked(Administration $admin, array $settings): void
+    {
+        try {
+            $admin->settings($settings);
+            $this->fail('Currency precision changed after money was recorded.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('currency', $exception->errors());
+        }
+        $this->assertSame('3', DB::table('settings')->where('key', 'precision')->value('value'));
+    }
+
+    public function test_manager_cannot_demote_another_manager(): void
+    {
+        $manager = User::factory()->create(['roles' => ['manager'], 'active' => true]);
+        foreach ([true, false] as $active) {
+            $peer = User::factory()->create(['roles' => ['manager'], 'active' => $active]);
+            try {
+                (new Administration($manager))->user(['name' => $peer->name, 'email' => $peer->email, 'roles' => ['cashier'], 'active' => false], $peer->id);
+                $this->fail('Manager changed a peer account.');
+            } catch (HttpException $exception) {
+                $this->assertSame(403, $exception->getStatusCode());
+            }
+            $this->assertSame(['manager'], $peer->refresh()->roles);
+        }
+    }
+
+    public function test_pending_work_completion_enforces_the_payment_gate(): void
+    {
+        $order = $this->issueAuditTestOrder('before');
+        $line = DB::table('order_lines')->where('order_id', $order)->value('id');
+        foreach ([[], ['override' => true]] as $data) {
+            try {
+                $this->operations->work($line, 'complete', $data);
+                $this->fail('Unpaid work completed without a reasoned override.');
+            } catch (ValidationException) {
+                $this->assertSame('pending', DB::table('order_lines')->where('id', $line)->value('state'));
+            }
+        }
+        $this->operations->work($line, 'complete', ['override' => true, 'reason' => 'Approved customer exception']);
+        $record = DB::table('order_lines')->find($line);
+        $this->assertNotNull($record->started_at);
+        $this->assertSame('completed', $record->state);
+        $this->assertDatabaseHas('audit_events', ['action' => 'work.gate_override', 'entity_id' => $line, 'reason' => 'Approved customer exception']);
+    }
+
+    public function test_service_payment_retries_reject_changed_payment_details(): void
+    {
+        $order = $this->issueAuditTestOrder('flexible');
+        [$first, $second] = DB::table('order_lines')->where('order_id', $order)->orderBy('sequence')->pluck('id')->all();
+        $payment = ['amount' => 500, 'method_id' => 1, 'external_reference' => 'BANK-001', 'allocations' => [$first => '500'], 'request_key' => (string) Str::uuid()];
+        $receipt = $this->operations->payment($order, $payment);
+        $this->assertSame($receipt, $this->operations->payment($order, $payment));
+        foreach ([['external_reference' => 'BANK-002'], ['allocations' => [$second => 500]], ['correction_id' => 1]] as $changes) {
+            try {
+                $this->operations->payment($order, array_replace($payment, $changes));
+                $this->fail('Changed payment details were accepted as a retry.');
+            } catch (ValidationException $exception) {
+                $this->assertSame(__('Request key already belongs to a different payment.'), $exception->getMessage());
+            }
+        }
+        $this->assertDatabaseCount('payments', 1);
+    }
+
+    public function test_timestamp_display_queries_the_timezone_once_per_request(): void
+    {
+        DB::enableQueryLog();
+        DB::flushQueryLog();
+        $this->assertStringContainsString('+02:00', LocalTime::display('2026-01-03 08:00:00'));
+        $this->assertStringContainsString('+02:00', LocalTime::display('2026-01-03 16:00:00'));
+        $this->assertCount(1, DB::getQueryLog());
+        DB::disableQueryLog();
+    }
+
+    private function issueAuditTestOrder(string $policy): int
+    {
+        $service = $this->operations->service(['code' => 'PRINT', 'name' => 'Print', 'price' => 1000, 'policy' => $policy, 'active' => 1]);
+        $customer = $this->operations->customer(['name' => 'Customer', 'contact' => '010']);
+        $order = $this->operations->draft(['customer_id' => $customer, 'lines' => [['service_id' => $service], ['service_id' => $service]]]);
+        $this->operations->issue($order, ['policy' => $policy]);
+
+        return $order;
     }
 
     public function test_arabic_money_conversion_is_exact(): void

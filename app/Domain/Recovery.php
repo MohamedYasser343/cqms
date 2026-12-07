@@ -2,6 +2,7 @@
 
 namespace App\Domain;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use SQLite3;
@@ -97,7 +98,13 @@ final class Recovery
             throw new RuntimeException('Restore targets must be outside the public directory.');
         }
         $checksum = hash_file('sha256', $snapshot);
-        $known = DB::table('backup_runs')->where('status', 'success')->get()->first(fn (object $run): bool => realpath($run->path ?? '') === realpath($snapshot));
+        try {
+            $runs = DB::table('backup_runs')->where('status', 'success');
+            $known = $runs->get()->first(fn (object $run): bool => realpath($run->path ?? '') === realpath($snapshot));
+        } catch (QueryException) {
+            $runs = null;
+            $known = null;
+        }
         $expected = $known?->checksum;
         if (is_file($snapshot.'.json')) {
             $manifest = json_decode(file_get_contents($snapshot.'.json'), true, 512, JSON_THROW_ON_ERROR);
@@ -140,7 +147,11 @@ final class Recovery
             unlink($target);
             throw $exception;
         }
-        DB::table('backup_runs')->where('checksum', $checksum)->where('status', 'success')->update(['verified_at' => Operations::now()]);
+        try {
+            $runs?->where('checksum', $checksum)->update(['verified_at' => Operations::now()]);
+        } catch (QueryException $exception) {
+            report($exception);
+        }
     }
 
     private static function validateSnapshot(string $path): void

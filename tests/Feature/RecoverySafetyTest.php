@@ -34,6 +34,20 @@ class RecoverySafetyTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_restore_command_works_without_the_live_database(): void
+    {
+        $snapshot = Recovery::backup($this->directory);
+        DB::purge();
+        config(['database.connections.sqlite.database' => $this->directory.'/missing.sqlite']);
+        $target = $this->directory.'/restored.sqlite';
+
+        $this->artisan('cqms:restore', ['snapshot' => $snapshot, 'target' => $target])
+            ->expectsOutput('Verified isolated restore: '.$target)
+            ->assertSuccessful();
+        $this->assertSame(hash_file('sha256', $snapshot), hash_file('sha256', $target));
+        $this->assertFileDoesNotExist($this->directory.'/missing.sqlite');
+    }
+
     public function test_restore_rejects_a_modified_known_snapshot_without_marking_it_verified(): void
     {
         $snapshot = Recovery::backup($this->directory);

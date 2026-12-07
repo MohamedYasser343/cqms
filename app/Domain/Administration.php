@@ -16,10 +16,15 @@ final class Administration
         validator($data, ['organization' => 'required|string|max:120', 'currency' => 'required|regex:/^[A-Z]{3}$/', 'precision' => 'required|integer|min:0|max:3', 'timezone' => 'required|timezone', 'receipt_width' => 'required|integer|min:58|max:100'])->validate();
 
         return WriteTransaction::run(function () use ($data) {
-            if (DB::table('payments')->exists() || DB::table('orders')->whereNotNull('issued_at')->exists() || DB::table('stock_items')->exists()) {
+            if (DB::table('payments')->exists()
+                || DB::table('orders')->whereNotNull('issued_at')->exists()
+                || DB::table('stock_items')->exists()
+                || DB::table('services')->exists()
+                || DB::table('order_lines')->exists()
+                || DB::table('cash_sessions')->exists()) {
                 foreach (['currency', 'precision'] as $key) {
                     if ((string) $data[$key] !== DB::table('settings')->where('key', $key)->value('value')) {
-                        throw ValidationException::withMessages(['currency' => __(DB::table('stock_items')->exists() ? 'Currency and precision are locked after stock pricing or an issued order.' : 'Currency and precision are locked after the first order is issued.')]);
+                        throw ValidationException::withMessages(['currency' => __('Currency and precision are locked once prices, orders, or cash sessions have been recorded.')]);
                     }
                 }
             }foreach (['organization', 'currency', 'precision', 'timezone', 'receipt_width'] as $key) {
@@ -38,7 +43,7 @@ final class Administration
 
         return WriteTransaction::run(function () use ($data, $id, $admin) {
             $existing = $id ? User::findOrFail($id) : null;
-            if (! $admin && ($existing?->canDo('admin') || in_array('admin', $data['roles']) || in_array('manager', $data['roles']))) {
+            if (! $admin && array_intersect(['admin', 'manager'], array_merge($existing?->roles ?? [], $data['roles']))) {
                 abort(403);
             }if (DB::table('users')->where('email', $data['email'])->when($id, fn ($q) => $q->where('id', '!=', $id))->exists()) {
                 throw ValidationException::withMessages(['email' => __('Email already belongs to an account.')]);

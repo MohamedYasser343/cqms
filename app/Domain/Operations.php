@@ -319,7 +319,12 @@ final class Operations
                 }
                 $row = ['state' => 'in_progress', 'started_at' => self::now()];
             } else {
-                $this->check($line->state === 'in_progress' || ($manager && $line->state === 'pending'), 'Start work before completing it.');
+                if ($manager && $line->state === 'pending') {
+                    $this->work($lineId, 'start', $data);
+                    $line = $this->record('order_lines', $lineId);
+                } else {
+                    $this->check($line->state === 'in_progress', 'Start work before completing it.');
+                }
                 $row = ['state' => 'completed', 'completed_at' => self::now(), 'completed_by' => $this->actor->id];
             }
             DB::table('order_lines')->where('id', $lineId)->update($row);
@@ -336,10 +341,23 @@ final class Operations
         $key = $data['request_key'] ?? '';
         $this->check(is_string($key) && strlen($key) >= 16 && strlen($key) <= 120, 'A unique request key is required.');
 
-        return WriteTransaction::run(function () use ($orderId, $data, $amount, $key) {
+        $correctionId = ! empty($data['correction_id']) ? (int) $data['correction_id'] : null;
+
+        return WriteTransaction::run(function () use ($orderId, $data, $amount, $key, $correctionId) {
             $existing = DB::table('payments')->where('request_key', $key)->first();
             if ($existing) {
-                $this->check($existing->order_id === $orderId && $existing->actor_id === $this->actor->id && $existing->amount === $amount && $existing->method_id === (int) $data['method_id'], 'Request key already belongs to a different payment.');
+                $this->check($existing->order_id === $orderId && $existing->actor_id === $this->actor->id && $existing->amount === $amount && $existing->method_id === (int) ($data['method_id'] ?? 0)
+                    && $existing->external_reference === ($data['external_reference'] ?? null)
+                    && $existing->correction_id === $correctionId
+                    && ($existing->tendered === null || ($existing->tendered === $this->amount($data['tendered'] ?? $amount)
+                        && (! isset($data['change']) || $existing->change === (int) $data['change']))),
+                    'Request key already belongs to a different payment.');
+                if (isset($data['allocations'])) {
+                    $this->check(is_array($data['allocations']), 'Payment allocations are required.');
+                    $submitted = array_map(fn (mixed $part): int => $this->amount($part), $data['allocations']);
+                    $recorded = DB::table('payment_allocations')->where('payment_id', $existing->id)->pluck('amount', 'line_id')->all();
+                    $this->check($submitted == $recorded, 'Request key already belongs to a different payment.');
+                }
 
                 return $existing->id;
             }
@@ -385,7 +403,6 @@ final class Operations
                 $sum += $part;
             }
             $this->check($sum === $amount, 'Allocation sum must equal the receipt amount.');
-            $correctionId = ! empty($data['correction_id']) ? (int) $data['correction_id'] : null;
             if ($correctionId) {
                 $correction = $this->record('financial_corrections', $correctionId);
                 $this->check($correction->order_id === $orderId && $correction->status === 'returned', 'Select a returned correction belonging to this order.');
@@ -623,6 +640,7 @@ final class Operations
 
         return WriteTransaction::run(function () use ($sessionId, $data) {
             $key = $data['request_key'] ?? '';
+            $this->check(is_string($key) && strlen($key) >= 16, 'A request key is required.');
             $existing = DB::table('cash_movements')->where('request_key', $key)->first();
             if ($existing) {
                 $this->check($existing->actor_id === $this->actor->id && $existing->session_id === $sessionId && $existing->amount === $this->amount($data['amount'] ?? null) && $existing->kind === ($data['kind'] ?? ''), 'Request key already used.');
@@ -640,14 +658,8 @@ final class Operations
             $direction = $kind === 'paid_in' ? 1 : -1;
             if ($direction < 0) {
                 $this->check(Ledger::expected($sessionId) >= $amount, 'Cash out exceeds available funds.');
-            }$key = $data['request_key'] ?? '';
-            $this->check(strlen($key) >= 16, 'A request key is required.');
-            $existing = DB::table('cash_movements')->where('request_key', $key)->first();
-            if ($existing) {
-                $this->check($existing->session_id === $sessionId && $existing->amount === $amount && $existing->kind === $kind, 'Request key already used.');
-
-                return $existing->id;
-            }$id = $this->movementRow($sessionId, $kind, $direction, $amount, ['category' => $data['category'], 'reason' => $reason, 'request_key' => $key]);
+            }
+            $id = $this->movementRow($sessionId, $kind, $direction, $amount, ['category' => $data['category'], 'reason' => $reason, 'request_key' => $key]);
             $this->audit('cash.movement', 'cash_movements', $id, $reason);
 
             return $id;

@@ -54,6 +54,14 @@ final class LocalTime
 
     public static function display(?string $utc): string
     {
-        return $utc ? CarbonImmutable::parse($utc, 'UTC')->setTimezone(self::zone())->locale(app()->getLocale())->translatedFormat('d M Y H:i P') : '—';
+        if (! $utc) {
+            return '—';
+        }
+        $attributes = request()->attributes;
+        if (! $attributes->has('cqms.display-timezone')) {
+            $attributes->set('cqms.display-timezone', self::zone());
+        }
+
+        return CarbonImmutable::parse($utc, 'UTC')->setTimezone($attributes->get('cqms.display-timezone'))->locale(app()->getLocale())->translatedFormat('d M Y H:i P');
     }
 }
