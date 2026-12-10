@@ -1,4 +1,4 @@
-<section class="cq-audit" aria-labelledby="cq-audit-intro">
+<section class="cq-audit cq-page-audit" aria-labelledby="cq-audit-intro">
 <div class="cq-card cq-audit-filters">
 <h2 id="cq-audit-intro">{{ __('See what happened, without the technical details.') }}</h2>
 <p>{{ __('Who made the change, when it happened and what changed. Newest activity comes first.') }}</p>

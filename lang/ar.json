@@ -1485,5 +1485,6 @@
     "Attendance corrected": "تعديل الحضور والانصراف",
     "Custom service created": "إضافة خدمة جديدة بسعر مخصص",
     "Record your arrival from your profile menu. Record departure when you leave.": "سجّل حضورك من قائمة البروفايل، وسجّل انصرافك لما تمشي.",
-    "Record your arrival from Today. Record departure when you leave.": "سجّل حضورك من الصفحة الرئيسية، وسجّل انصرافك لما تمشي."
+    "Record your arrival from Today. Record departure when you leave.": "سجّل حضورك من الصفحة الرئيسية، وسجّل انصرافك لما تمشي.",
+    ":count services": ":count خدمة"
 }

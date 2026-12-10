@@ -1,3 +1,4 @@
+<div class="cq-page-reports">
 @if(!empty($report_error))
 <div class="cq-errors" role="alert"><h3>{{ __('Reports are temporarily unavailable.') }}</h3><p>{{ __('No figures are shown because the records could not be loaded. Retry after the connection is restored.') }}</p><a class="cq-button" href="{{ request()->getRequestUri() }}">{{ __('Retry') }}</a></div>
 @else
@@ -22,3 +23,4 @@
 <div class="cq-card" id="collections-records"><h3>{{ __('Receipt and refund records') }}</h3><p class="cq-meta">{{ __('Posting dates') }} · {{ $filters['from'] }} → {{ $filters['to'] }} · {{ __('Records') }}: {{ $recordRows->total() }}</p><table class="cq-table"><thead><tr><th>{{ __('Reference') }}</th><th>{{ __('Purpose') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Posted') }}</th></tr></thead><tbody>@forelse($recordRows as $record)<tr><td><a class="cq-link" href="{{ url('/print/'.$record->kind.'/'.$record->id) }}">{{ $record->reference }}</a></td><td>{{ __($record->kind) }}</td><td>{{ $money($record->amount) }}</td><td>{{ $time($record->posted_at) }}</td></tr>@empty<tr><td colspan="4">{{ __('No records in this period.') }}</td></tr>@endforelse</tbody></table>{{ $recordRows->links() }}</div>
 
 @endif
+</div>
