@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-<div class="cq-shell">
+<div class="cq-shell cq-page-commerce cq-page-purchasing">
 @include('filament.pages.commerce-header')
 
 @if($user->canDo('purchasing')&&!$selected)

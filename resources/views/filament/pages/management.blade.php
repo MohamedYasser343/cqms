@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-<div class="cq-shell"><div class="cq-management-grid">
+<div class="cq-shell cq-page-management"><div class="cq-management-grid">
 @if($pendingReviews>0)
 <a class="cq-task-action" href="{{ \App\Filament\Pages\Approvals::getUrl() }}" data-pending-reviews="{{ $pendingReviews }}"><span class="cq-task-icon" aria-hidden="true">@svg('heroicon-o-check-circle', 'fi-icon')</span><span class="cq-task-copy"><strong>{{ __('Requests needing review') }} · {{ $pendingReviews }}</strong><span>{{ __('Review requests and choose the next action.') }}</span></span></a>
 @endif

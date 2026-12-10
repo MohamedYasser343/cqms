@@ -39,7 +39,7 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE, fn () => view('components.counter-actions', ['menu' => true]))
             ->renderHook(PanelsRenderHook::TOPBAR_END, fn () => view('components.language-switch'))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, fn () => view('components.login-banner'), [Login::class])
-            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('<link rel="stylesheet" href="'.asset('cqms.css').'?v='.filemtime(public_path('cqms.css')).'"><link rel="stylesheet" href="'.asset('cqms-brand.css').'?v='.filemtime(public_path('cqms-brand.css')).'"><link rel="stylesheet" href="'.asset('cqms-print.css').'?v='.filemtime(public_path('cqms-print.css')).'" media="print"><script src="'.asset('cqms.js').'?v='.filemtime(public_path('cqms.js')).'" defer></script>'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('<link rel="stylesheet" href="'.asset('cqms.css').'?v='.filemtime(public_path('cqms.css')).'"><link rel="stylesheet" href="'.asset('cqms-brand.css').'?v='.filemtime(public_path('cqms-brand.css')).'"><link rel="stylesheet" href="'.asset('cqms-pages.css').'?v='.filemtime(public_path('cqms-pages.css')).'"><link rel="stylesheet" href="'.asset('cqms-print.css').'?v='.filemtime(public_path('cqms-print.css')).'" media="print"><script src="'.asset('cqms.js').'?v='.filemtime(public_path('cqms.js')).'" defer></script>'))
             ->homeUrl('/admin/dashboard')
             ->sidebarWidth('15.5rem')
             ->defaultThemeMode(ThemeMode::Light)

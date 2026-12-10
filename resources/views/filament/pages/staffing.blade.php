@@ -1,3 +1,4 @@
+<div class="cq-page-staffing">
 <p class="cq-page-note">{{ $manager?__('Choose an employee and shift times, then save. Employees see their shifts immediately.'):__('Your shifts for the week.') }}</p>
 @include('filament.pages.calendar')
 @if($manager)
@@ -36,3 +37,4 @@
 @endforeach
 </div>
 @endif
+</div>

@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <div class="cq-shell">
+    <div class="cq-shell cq-page-customers">
         @if(session('success'))
             <div class="cq-notice" role="status">{{ session('success') }}</div>
         @endif

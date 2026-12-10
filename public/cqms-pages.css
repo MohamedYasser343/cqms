@@ -1,0 +1,200 @@
+/* Page-level layout and polish for CQMS workspace pages. Tokens come from cqms-brand.css; base components from cqms.css. */
+
+/* Shared: Laravel paginator chevrons render unsized without Tailwind. */
+.fi-main nav[role="navigation"] svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+/* ---------- Front desk: orders, catalog, my work ---------- */
+.cq-page-catalog,.cq-page-work{display:grid;gap:20px}
+.cq-page-catalog .cq-hero,.cq-page-work .cq-hero{margin:0}
+.cq-catalog-list .cq-section-heading{margin-block-end:12px}
+.cq-catalog-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cq-catalog-row>strong{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.cq-catalog-price{font-variant-numeric:tabular-nums;color:var(--cq-purple);font-weight:700}
+.cq-catalog-list .cq-detail{margin-block-end:10px}
+.cq-catalog-list .cq-detail[open]{border-color:var(--cq-purple)}
+.cq-work-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.cq-work-tabs .cq-link{padding:8px 14px;border:1px solid var(--cq-line);border-radius:999px;background:var(--cq-surface);text-decoration:none}
+.cq-work-tabs .cq-link[aria-current=page]{background:var(--cq-purple-soft);border-color:var(--cq-purple);font-weight:700}
+.cq-work-list{display:grid;gap:14px}
+.cq-work-line{display:grid;gap:10px;margin:0}
+.cq-work-line .cq-section-heading{flex-wrap:wrap;gap:8px}
+.cq-work-line h3{margin:0;overflow-wrap:anywhere}
+.cq-work-line .cq-meta{margin:0}
+.cq-work-list .cq-empty{padding:28px 16px;text-align:center}
+
+/* A2: catalog badge + count */
+.cq-count-pill{flex:none;max-width:none;display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;background:var(--cq-purple-soft);color:var(--cq-purple);font-size:12px;font-weight:700;white-space:nowrap}
+.cq-catalog-list .cq-badge-active{background:var(--cq-success-soft);color:var(--cq-success)}
+.cq-catalog-list .cq-badge-retired{background:transparent;color:var(--cq-muted);border:1px dashed var(--cq-line)}
+.cq-catalog-list .cq-badge-retired+*,.cq-catalog-list summary:has(.cq-badge-retired) .cq-catalog-price{color:var(--cq-muted)}
+.cq-catalog-list summary:has(.cq-badge-retired)>strong{color:var(--cq-muted)}
+
+/* A2: orders page */
+.cq-page-orders{display:grid;gap:20px;min-width:0}
+.cq-page-orders .cq-entry-header{padding-block-end:2px}
+.cq-page-orders .cq-entry-header .cq-link{text-decoration:none}
+.cq-page-orders .cq-history-link{gap:8px;display:inline-flex;align-items:center}
+.cq-page-orders .cq-history-link .fi-icon{width:18px;height:18px}
+.cq-page-orders .cq-selection,.cq-page-orders .cq-picker{border-color:var(--cq-line);box-shadow:var(--cq-shadow)}
+.cq-page-orders .cq-picker-heading h2,.cq-page-orders .cq-checkout h2{color:var(--cq-navy)}
+.dark .cq-page-orders .cq-picker-heading h2,.dark .cq-page-orders .cq-checkout h2{color:var(--cq-ink)}
+.cq-page-orders .cq-count{background:var(--cq-purple-soft);color:var(--cq-purple);border-radius:999px;min-width:32px}
+.cq-page-orders .cq-selection-empty{background:var(--cq-soft);border-color:var(--cq-line);color:var(--cq-muted)}
+.cq-page-orders .cq-completion-choice{border-top:0;background:var(--cq-soft);border-radius:12px;padding:14px;margin-top:16px}
+.cq-page-orders .cq-completion-choice input{accent-color:var(--cq-purple)}
+.cq-page-orders .cq-add-line,.cq-page-orders [data-add-stock-line]{color:var(--cq-purple)}
+.cq-page-orders .cq-checkout{border-color:var(--cq-line);border-block-start:4px solid var(--cq-purple);box-shadow:var(--cq-shadow)}
+.cq-page-orders .cq-checkout-total{background:var(--cq-navy);color:#fff;border:0;border-radius:12px;padding:16px 18px}
+.cq-page-orders .cq-checkout-total>span{color:#c9d3ee;font-size:13px}
+.cq-page-orders .cq-checkout-total strong{color:#fff;font-size:26px}
+.cq-page-orders .cq-checkout .cq-advanced>summary{color:var(--cq-purple)}
+.cq-page-orders .cq-save-zone>p{color:var(--cq-muted)}
+.cq-page-orders .cq-order-history>summary{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--cq-navy);padding-block:4px}
+.dark .cq-page-orders .cq-order-history>summary{color:var(--cq-ink)}
+.cq-page-orders .cq-order-history[open]>summary{margin-block-end:14px}
+.cq-page-orders .cq-order-history .cq-page-filter{align-items:end;margin-block-end:8px}
+.cq-order-table-wrap{border:1px solid var(--cq-line);border-radius:12px;overflow-x:auto;max-width:100%}
+.cq-order-table-wrap .cq-table{margin-top:0;min-width:760px}
+.cq-order-table-wrap .cq-table thead th{background:var(--cq-soft);text-align:start}
+.cq-order-table-wrap .cq-table td{vertical-align:top}
+.cq-order-table-wrap .cq-table td .cq-meta{margin-top:2px}
+/* order detail */
+.cq-page-orders .cq-order-outcome{border-radius:var(--cq-radius)}
+.cq-page-orders .cq-outcome-metrics{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cq-page-orders .cq-metric.cq-balance-due{border-color:var(--cq-gold)}
+.cq-page-orders .cq-metric.cq-balance-due strong{color:#8a5a00}
+.cq-page-orders .cq-metric.cq-balance-settled strong{color:var(--cq-success)}
+.cq-page-orders .cq-task-row strong{overflow-wrap:anywhere}
+.cq-page-orders .cq-discount-saved{color:var(--cq-muted);margin:0}
+@media(max-width:640px){
+ .cq-page-orders .cq-entry-header{flex-wrap:wrap}
+ .cq-page-orders .cq-checkout-total strong{font-size:24px}
+ .cq-page-orders .cq-order-history .cq-page-filter{display:grid}
+}
+.cq-catalog-list .cq-section-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* ---------- Money and control: cash, approvals, audit, administration ---------- */
+/* ---- administration ---- */
+.cq-page-admin .cq-task-actions{margin:4px 0 24px}
+.cq-page-admin .cq-admin-section{display:grid;gap:14px}
+.cq-page-admin .cq-admin-section>h3{font-size:18px;font-weight:700;color:var(--cq-ink)}
+.cq-page-admin .cq-admin-section>h3+p{color:var(--cq-muted);font-size:13px;line-height:1.9;max-width:70ch;margin-top:-6px}
+.cq-page-admin .cq-detail{margin:0;background:var(--cq-surface);border:1px solid var(--cq-line);border-radius:12px}
+.cq-page-admin .cq-detail>summary{padding:12px 16px;min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cq-page-admin .cq-detail[open]{background:var(--cq-soft)}
+.cq-page-admin .cq-detail[open]>summary{border-bottom:1px solid var(--cq-line);margin-bottom:12px}
+.cq-page-admin .cq-detail>form{padding:0 16px 16px}
+.cq-page-admin .cq-line-form{display:flex;flex-wrap:wrap;gap:8px 12px;padding:12px;border:1px solid var(--cq-line);border-radius:12px}
+.cq-page-admin .cq-line-form label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:var(--cq-surface);border:1px solid var(--cq-line);border-radius:999px;cursor:pointer;font-size:13px}
+.cq-page-admin .cq-line-form label:has(input:checked){background:var(--cq-purple-soft);border-color:var(--cq-purple);color:var(--cq-purple);font-weight:700}
+.cq-page-admin .cq-line-form label:focus-within{outline:3px solid var(--cq-purple);outline-offset:2px}
+.cq-page-admin .cq-line-form input[type=checkbox]{width:18px;height:18px;accent-color:var(--cq-purple)}
+.cq-page-admin .cq-table-wrap{overflow-x:auto}
+.cq-page-admin code{direction:ltr;unicode-bidi:isolate;display:inline-block;padding:2px 8px;background:var(--cq-soft);border:1px solid var(--cq-line);border-radius:6px;font-size:12px}
+
+/* ---- approvals ---- */
+.cq-page-approvals{display:grid;gap:18px}
+.cq-page-approvals .cq-card{display:grid;gap:14px}
+.cq-page-approvals .cq-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cq-page-approvals .cq-approval-item{display:grid;gap:10px;padding:18px;background:var(--cq-surface);border:1px solid var(--cq-line);border-radius:12px;margin:0}
+.cq-page-approvals .cq-approval-item>p{margin:0;color:var(--cq-muted);line-height:1.9}
+.cq-page-approvals .cq-approval-item>strong{font-size:16px;color:var(--cq-ink)}
+.cq-page-approvals .cq-approval-item form{padding:12px;background:var(--cq-soft);border:1px solid var(--cq-line);border-radius:10px}
+@media(min-width:1000px){.cq-page-approvals .cq-approval-item{grid-template-columns:1fr 1fr;align-items:start}.cq-page-approvals .cq-approval-item>strong,.cq-page-approvals .cq-approval-item>p{grid-column:1/-1}}
+.cq-page-approvals .cq-empty{padding:40px 24px;text-align:center}
+
+/* ---- cash ---- */
+.cq-page-cash{display:grid;gap:18px}
+.cq-page-cash>.cq-card{margin:0}
+.cq-page-cash .cq-cash-current{border-top:4px solid var(--cq-success)}
+.cq-page-cash .cq-cash-expected{background:var(--cq-purple-soft);border-color:transparent}
+.cq-page-cash .cq-cash-expected>strong{color:var(--cq-navy);font-variant-numeric:tabular-nums}
+.cq-page-cash>details.cq-card>summary{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.cq-page-cash .cq-table-wrap{overflow-x:auto}
+.cq-page-cash .cq-cash-opening{display:grid;gap:12px;max-width:640px}
+
+/* ---- audit ---- */
+.cq-page-audit .cq-audit-filters{border-top:4px solid var(--cq-purple)}
+.cq-page-audit .cq-audit-count{margin:14px 2px;color:var(--cq-muted);font-size:13px;font-weight:700}
+.cq-page-audit .cq-audit-event{border-inline-start:4px solid var(--cq-purple-soft)}
+.cq-page-audit .cq-audit-time{color:var(--cq-muted);font-size:12px;white-space:nowrap}
+.cq-page-audit .cq-audit-assignment{background:var(--cq-soft);border:1px solid var(--cq-line);border-radius:10px;padding:12px}
+@media(max-width:600px){.cq-page-audit .cq-audit-time{white-space:normal}}
+
+/* ---------- People: customers, attendance, schedule, management ---------- */
+/* Attendance: status card leads, history below */
+.cq-page-attendance { display: grid; gap: 18px; }
+.cq-page-attendance .cq-card { margin: 0; }
+.cq-page-attendance .cq-attendance-status { display: grid; gap: 10px; justify-items: start; border-inline-start: 4px solid var(--cq-purple); }
+.cq-page-attendance .cq-attendance-status h2, .cq-page-attendance .cq-attendance-status p { margin: 0; }
+.cq-page-attendance .cq-attendance-since { color: var(--cq-success); font-weight: 700; }
+.cq-page-attendance .cq-detail summary { overflow-wrap: anywhere; }
+
+/* Schedule */
+.cq-page-staffing { display: grid; gap: 16px; min-width: 0; }
+.cq-page-staffing > .cq-card, .cq-page-staffing > .cq-page-note { margin: 0; }
+.cq-page-staffing .cq-page-note { color: var(--cq-muted); line-height: 1.8; }
+.cq-page-staffing .cq-week-nav { align-items: center; }
+.cq-page-staffing .cq-detail summary { overflow-wrap: anywhere; }
+
+/* Management */
+.cq-page-management .cq-management-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.cq-page-management .cq-task-action[data-pending-reviews] { grid-column: 1 / -1; border-color: var(--cq-gold); }
+
+/* Customers */
+.cq-page-customers .cq-record-table td:first-child .cq-link { font-weight: 700; }
+
+/* Pagination arrows render unsized on these pages */
+
+/* ---------- Commerce: inventory, purchasing, product sales, reports ---------- */
+@media screen {
+/* Commerce pages: inventory, purchasing, product sales */
+.cq-page-commerce { gap: 18px; }
+.cq-page-commerce > .cq-entry-header { align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+.cq-page-commerce > details.cq-card > summary { min-block-size: 52px; padding-inline: 18px; padding-block: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.cq-page-commerce > details.cq-card[open] > summary { border-block-end: 1px solid var(--cq-line); margin-block-end: 14px; }
+.cq-page-commerce > details.cq-card > :not(summary) { margin-inline: 18px; }
+.cq-page-commerce > details.cq-card[open] { padding-block-end: 18px; }
+.cq-page-commerce .cq-section-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Inventory directory */
+.cq-page-inventory .cq-stock-profile { display: grid; gap: 16px; }
+.cq-page-inventory .cq-record-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.cq-page-inventory .cq-record-table tbody tr:hover { background: var(--cq-purple-soft); }
+.cq-page-inventory .cq-record-table td small { display: block; color: var(--cq-muted); font-size: 12px; margin-block-start: 2px; }
+.cq-page-inventory .cq-record-table td:nth-child(3) strong { font-variant-numeric: tabular-nums; }
+.cq-page-inventory .cq-record-table td:nth-child(4) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cq-page-inventory .cq-record-filter { align-items: end; }
+.cq-page-inventory .cq-stock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cq-page-inventory #stock-item-controls { display: grid; gap: 10px; }
+.cq-page-inventory #stock-item-controls > h2 { margin: 0 0 4px; font-size: 18px; }
+
+/* Purchasing / sales detail */
+.cq-page-commerce .cq-picker-heading { flex-wrap: wrap; gap: 8px 16px; }
+
+/* Reports */
+.cq-page-reports { display: grid; gap: 18px; min-inline-size: 0; }
+.cq-page-reports > * { min-inline-size: 0; margin-block: 0; }
+.cq-page-reports .cq-card > h3,
+.cq-page-reports .cq-chart-card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.5; }
+.cq-page-reports .cq-card > p,
+.cq-page-reports .cq-meta { color: var(--cq-muted); max-inline-size: 72ch; line-height: 1.8; }
+.cq-page-reports .cq-card > strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.cq-page-reports .cq-page-filter { align-items: end; gap: 12px; }
+.cq-page-reports .cq-grid { margin: 0; }
+.cq-page-reports .cq-metric strong,
+.cq-page-reports .cq-table td { font-variant-numeric: tabular-nums; }
+.cq-page-reports .cq-card > table.cq-table,
+.cq-page-reports .cq-chart-data > table.cq-table { display: block; max-inline-size: 100%; overflow-x: auto; }
+.cq-page-reports .cq-card > table.cq-table thead th { white-space: nowrap; }
+.cq-page-reports .cq-chart-row { padding-block: 10px; border-block-end: 1px solid var(--cq-line); }
+.cq-page-reports .cq-chart-row:last-child { border-block-end: 0; }
+.cq-page-reports .cq-line-chart { max-inline-size: 100%; block-size: auto; direction: ltr; }
+.cq-page-reports .cq-chart-data > summary { min-block-size: 44px; display: flex; align-items: center; }
+.cq-page-reports .cq-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+}
+@media screen and (max-width: 640px) {
+.cq-page-commerce > details.cq-card > :not(summary) { margin-inline: 12px; }
+.cq-page-reports .cq-page-filter > * { inline-size: 100%; }
+.cq-page-reports .cq-page-filter .cq-button { justify-content: center; }
+}

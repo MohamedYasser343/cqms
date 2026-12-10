@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <div class="cq-shell">
+    <div class="cq-shell cq-page-commerce cq-page-inventory">
         @include('filament.pages.commerce-header', ['showNavigation' => !$user->canDo('inventory') || $itemDetails->isEmpty()])
         @php $itemTypes = ['retail' => 'Retail product', 'material' => 'Service material', 'both' => 'Product and material']; @endphp
 

@@ -1,3 +1,4 @@
+<div class="cq-page-cash">
 @if(session('closed_cash_session'))
 <div class="cq-actions"><a class="cq-button" data-closed-cash-print href="{{ url('/print/session/'.session('closed_cash_session')) }}">{{ __('Print reconciliation') }}</a><a class="cq-link" href="{{ \App\Filament\Pages\Overview::getUrl() }}">{{ __('Back to today') }}</a></div>
 @endif
@@ -52,3 +53,4 @@
     @empty<p class="cq-empty">{{ __('No past handovers yet.') }}</p>@endforelse
     {{ $closed_cash_sessions->links() }}
 </details>
+</div>
