@@ -29,6 +29,11 @@ final class Money
         return (string) intdiv($minor, $scale).($precision ? '.'.str_pad((string) ($minor % $scale), $precision, '0', STR_PAD_LEFT) : '');
     }
 
+    public static function overpaymentMessage(int $maximum, int $precision, string $currency): string
+    {
+        return __('Payment exceeds the current balance due. Maximum: :limit.', ['limit' => self::decimal($maximum, $precision).' '.$currency]);
+    }
+
     public static function decode(array $data, int $precision): array
     {
         $result = [];
