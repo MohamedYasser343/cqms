@@ -122,7 +122,7 @@ Locust 2.48.0 ran three 12-second trials per level after a separate warm-up. The
 | 5 | 70 ms | 72 ms | 20.27 | 727 | 0.00% |
 | 10 | 92 ms | 93 ms | 40.52 | 1,434 | 0.00% |
 
-All repeats met the pre-established limits of p95 ≤ 2,000 ms and errors below 1%. The chart is in the presentation. This benchmark does not cover write contention, assets, browser rendering, or production response time. The existing AT-45 benchmark is a different workload with its own limits.
+All repeats met the pre-established limits of p95 ≤ 2,000 ms and errors below 1%. The chart is in the presentation. This benchmark does not cover write contention, assets, browser rendering, or production response time. The existing AT-45 benchmark is a different workload with its own limits. On hosted CI it reached 3.289 s, while the 2-second target was advisory. The full hosted Playwright suite still completed with 97 passing cases under that configuration.
 
 ## Completion and retrospective
 
