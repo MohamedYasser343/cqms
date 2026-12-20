@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 final class OverpaymentFeedbackTest extends TestCase
@@ -49,6 +50,36 @@ final class OverpaymentFeedbackTest extends TestCase
         $message = 'الدفعة أكبر من المبلغ المستحق دلوقتي. الحد الأقصى: 10.00 EGP.';
         $this->assertFeedback('/actions/payment/'.$order, $this->payment(), $message);
         $this->assertFeedback('/actions/service-order', $this->checkout('2'), $message);
+    }
+
+    #[DataProvider('paymentBoundaries')]
+    public function test_payment_amount_boundary(int $amount, bool $accepted): void
+    {
+        $order = $this->postJson('/actions/service-order', $this->checkout('0'))->assertOk()->json('id');
+        $response = $this->postJson('/actions/payment/'.$order, array_replace($this->payment(), ['amount' => $amount]));
+
+        $response->assertStatus($accepted ? 200 : 422);
+        $this->assertDatabaseCount('payments', $accepted ? 1 : 0);
+    }
+
+    public static function paymentBoundaries(): array
+    {
+        return [[0, false], [1, true], [2, true], [999, true], [1000, true], [1001, false]];
+    }
+
+    #[DataProvider('openingFloatBoundaries')]
+    public function test_opening_float_boundary(int $amount, bool $accepted): void
+    {
+        $drawer = DB::table('drawers')->insertGetId(['code' => 'COURSE', 'name' => 'Course drawer', 'active' => 1]);
+        $response = $this->postJson('/actions/open-session', ['drawer_id' => $drawer, 'opening_float' => $amount]);
+
+        $response->assertStatus($accepted ? 200 : 422);
+        $this->assertDatabaseCount('cash_sessions', $accepted ? 1 : 0);
+    }
+
+    public static function openingFloatBoundaries(): array
+    {
+        return [[-1, false], [0, true], [1, true], [99999999999, true], [100000000000, true], [100000000001, false]];
     }
 
     private function checkout(string $collection): array
