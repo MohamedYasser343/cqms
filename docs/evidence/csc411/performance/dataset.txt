@@ -1,0 +1,2 @@
+Created 10000 orders, 30000 lines, 20000 payments with reconciled allocations.
+Synthetic complete-scope additions: 1000 stock items, 5000 purchases/receipts, 5000 product sales, 5000 service consumptions, 10000 settlements, 15000 stock movements.

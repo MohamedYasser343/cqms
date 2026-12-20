@@ -1,0 +1,5 @@
+Running 3 tests using 1 worker
+  ✓  1 tests/e2e/coursework-bdd.spec.js:20:1 › ATDD-01: an issued service displays its collection limit (4.8s)
+  ✓  2 tests/e2e/coursework-bdd.spec.js:33:1 › ATDD-02: partial checkout displays the limit and rolls back (4.2s)
+  ✓  3 tests/e2e/coursework-bdd.spec.js:50:1 › ATDD-03: the overpayment limit is available in Arabic (4.3s)
+  3 passed (18.6s)

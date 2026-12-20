@@ -1,0 +1,14 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.27 with Xdebug 3.5.3
+Configuration: /home/mohamed/Documents/Codex/CQMS-VV-2026-12-20/evidence/rubric-run/coverage-config.xml
+
+.............................                                     29 / 29 (100%)
+
+Time: 00:09.086, Memory: 79.00 MB
+
+OK (29 tests, 359 assertions)
+
+Generating code coverage report in HTML format ... done [00:00.035]
+
+Generating code coverage report in PHPUnit XML format ... done [00:00.009]

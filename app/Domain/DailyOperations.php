@@ -61,7 +61,10 @@ final class DailyOperations extends CommerceAction
             }
             if ($collect === '2') {
                 validator($checkout, ['amount' => 'required|integer|min:0|max:100000000000'])->validate();
-                $this->check((int) $checkout['amount'] <= $total, 'The payment exceeds the remaining balance.');
+                if ((int) $checkout['amount'] > $total) {
+                    $currency = $this->currency();
+                    $this->check(false, Money::overpaymentMessage($total, $currency['precision'], $currency['currency']));
+                }
             }
             if ($collect !== '0' && $total > 0) {
                 $this->prepareCashCheckout($checkout);

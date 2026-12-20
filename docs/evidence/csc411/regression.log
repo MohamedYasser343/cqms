@@ -1,0 +1,45 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.27
+Configuration: /home/mohamed/Documents/CQMS-CSC411/phpunit.xml
+
+...............................................................  63 / 167 ( 37%)
+............................................................... 126 / 167 ( 75%)
+.........................................                       167 / 167 (100%)
+
+Time: 00:14.389, Memory: 89.00 MB
+
+OK (167 tests, 4418 assertions)
+
+> test:e2e:headed
+> bash scripts/test-e2e.sh tests/e2e/coursework-bdd.spec.js tests/e2e/acceptance.spec.js tests/e2e/daily-workflow.spec.js
+
+
+Running 24 tests using 1 worker
+
+  ✓   1 tests/e2e/acceptance.spec.js:14:1 › AT-01 and AT-02 server authorization and own-record restrictions (6.5s)
+  ✓   2 tests/e2e/acceptance.spec.js:22:1 › AT-03 AT-04 dynamic service UI, duplicate rejection and issued snapshots (5.6s)
+  ✓   3 tests/e2e/acceptance.spec.js:31:1 › AT-05 AT-06 anonymous atomic checkout and price override authorization (6.1s)
+  ✓   4 tests/e2e/acceptance.spec.js:39:1 › AT-07 AT-08 AT-09 AT-10 before, after and rounded deposit gates (6.7s)
+  ✓   5 tests/e2e/acceptance.spec.js:46:1 › AT-11 AT-12 AT-14 atomic allocations, overpayment and request replay (4.4s)
+  ✓   6 tests/e2e/acceptance.spec.js:53:1 › AT-16 cash requires session while noncash remains independent (4.4s)
+  ✓   7 tests/e2e/acceptance.spec.js:57:1 › AT-19 AT-20 AT-21 AT-22 AT-23 real cancellation and refund with drawer funding (10.1s)
+  ✓   8 tests/e2e/coursework-bdd.spec.js:20:1 › ATDD-01: an issued service displays its collection limit (4.1s)
+  ✓   9 tests/e2e/coursework-bdd.spec.js:33:1 › ATDD-02: partial checkout displays the limit and rolls back (4.0s)
+  ✓  10 tests/e2e/coursework-bdd.spec.js:50:1 › ATDD-03: the overpayment limit is available in Arabic (4.3s)
+  ✓  11 tests/e2e/daily-workflow.spec.js:8:1 › daily navigation includes customers and attendance and a cashier records service, payment and completion with one save (7.4s)
+  ✓  12 tests/e2e/daily-workflow.spec.js:28:1 › partial payment adds the customer inline and leaves a finish action on Today (6.7s)
+  ✓  13 tests/e2e/daily-workflow.spec.js:41:1 › purchase, full receipt and supplier payment are saved together without leaving the form (6.8s)
+  ✓  14 tests/e2e/daily-workflow.spec.js:54:1 › stock shows quantities and opens only the item selected; selling is a single save (7.1s)
+  ✓  15 tests/e2e/daily-workflow.spec.js:69:1 › Arabic daily work, service, stock, sale and purchase screens fit mobile and desktop (7.3s)
+  ✓  16 tests/e2e/daily-workflow.spec.js:79:1 › employee picks services from cards, sees the total and removes the last selection safely (5.7s)
+  ✓  17 tests/e2e/daily-workflow.spec.js:97:1 › stock shortcuts preselect items and a cleared selected row stays visible for correction (5.2s)
+  ✓  18 tests/e2e/daily-workflow.spec.js:110:1 › selected services and payment choices remain usable in English and Arabic at employee screen sizes (7.0s)
+  ✓  19 tests/e2e/daily-workflow.spec.js:126:1 › native sale controls can record an exact payment when enhanced controls are unavailable (5.6s)
+  ✓  20 tests/e2e/daily-workflow.spec.js:134:1 › Manage shows review requests only while pending and each request opens its order (6.8s)
+  ✓  21 tests/e2e/daily-workflow.spec.js:153:1 › compact selected rows expose changes on demand and keep payment choices together (6.9s)
+  ✓  22 tests/e2e/daily-workflow.spec.js:169:1 › compact sales purchases and daily work show their task and next action in Arabic and English (9.8s)
+  ✓  23 tests/e2e/daily-workflow.spec.js:186:1 › service and product saves return home and the shared log finds the original sale for returns (10.1s)
+  ✓  24 tests/e2e/daily-workflow.spec.js:207:1 › supplier cash payment is recorded without opening or changing a drawer (5.1s)
+
+  24 passed (2.6m)

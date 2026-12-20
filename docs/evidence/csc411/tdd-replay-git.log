@@ -1,0 +1,9 @@
+4164218 test(red): require the issued payment limit in overpayment feedback
+b769b1d feat(green): show the maximum on issued-order overpayments
+cc0a5c7 refactor: extract the issued-payment message formatter
+4a30d00 test(red): require the maximum and no writes for partial checkout
+3a37a6b feat(green): show the maximum during partial checkout
+30b0c5d refactor: share the maximum formatter with partial checkout
+d1970d1 test(red): require localized overpayment feedback on both paths
+989272a feat(green): translate the maximum payment feedback in Arabic
+7482eae refactor: name the shared expected English response [skip ci]

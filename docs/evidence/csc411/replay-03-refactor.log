@@ -1,0 +1,10 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.27
+Configuration: /home/mohamed/Documents/CQMS-CSC411-TDD-replay/phpunit.xml
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.554, Memory: 67.00 MB
+
+OK (3 tests, 13 assertions)

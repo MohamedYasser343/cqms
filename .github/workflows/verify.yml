@@ -30,8 +30,14 @@ jobs:
       - run: composer install --prefer-dist --no-interaction
       - run: cp .env.example .env && php artisan key:generate && php artisan filament:assets
       - run: npm ci && npx playwright install --with-deps chromium
-      - run: php artisan test --compact
-      - run: npm run test:e2e:headed
+      - name: Install pinned PHPStan outside the application
+        run: composer create-project --no-dev --no-scripts --prefer-dist --no-interaction phpstan/phpstan "$RUNNER_TEMP/cqms-phpstan" 2.4.0
+      - name: Static analysis
+        run: bash scripts/csc411/static-analysis.sh "$RUNNER_TEMP/cqms-phpstan/phpstan.phar"
+      - name: Component and Laravel feature tests
+        run: php vendor/bin/phpunit --colors=never --log-junit cqms-phpunit.xml
+      - name: Headed system and acceptance tests
+        run: npm run test:e2e:headed
         env:
           # NFR-02/AT-45 define a provisional target for the actual LAN host.
           # Record this shared runner's full timings; local validation enforces 2s.
@@ -41,6 +47,7 @@ jobs:
         with:
           name: headed-playwright-evidence
           path: |
+            cqms-phpunit.xml
             playwright-report/
             test-results/
           retention-days: 14
