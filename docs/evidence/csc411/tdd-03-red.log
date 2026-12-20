@@ -1,0 +1,26 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.27
+Configuration: /home/mohamed/Documents/CQMS-CSC411/phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.247, Memory: 67.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\OverpaymentFeedbackTest::test_arabic_overpayment_feedback_preserves_the_exact_limit
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'الدفعة أكبر من المبلغ المستحق دلوقتي. الحد الأقصى: 10.00 EGP.'
++'Payment exceeds the current balance due. Maximum: 10.00 EGP.'
+
+/home/mohamed/Documents/CQMS-CSC411/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:258
+/home/mohamed/Documents/CQMS-CSC411/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:882
+/home/mohamed/Documents/CQMS-CSC411/tests/Feature/OverpaymentFeedbackTest.php:72
+/home/mohamed/Documents/CQMS-CSC411/tests/Feature/OverpaymentFeedbackTest.php:50
+
+FAILURES!
+Tests: 1, Assertions: 3, Failures: 1.

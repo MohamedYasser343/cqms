@@ -105,7 +105,7 @@ New cases target currency limits, precision, zero subtotal and invalid discount 
 | DEF-01 | Medium, historical test defect, fixed | In prior hosted CI open the redesigned print view. Existing specs expected a removed A4/receipt toggle and failed. | Selector and width assertions had drifted. d82496a changed the test interaction; CI 47791588998 passed. |
 | DEF-02 | Medium, R04 usability gap, fixed | In local fixtures, pay more than the due through either payment flow. Expect the allowed maximum; the original response rejected without that amount. | Both guards emitted only generic feedback. Three red/green pairs and the confirmation/BDD runs show the amount, localized copy and unchanged ledger behavior. A separate CI branch restores the original generic message to verify the failure gate. |
 
-Run relevance: PHPUnit includes integration and boundary tests. Playwright covers acceptance, workflows and the three new BDD cases. The intentionally failing branch is independent of the coursework baseline.
+Run relevance: PHPUnit includes integration and boundary tests. Playwright covers acceptance, workflows and the three new BDD cases. The intentionally failing branch is independent of the coursework baseline. [The TDD replay branch](https://github.com/MohamedYasser343/cqms/commits/coursework/csc411-tdd-replay/) repeats the three red–green–refactor cycles from the ATDD commit and reaches the same application code.
 
 ## Individual reflections
 

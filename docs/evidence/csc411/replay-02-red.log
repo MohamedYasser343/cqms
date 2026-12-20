@@ -1,0 +1,26 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.27
+Configuration: /home/mohamed/Documents/CQMS-CSC411-TDD-replay/phpunit.xml
+
+.F                                                                  2 / 2 (100%)
+
+Time: 00:00.488, Memory: 67.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\OverpaymentFeedbackTest::test_inline_overpayment_reports_the_maximum_without_saving
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'Payment exceeds the current balance due. Maximum: 10.00 EGP.'
++'The payment exceeds the remaining balance.'
+
+/home/mohamed/Documents/CQMS-CSC411-TDD-replay/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:258
+/home/mohamed/Documents/CQMS-CSC411-TDD-replay/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:882
+/home/mohamed/Documents/CQMS-CSC411-TDD-replay/tests/Feature/OverpaymentFeedbackTest.php:63
+/home/mohamed/Documents/CQMS-CSC411-TDD-replay/tests/Feature/OverpaymentFeedbackTest.php:40
+
+FAILURES!
+Tests: 2, Assertions: 6, Failures: 1.

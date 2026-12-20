@@ -1,0 +1,50 @@
+headed-e2e	Component and Laravel feature tests	﻿2026-12-20T09:38:28.3053278Z ##[group]Run php vendor/bin/phpunit --colors=never --log-junit cqms-phpunit.xml
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.3054085Z [36;1mphp vendor/bin/phpunit --colors=never --log-junit cqms-phpunit.xml[0m
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.3104760Z shell: /usr/bin/bash -e {0}
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.3105075Z env:
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.3105291Z   COMPOSER_PROCESS_TIMEOUT: 0
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.3105545Z   COMPOSER_NO_INTERACTION: 1
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.3105789Z   COMPOSER_NO_AUDIT: 1
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.3106001Z ##[endgroup]
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.4579591Z PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.4580537Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.4580904Z Runtime:       PHP 8.4.29
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.4581445Z Configuration: /home/runner/work/cqms/cqms/phpunit.xml
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:28.4581847Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:33.6340899Z ...............................................................  63 / 167 ( 37%)
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:40.7899806Z ................................................F.F............ 126 / 167 ( 75%)
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6266419Z .........................................                       167 / 167 (100%)
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6267227Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6267643Z Time: 00:16.168, Memory: 93.00 MB
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6267947Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6268177Z There were 2 failures:
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6268446Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6268955Z 1) Tests\Feature\OverpaymentFeedbackTest::test_issued_order_overpayment_reports_the_maximum
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6269585Z Failed asserting that two strings are identical.
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6269993Z --- Expected
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6270451Z +++ Actual
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6270765Z @@ @@
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6271216Z -'Payment exceeds the current balance due. Maximum: 10.00 EGP.'
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6271761Z +'Payment exceeds the current balance due.'
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6272075Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6272645Z /home/runner/work/cqms/cqms/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:258
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6273786Z /home/runner/work/cqms/cqms/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:882
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6274515Z /home/runner/work/cqms/cqms/tests/Feature/OverpaymentFeedbackTest.php:103
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6275139Z /home/runner/work/cqms/cqms/tests/Feature/OverpaymentFeedbackTest.php:35
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6275536Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6276038Z 2) Tests\Feature\OverpaymentFeedbackTest::test_arabic_overpayment_feedback_preserves_the_exact_limit
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6276687Z Failed asserting that two strings are identical.
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6277087Z --- Expected
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6277404Z +++ Actual
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6277708Z @@ @@
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6278483Z -'الدفعة أكبر من المبلغ المستحق دلوقتي. الحد الأقصى: 10.00 EGP.'
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6278996Z +'الدفعة أكبر من المبلغ المستحق دلوقتي.'
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6279294Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6279804Z /home/runner/work/cqms/cqms/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:258
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6280894Z /home/runner/work/cqms/cqms/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:882
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6281718Z /home/runner/work/cqms/cqms/tests/Feature/OverpaymentFeedbackTest.php:103
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6282418Z /home/runner/work/cqms/cqms/tests/Feature/OverpaymentFeedbackTest.php:51
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6282825Z
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6283041Z FAILURES!
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6283423Z Tests: 167, Assertions: 4415, Failures: 2.
+headed-e2e	Component and Laravel feature tests	2026-12-20T09:38:44.6511443Z ##[error]Process completed with exit code 1.

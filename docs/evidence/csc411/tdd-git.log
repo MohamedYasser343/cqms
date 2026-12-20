@@ -1,0 +1,8 @@
+5ff4620 refactor: share localized overpayment limit formatting
+c6035ab feat(green): translate the maximum payment feedback in Arabic
+6887883 test(red): require localized overpayment feedback on both paths
+1ea19d7 feat(green): show the maximum during partial checkout
+d20e8e8 test(red): require the maximum and no writes for partial checkout
+12dcc53 feat(green): show the maximum on issued-order overpayments
+517c42d test(red): require the issued payment limit in overpayment feedback
+d2aa625 test: define overpayment acceptance criteria before implementation

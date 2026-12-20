@@ -1,0 +1,12 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.27
+Configuration: /home/mohamed/Documents/CQMS-CSC411/phpunit.xml
+
+...............................................................  63 / 167 ( 37%)
+............................................................... 126 / 167 ( 75%)
+.........................................                       167 / 167 (100%)
+
+Time: 00:15.521, Memory: 89.00 MB
+
+OK (167 tests, 4418 assertions)
