@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Branding and UI: login identity and favicon, mobile menu and keyboard use, dark-mode readability, daily/entry layouts at desktop and mobile sizes.
 import {test, expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {login, post, reset} from './helpers.js';

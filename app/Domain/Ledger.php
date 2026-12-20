@@ -79,6 +79,6 @@ final class Ledger
         $session = DB::table('cash_sessions')->find($sessionId);
         abort_unless($session, 404);
 
-        return $session->opening_float + (int) DB::table('cash_movements')->where('session_id',$sessionId)->selectRaw('COALESCE(SUM(direction*amount),0) AS net')->value('net');
+        return $session->opening_float + (int) DB::table('cash_movements')->where('session_id', $sessionId)->selectRaw('COALESCE(SUM(direction*amount),0) AS net')->value('net');
     }
 }

@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+/**
+ * Feature tests: the daily screens (dashboard greeting, role actions, drawer state) and the service-payment flow, including idempotent retries that must not duplicate cash.
+ */
 class DailyWorkflowTest extends TestCase
 {
     use DatabaseMigrations;

@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Inventory and commerce (AT-59..68): purchase, stock, sale, return and money reconciliation, replay and oversale protection, material consumption.
 import {openLoggedSale} from './helpers.js';
 import { test, expect } from '@playwright/test';
 import { login, reset, form, save, post, db, race } from './helpers.js';

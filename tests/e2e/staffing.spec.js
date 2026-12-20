@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Staffing: one-save shifts, staff cannot edit schedules or see peers, attendance restored, legacy scheduling unavailable.
 import {test,expect} from '@playwright/test';
 import {login,form,save,db,post,reset} from './helpers.js';
 test.beforeEach(()=>reset());

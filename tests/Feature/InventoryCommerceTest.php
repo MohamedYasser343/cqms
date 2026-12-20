@@ -18,6 +18,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
+/**
+ * Feature tests: stock receipts, sales, returns, supplier money, weighted cost and oversell protection reconcile exactly in integer money.
+ */
 class InventoryCommerceTest extends TestCase
 {
     use DatabaseMigrations;

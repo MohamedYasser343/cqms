@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Operations: refunds and corrections (AT-21/24/25/47/50), drawer reconciliation (AT-13/27), and online backup restore into an isolated server (AT-44).
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {execFileSync,spawn} from 'node:child_process';

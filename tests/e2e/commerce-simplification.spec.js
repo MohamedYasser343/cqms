@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Simplified commerce: walk-in checkout and receipt, purchase and whole-delivery receiving, materials on assigned services, partial refunds.
 import { test, expect } from '@playwright/test';
 import { login, reset, form, save, post, db } from './helpers.js';
 import { randomUUID } from 'node:crypto';

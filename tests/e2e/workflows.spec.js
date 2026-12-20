@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): End-to-end workflows: deposit across sessions through final collection and closure (AT-18); every role-visible page renders without server errors.
 import {test,expect} from '@playwright/test';
 import {login,form,save,newOrder,db,post,reset} from './helpers.js';
 

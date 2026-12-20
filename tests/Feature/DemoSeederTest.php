@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+/**
+ * Feature tests: the demo seeder creates working role accounts and catalog, is repeatable, and never overwrites edited data or an existing owner.
+ */
 class DemoSeederTest extends TestCase
 {
     use DatabaseMigrations;

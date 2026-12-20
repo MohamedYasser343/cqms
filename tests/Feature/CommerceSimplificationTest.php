@@ -14,6 +14,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
+/**
+ * Feature tests: simplified commerce flows - atomic batch delivery, partial named checkout, refund method derivation and stale stock-count rejection.
+ */
 class CommerceSimplificationTest extends TestCase
 {
     use DatabaseMigrations;

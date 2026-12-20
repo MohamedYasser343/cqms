@@ -9,6 +9,9 @@ use RuntimeException;
 use SQLite3;
 use Tests\TestCase;
 
+/**
+ * Feature tests: backup restore rejects tampered snapshots and foreign-key damage and never follows symlinks or overwrites existing data.
+ */
 class RecoverySafetyTest extends TestCase
 {
     private string $directory;

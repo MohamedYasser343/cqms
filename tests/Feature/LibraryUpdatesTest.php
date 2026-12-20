@@ -18,6 +18,9 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+/**
+ * Feature tests: custom service creation is atomic and retry-safe, failed checkout leaves no records, and supplier payments do not touch drawers.
+ */
 class LibraryUpdatesTest extends TestCase
 {
     use DatabaseMigrations;

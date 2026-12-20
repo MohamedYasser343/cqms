@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Phase 7: complete-scope reports, exports and immutable receipt layouts in Arabic and English; printer settings do not create payments.
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {readFileSync} from 'node:fs';

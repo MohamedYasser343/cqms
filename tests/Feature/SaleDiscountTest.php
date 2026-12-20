@@ -18,6 +18,9 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
+/**
+ * Feature tests: fixed and percent discounts - integer allocation, net cash collection, refunds of net only, role limits and rollback on invalid input.
+ */
 class SaleDiscountTest extends TestCase
 {
     use DatabaseMigrations;

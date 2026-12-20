@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Cash handover: counting and closing a drawer once, required explanation for differences, server recheck of late cash, manager forced close.
 import {test, expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {login, post, reset, db, form, save} from './helpers.js';

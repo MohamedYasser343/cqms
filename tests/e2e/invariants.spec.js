@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Concurrency invariants (AT-15/26/28/29): competing payments serialize, session uniqueness, cash-post vs close races, overlapping shifts.
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {login,db,post,reset,race,execute} from './helpers.js';

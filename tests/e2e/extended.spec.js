@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Extended scenarios: refunds into a new drawer, overnight schedule edits with an open session, deactivation and abandoned-record resolution.
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {login,db,post,reset,execute,form,save} from './helpers.js';

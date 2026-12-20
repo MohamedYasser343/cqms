@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+/**
+ * Feature tests: charts and the visual week match the ledger at historical cutoffs, use local dates and enforce employee privacy.
+ */
 class VisualManagementTest extends TestCase
 {
     use DatabaseMigrations;

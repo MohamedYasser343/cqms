@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Visual management: calendar overlap recovery, one-save payment, charts reconcile receipts/refunds/cash variance, empty and failed-read states.
 import { test, expect } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { login, form, save, db, post, reset, newOrder, execute } from './helpers.js';

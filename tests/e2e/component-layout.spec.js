@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Shared component layout: dropdown spacing, help panels and Arabic field-error messages on desktop and mobile.
 import {test,expect} from '@playwright/test';
 import {login,reset,db,form as operationForm} from './helpers.js';
 test.beforeEach(()=>reset());

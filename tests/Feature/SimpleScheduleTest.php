@@ -10,6 +10,9 @@ use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
+/**
+ * Feature tests: the simple weekly schedule (Saturday start, one-save shifts, privacy, overlap and cancellation) with legacy complex endpoints removed.
+ */
 class SimpleScheduleTest extends TestCase
 {
     use DatabaseMigrations;

@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
+/**
+ * Feature tests: the installer creates only explicitly supplied credentials and refuses to run over existing accounts.
+ */
 class InstallationTest extends TestCase
 {
     public function test_installer_creates_only_explicit_credentials_and_refuses_existing_accounts(): void

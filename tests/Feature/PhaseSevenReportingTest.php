@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+/**
+ * Feature tests: reports and CSV exports reconcile with the ledger, paginate and keep filters, and load display currency once.
+ */
 class PhaseSevenReportingTest extends TestCase
 {
     use DatabaseMigrations;

@@ -10,6 +10,9 @@ use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
+/**
+ * Feature tests (PHPUnit, in-process HTTP + domain calls, in-memory SQLite): the audit/activity history page explains who changed what, searches and paginates, and never leaks passwords or raw payloads.
+ */
 class AuditHistoryTest extends TestCase
 {
     use DatabaseMigrations;

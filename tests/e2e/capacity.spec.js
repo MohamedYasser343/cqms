@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Capacity (AT-45): five concurrent local users run service and commerce histories.
 import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
 import {writeFileSync} from 'node:fs';

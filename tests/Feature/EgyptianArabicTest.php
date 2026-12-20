@@ -5,6 +5,9 @@ namespace Tests\Feature;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
+/**
+ * Feature tests: customer-facing messages are in Egyptian Arabic and every translation keeps its dynamic placeholders.
+ */
 class EgyptianArabicTest extends TestCase
 {
     public function test_customer_facing_messages_and_validation_use_egyptian_arabic(): void

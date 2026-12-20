@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Discounts: fixed and percent discounts with live cash change, printed gross/discount/net, and 100 percent discounts without payment.
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {db,login,post,reset} from './helpers.js';

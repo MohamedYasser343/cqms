@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
+/**
+ * Feature tests: receipt/print layouts support per-job width, margins and A4/A5 sizes, show customer or supplier identity only when appropriate, and never post or change defaults.
+ */
 class PrintLayoutTest extends TestCase
 {
     use DatabaseMigrations;

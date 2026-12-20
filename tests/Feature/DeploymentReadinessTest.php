@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
+/**
+ * Feature tests: the read-only readiness command reports missing safeguards, stale or failed backups and unverified restores without exposing secrets or changing data.
+ */
 class DeploymentReadinessTest extends TestCase
 {
     private string $directory;

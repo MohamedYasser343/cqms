@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Daily workflow: navigation, cashier service+payment, partial payment with inline customer, purchase and supplier payment in one form.
 import {openLoggedSale} from './helpers.js';
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';

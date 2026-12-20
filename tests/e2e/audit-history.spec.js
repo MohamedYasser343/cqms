@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Audit history: service reassignment is explained and pagination stays compact on mobile, in both locales.
 import {test, expect} from '@playwright/test';
 import {db, execute, login, post, reset} from './helpers.js';
 

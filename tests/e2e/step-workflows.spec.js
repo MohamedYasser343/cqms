@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Step workflows (AT-55): one-screen order, payment validation and single posting, account and shift forms save once.
 import {openLoggedSale} from './helpers.js';
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';

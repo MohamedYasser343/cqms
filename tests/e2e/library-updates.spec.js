@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Library updates: custom service creation, customer history, A5/A4 print, attendance correction by shift leader, Arabic branding on mobile.
 import {test,expect} from '@playwright/test';
 import {login,form,save,db,reset} from './helpers.js';
 test.beforeEach(()=>reset());

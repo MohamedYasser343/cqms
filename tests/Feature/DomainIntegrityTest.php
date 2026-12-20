@@ -20,6 +20,9 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
+/**
+ * Feature tests: core business invariants - currency precision locks, role hierarchy rules, payment gates, cash sessions and ledger consistency.
+ */
 class DomainIntegrityTest extends TestCase
 {
     private string $databasePath;

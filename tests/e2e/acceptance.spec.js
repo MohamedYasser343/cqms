@@ -1,3 +1,4 @@
+// E2E (Playwright, real browser against the isolated e2e server): Acceptance (AT-xx) flows: server authorization, dynamic service catalog, anonymous atomic checkout and price-override rules.
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {login,form,save,newOrder,db,post,reset} from './helpers.js';
