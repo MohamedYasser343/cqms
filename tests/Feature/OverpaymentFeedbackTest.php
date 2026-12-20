@@ -14,6 +14,8 @@ final class OverpaymentFeedbackTest extends TestCase
 {
     use DatabaseMigrations;
 
+    private const ENGLISH_LIMIT = 'Payment exceeds the current balance due. Maximum: 10.00 EGP.';
+
     private int $service;
 
     protected function setUp(): void
@@ -31,13 +33,13 @@ final class OverpaymentFeedbackTest extends TestCase
     public function test_issued_order_overpayment_reports_the_maximum(): void
     {
         $order = $this->postJson('/actions/service-order', $this->checkout('0'))->assertOk()->json('id');
-        $this->assertFeedback('/actions/payment/'.$order, $this->payment(), 'Payment exceeds the current balance due. Maximum: 10.00 EGP.');
+        $this->assertFeedback('/actions/payment/'.$order, $this->payment(), self::ENGLISH_LIMIT);
         $this->assertDatabaseCount('payments', 0);
     }
 
     public function test_inline_overpayment_reports_the_maximum_without_saving(): void
     {
-        $this->assertFeedback('/actions/service-order', $this->checkout('2'), 'Payment exceeds the current balance due. Maximum: 10.00 EGP.');
+        $this->assertFeedback('/actions/service-order', $this->checkout('2'), self::ENGLISH_LIMIT);
         $this->assertDatabaseCount('orders', 0);
         $this->assertDatabaseCount('payments', 0);
     }
