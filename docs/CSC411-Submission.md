@@ -14,7 +14,7 @@ The system under test is CQMS on the coursework branch, based on 0871ea7. Its re
 
 Catalog → service ID and price → Orders/Work → issued line and amount due → Ledger → cash allocation and session → Cash Drawer. The modules share SQLite tables, with transactional writes for financial changes. The presentation contains the architecture diagram.
 
-Objective: evaluate scoped cashier workflows, including successful and rejected operations. Exclusions: production-host sizing, real gateway processing, and physical peripherals. Entry: agreed requirements, reproducible checkout and fixture reset, dependencies installed. Exit: required suites, evidence and traceability, high-risk defect confirmation, measured performance gates and stakeholder sign-off. Sequence: scope and review, design, baseline, remediate, regress, report. Actual owner and schedule assignments belong in the individual reflections.
+Objective: evaluate scoped cashier workflows, including successful and rejected operations. Exclusions: production-host sizing, real gateway processing, and physical peripherals. Entry: agreed requirements, reproducible checkout and fixture reset, dependencies installed. Exit: required suites, evidence and traceability, high-risk defect confirmation, measured performance gates and stakeholder sign-off. Sequence: scope and review, design, baseline, remediate, regress, report. The confirmed split is Mohamed Yasser for implementation and Feature testing, and Mai Emad for browser E2E and automation.
 
 ## Risk register
 
@@ -107,6 +107,6 @@ New cases target currency limits, precision, zero subtotal and invalid discount 
 
 Run relevance: PHPUnit includes integration and boundary tests. Playwright covers acceptance, workflows and the three new BDD cases. The intentionally failing branch is independent of the coursework baseline.
 
-## Individual reflection worksheet
+## Individual reflections
 
-Each student provides one page with their name, contribution, links to their own commits or artifacts, a real challenge, how they handled it, and what they learned. The repository cannot establish personal reflections or team role claims by itself.
+Drafts based on the confirmed contributions: [Mohamed Yasser](CSC411-Reflection-Mohamed.md) and [Mai Emad](CSC411-Reflection-Mai.md). Each member should verify the first-person challenge and lesson before submission.
