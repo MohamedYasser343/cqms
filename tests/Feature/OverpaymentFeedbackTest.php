@@ -35,6 +35,13 @@ final class OverpaymentFeedbackTest extends TestCase
         $this->assertDatabaseCount('payments', 0);
     }
 
+    public function test_inline_overpayment_reports_the_maximum_without_saving(): void
+    {
+        $this->assertFeedback('/actions/service-order', $this->checkout('2'), 'Payment exceeds the current balance due. Maximum: 10.00 EGP.');
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertDatabaseCount('payments', 0);
+    }
+
     private function checkout(string $collection): array
     {
         return [
