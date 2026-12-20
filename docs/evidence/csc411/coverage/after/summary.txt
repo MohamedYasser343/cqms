@@ -1,0 +1,16 @@
+
+
+Code Coverage Report:
+  2026-12-20 09:35:36
+
+ Summary:
+  Classes: 50.00% (1/2)
+  Methods: 62.50% (5/8)
+  Paths:    7.35% (20/272)
+  Branches:   84.00% (63/75)
+  Lines:   95.08% (58/61)
+
+App\Domain\Money
+  Methods:  25.00% ( 1/ 4)   Paths:  13.70% ( 10/ 73)   Branches:  70.73% ( 29/ 41)   Lines:  85.00% ( 17/ 20)
+App\Domain\SaleDiscount
+  Methods: 100.00% ( 4/ 4)   Paths:   5.03% ( 10/199)   Branches: 100.00% ( 34/ 34)   Lines: 100.00% ( 41/ 41)

@@ -1,0 +1,1784 @@
+<?xml version="1.0"?>
+<phpunit xmlns="https://schema.phpunit.de/coverage/1.0">
+  <file name="SaleDiscount.php" path="/" hash="2dfc2646e0f127b21345e2763c4faf62a5f12d9a">
+    <totals>
+      <lines total="86" comments="10" code="76" executable="41" executed="41" percent="100.00"/>
+      <methods count="4" tested="4" percent="100.00"/>
+      <functions count="0" tested="0" percent="0"/>
+      <classes count="1" tested="1" percent="100.00"/>
+      <traits count="0" tested="0" percent="0"/>
+    </totals>
+    <class name="App\Domain\SaleDiscount" start="9" executable="41" executed="41" crap="235.31">
+      <namespace name="App\Domain"/>
+      <method name="calculate" signature="calculate(array $amounts, array $discount): array" start="16" end="50" crap="102.39" executable="28" executed="28" coverage="100"/>
+      <method name="audit" signature="audit(User $actor, string $type, int $id, array $discount, array $currency): void" start="56" end="63" crap="2" executable="4" executed="4" coverage="100"/>
+      <method name="ratio" signature="ratio(int $amount, int $weight, int $total): array" start="66" end="77" crap="3.19" executable="7" executed="7" coverage="100"/>
+      <method name="check" signature="check(bool $condition, string $message): void" start="79" end="84" crap="2" executable="2" executed="2" coverage="100"/>
+    </class>
+    <coverage>
+      <line nr="18">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#negative line"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#line above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#subtotal above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="19">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#negative line"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#line above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#subtotal above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="20">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#negative line"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#line above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#subtotal above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="21">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#negative line"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#line above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#subtotal above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="22">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#subtotal above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="24">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="25">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="26">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="27">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="28">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+      </line>
+      <line nr="29">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+      </line>
+      <line nr="30">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+      </line>
+      <line nr="31">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+      </line>
+      <line nr="32">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="33">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="34">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="35">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="36">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="37">
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="39">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="40">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="41">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="42">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="43">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="44">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="45">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="46">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="49">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="58">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+      </line>
+      <line nr="59">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+      </line>
+      <line nr="61">
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+      </line>
+      <line nr="62">
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+      </line>
+      <line nr="68">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="69">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="70">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="71">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="72">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="73">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="76">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+      </line>
+      <line nr="81">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#zero subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#fixed"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#negative line"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#line above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#subtotal above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="82">
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#negative line"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#line above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#subtotal above cap"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#fixed above subtotal"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+    </coverage>
+    <source xmlns="https://schema.phpunit.de/coverage/1.0">
+      <line no="1">
+        <token name="T_OPEN_TAG">&lt;?php</token>
+      </line>
+      <line no="2"/>
+      <line no="3">
+        <token name="T_NAMESPACE">namespace</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">App\Domain</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="4"/>
+      <line no="5">
+        <token name="T_USE">use</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">App\Models\User</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="6">
+        <token name="T_USE">use</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">Illuminate\Support\Facades\DB</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="7">
+        <token name="T_USE">use</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">Illuminate\Validation\ValidationException</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="8"/>
+      <line no="9">
+        <token name="T_FINAL">final</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CLASS">class</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">SaleDiscount</token>
+      </line>
+      <line no="10">
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="11">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_DOC_COMMENT">/**</token>
+      </line>
+      <line no="12">
+        <token name="T_DOC_COMMENT">     * @param  list&lt;int&gt;  $amounts</token>
+      </line>
+      <line no="13">
+        <token name="T_DOC_COMMENT">     * @param  array{kind?:string|null,amount?:int|string|null,percent?:string|null}  $discount</token>
+      </line>
+      <line no="14">
+        <token name="T_DOC_COMMENT">     * @return array{subtotal:int,discount_kind:?string,discount_value:int,discount_amount:int,total:int,allocations:list&lt;int&gt;}</token>
+      </line>
+      <line no="15">
+        <token name="T_DOC_COMMENT">     */</token>
+      </line>
+      <line no="16">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">calculate</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_ARRAY">array</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amounts</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ARRAY">array</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ARRAY">array</token>
+      </line>
+      <line no="17">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="18">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_STRING">validator</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'kind'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'nullable|in:fixed,percent'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'amount'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'nullable|integer|min:0|max:100000000000'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'percent'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'nullable|string'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">validate</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="19">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="20">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_FOREACH">foreach</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$amounts</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_AS">as</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="21">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">check</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_GREATER_OR_EQUAL">&gt;=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_BOOLEAN_AND">&amp;&amp;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_SMALLER_OR_EQUAL">&lt;=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">100000000000</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_BOOLEAN_AND">&amp;&amp;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_SMALLER_OR_EQUAL">&lt;=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">100000000000</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_MINUS">-</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'The amount is too large.'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="22">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PLUS_EQUAL">+=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="23">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="24">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$kind</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'kind'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COALESCE">??</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">''</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_IDENTICAL">===</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">''</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_QUESTION_MARK">?</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">null</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'kind'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="25">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="26">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="27">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_IF">if</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$kind</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_IDENTICAL">===</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'fixed'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="28">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_STRING">validator</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'amount'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'required|integer|min:0|max:100000000000'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">validate</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="29">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_INT_CAST">(int)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'amount'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="30">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">check</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_SMALLER_OR_EQUAL">&lt;=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'The discount exceeds the sale total.'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="31">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="32">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ELSEIF">elseif</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$kind</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_IDENTICAL">===</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'percent'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="33">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_STRING">validator</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'percent'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'required|string'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">validate</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="34">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">Money</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">parse</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'percent'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">2</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="35">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">check</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_SMALLER_OR_EQUAL">&lt;=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">10000</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'The discount percentage must be between 0 and 100.'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="36">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_VARIABLE">$whole</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$remainder</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">ratio</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">10000</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="37">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$whole</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PLUS">+</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$remainder</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_GREATER_OR_EQUAL">&gt;=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">5000</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_QUESTION_MARK">?</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">1</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="38">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="39">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$allocations</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="40">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$cumulative</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="41">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$allocated</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="42">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_FOREACH">foreach</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$amounts</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_AS">as</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$lineAmount</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="43">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$cumulative</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PLUS_EQUAL">+=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$lineAmount</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="44">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$share</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_IDENTICAL">===</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_QUESTION_MARK">?</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">ratio</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$cumulative</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="45">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$allocations</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$share</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_MINUS">-</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$allocated</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="46">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$allocated</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$share</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="47">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="48"/>
+      <line no="49">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_RETURN">return</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'subtotal'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'discount_kind'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$kind</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'discount_value'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'discount_amount'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'total'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$subtotal</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_MINUS">-</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'allocations'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$allocations</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="50">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="51"/>
+      <line no="52">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_DOC_COMMENT">/**</token>
+      </line>
+      <line no="53">
+        <token name="T_DOC_COMMENT">     * @param  array{subtotal:int,discount_kind:?string,discount_value:int,discount_amount:int,total:int,allocations:list&lt;int&gt;}  $discount</token>
+      </line>
+      <line no="54">
+        <token name="T_DOC_COMMENT">     * @param  array{currency:string,precision:int}  $currency</token>
+      </line>
+      <line no="55">
+        <token name="T_DOC_COMMENT">     */</token>
+      </line>
+      <line no="56">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">audit</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">User</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$actor</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">string</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$type</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$id</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ARRAY">array</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ARRAY">array</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$currency</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">void</token>
+      </line>
+      <line no="57">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="58">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_IF">if</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'discount_kind'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_IDENTICAL">===</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">null</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="59">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_RETURN">return</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="60">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="61">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_UNSET">unset</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'allocations'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="62">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_STRING">DB</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">table</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'audit_events'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">insert</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'actor_id'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$actor</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">id</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'action'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'discount.applied'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'entity_type'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$type</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'entity_id'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$id</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'after_json'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">json_encode</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$discount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PLUS">+</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$currency</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">JSON_THROW_ON_ERROR</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'posted_at'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">Operations</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">now</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="63">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="64"/>
+      <line no="65">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_DOC_COMMENT">/** @return array{int,int} */</token>
+      </line>
+      <line no="66">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PRIVATE">private</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">ratio</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$weight</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$total</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ARRAY">array</token>
+      </line>
+      <line no="67">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="68">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$quotient</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="69">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$remainder</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="70">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_FOREACH">foreach</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">str_split</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING_CAST">(string)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$weight</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_AS">as</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$digit</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="71">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$partial</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$remainder</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_MULT">*</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">10</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PLUS">+</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$amount</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_MULT">*</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_INT_CAST">(int)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$digit</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="72">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$quotient</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$quotient</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_MULT">*</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">10</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PLUS">+</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">intdiv</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$partial</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$total</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="73">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$remainder</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$partial</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PERCENT">%</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$total</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="74">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="75"/>
+      <line no="76">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_RETURN">return</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_VARIABLE">$quotient</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$remainder</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="77">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="78"/>
+      <line no="79">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PRIVATE">private</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">check</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">bool</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$condition</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">string</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$message</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">void</token>
+      </line>
+      <line no="80">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="81">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_IF">if</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_EXCLAMATION_MARK">!</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$condition</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="82">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_THROW">throw</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">ValidationException</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">withMessages</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'discount'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">__</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$message</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="83">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="84">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="85">
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="86"/>
+    </source>
+  </file>
+</phpunit>

@@ -1,6 +1,6 @@
 # CSC411 verification and validation
 
-The system under test is CQMS on the coursework branch, based on 0871ea7. Its repeatable environment is PHP 8.4, Laravel 13, SQLite and Chromium. The functional command is `bash scripts/csc411/test-functional.sh`. See the [README](../README.md) for prerequisites and the guarded reset. Test fixture data is isolated from normal application records.
+The system under test is CQMS on the coursework branch, based on 0871ea7. Its repeatable environment is PHP 8.4, Laravel 13, SQLite and Chromium. The functional command is `bash scripts/csc411/test-functional.sh`. See the [README](../README.md) for prerequisites and the guarded reset. Test fixture data is isolated from normal application records. [Execution artifacts](evidence/csc411/README.md) index the saved runs.
 
 ## Scope, requirements and responsibilities
 
@@ -110,3 +110,20 @@ Run relevance: PHPUnit includes integration and boundary tests. Playwright cover
 ## Individual reflections
 
 Drafts based on the confirmed contributions: [Mohamed Yasser](CSC411-Reflection-Mohamed.md) and [Mai Emad](CSC411-Reflection-Mai.md). Each member should verify the first-person challenge and lesson before submission.
+
+
+## Performance outcome and interpretation
+
+Locust 2.48.0 ran three 12-second trials per level after a separate warm-up. The same five-worker PHP server and seeded SQLite data were used for all runs. The dataset included 10,000 orders, 30,000 service lines and 20,000 reconciled payments, plus the existing synthetic commerce fixture. The request mix was authenticated reads against Orders and Today. The figures use the median of each trial's p95 and throughput, with worst trial p95 and total requests also reported.
+
+| Users | Median p95 | Worst trial p95 | Median requests/s | Requests | Error rate |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 64 ms | 76 ms | 4.04 | 143 | 0.00% |
+| 5 | 70 ms | 72 ms | 20.27 | 727 | 0.00% |
+| 10 | 92 ms | 93 ms | 40.52 | 1,434 | 0.00% |
+
+All repeats met the pre-established limits of p95 ≤ 2,000 ms and errors below 1%. The chart is in the presentation. This benchmark does not cover write contention, assets, browser rendering, or production response time. The existing AT-45 benchmark is a different workload with its own limits.
+
+## Completion and retrospective
+
+Go for a classroom demonstration of the scoped workflows in isolated fixtures. Production release requires intended-host measurements, role-owner walkthrough and production data validation. The strongest evidence was checking the transaction at the browser, API and ledger layers. Keep local fixture reset and synthetic datasets explicit, and measure a longer profile with writes if production is the next milestone.

@@ -1,0 +1,1022 @@
+<?xml version="1.0"?>
+<phpunit xmlns="https://schema.phpunit.de/coverage/1.0">
+  <file name="Money.php" path="/" hash="8cc86d7e6f11fa126bbad65c8757020eb776024d">
+    <totals>
+      <lines total="54" comments="0" code="54" executable="20" executed="17" percent="85.00"/>
+      <methods count="4" tested="1" percent="25.00"/>
+      <functions count="0" tested="0" percent="0"/>
+      <classes count="1" tested="0" percent="0.00"/>
+      <traits count="0" tested="0" percent="0"/>
+    </totals>
+    <class name="App\Domain\Money" start="7" executable="20" executed="17" crap="139.98">
+      <namespace name="App\Domain"/>
+      <method name="parse" signature="parse(string $value, int $precision): int" start="9" end="23" crap="21.75" executable="9" executed="9" coverage="87.5"/>
+      <method name="decimal" signature="decimal(int $minor, int $precision): string" start="25" end="30" crap="2.50" executable="2" executed="2" coverage="75"/>
+      <method name="overpaymentMessage" signature="overpaymentMessage(int $maximum, int $precision, string $currency): string" start="32" end="35" crap="1" executable="1" executed="1" coverage="100"/>
+      <method name="decode" signature="decode(array $data, int $precision): array" start="37" end="52" crap="33.05" executable="8" executed="5" coverage="55"/>
+    </class>
+    <coverage>
+      <line nr="11">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_employee_cannot_discount_or_create_sales"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_discounts_do_not_grant_price_override_permissions"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#whole currency"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#one minor unit"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#Arabic digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#negative"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many fractional digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#above maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many whole digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#fraction with zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="12">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_employee_cannot_discount_or_create_sales"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_discounts_do_not_grant_price_override_permissions"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#whole currency"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#one minor unit"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#Arabic digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#negative"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many fractional digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#above maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many whole digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#fraction with zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="13">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_employee_cannot_discount_or_create_sales"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_discounts_do_not_grant_price_override_permissions"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#whole currency"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#one minor unit"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#Arabic digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#negative"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many fractional digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#above maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many whole digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#fraction with zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="14">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#negative"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many fractional digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#too many whole digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#fraction with zero precision"/>
+      </line>
+      <line nr="16">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_employee_cannot_discount_or_create_sales"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_discounts_do_not_grant_price_override_permissions"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#whole currency"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#one minor unit"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#Arabic digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#above maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="17">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_employee_cannot_discount_or_create_sales"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_discounts_do_not_grant_price_override_permissions"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#whole currency"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#one minor unit"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#Arabic digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#above maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="18">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_employee_cannot_discount_or_create_sales"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_discounts_do_not_grant_price_override_permissions"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#whole currency"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#one minor unit"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#Arabic digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#above maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="19">
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_money_is_rejected#above maximum"/>
+      </line>
+      <line nr="22">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_inventory_and_commerce_history_restore_into_an_isolated_database"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_integer_allocations_reconcile_at_large_values_and_round_percent_half_up"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_product_discount_preserves_original_price_stock_cost_and_refunds_net"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_named_product_sale_can_take_partial_cash_after_fixed_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_product_checkout_must_match_net_and_never_rewrites_actual_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_duplicate_product_lines_keep_stock_costs_and_discount_totals_exact"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_partial_payment_cannot_exceed_zero_net_after_full_discount"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_full_discount_allows_anonymous_zero_payment_without_opening_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_invalid_discounts_roll_back_all_documents_and_inventory"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_employee_cannot_discount_or_create_sales"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_discount_metadata_is_immutable_after_issue"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_discounts_do_not_grant_price_override_permissions"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#whole currency"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#one minor unit"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#Arabic digits"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#zero precision"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_money_parsing#maximum"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_sale_discount#percent rounding"/>
+        <covered by="Tests\Unit\CourseworkComponentTest::test_invalid_discount_is_rejected#percent above 100"/>
+      </line>
+      <line nr="27">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_pending_work_completion_enforces_the_payment_gate"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_service_payment_retries_reject_changed_payment_details"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_randomized_partial_collections_reconcile_each_line_and_order"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_historical_cutoff_omits_later_refund_and_csv_neutralizes_formulas"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+      </line>
+      <line nr="29">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_pending_work_completion_enforces_the_payment_gate"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_service_payment_retries_reject_changed_payment_details"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_arabic_money_conversion_is_exact"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_randomized_partial_collections_reconcile_each_line_and_order"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_historical_cutoff_omits_later_refund_and_csv_neutralizes_formulas"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+      </line>
+      <line nr="34">
+        <covered by="Tests\Feature\DomainIntegrityTest::test_service_payment_retries_reject_changed_payment_details"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_randomized_partial_collections_reconcile_each_line_and_order"/>
+        <covered by="Tests\Feature\DomainIntegrityTest::test_historical_cutoff_omits_later_refund_and_csv_neutralizes_formulas"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_cashier_can_apply_fixed_service_discount_collect_net_cash_and_retry_once"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_manager_can_apply_percent_service_discount_with_partial_net_payment"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_service_cancellation_and_refund_return_only_the_net_payment"/>
+      </line>
+      <line nr="39">
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+      </line>
+      <line nr="40">
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+      </line>
+      <line nr="41">
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+      </line>
+      <line nr="47">
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+      </line>
+      <line nr="51">
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_allow_omitted_checkout_without_a_customer_or_drawer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_partial_sales_preserve_a_supplied_customer"/>
+        <covered by="Tests\Feature\SaleDiscountTest::test_zero_net_http_sales_reject_supplied_positive_payment_even_in_full_mode"/>
+      </line>
+    </coverage>
+    <source xmlns="https://schema.phpunit.de/coverage/1.0">
+      <line no="1">
+        <token name="T_OPEN_TAG">&lt;?php</token>
+      </line>
+      <line no="2"/>
+      <line no="3">
+        <token name="T_NAMESPACE">namespace</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">App\Domain</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="4"/>
+      <line no="5">
+        <token name="T_USE">use</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">Illuminate\Validation\ValidationException</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="6"/>
+      <line no="7">
+        <token name="T_FINAL">final</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CLASS">class</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">Money</token>
+      </line>
+      <line no="8">
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="9">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">parse</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">string</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+      </line>
+      <line no="10">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="11">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">strtr</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">trim</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٠'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'0'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'١'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'1'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٢'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'2'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٣'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'3'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٤'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'4'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٥'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'5'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٦'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'6'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٧'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'7'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٨'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'8'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٩'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'9'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'٫'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'.'</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="12">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$pattern</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_GT">&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_QUESTION_MARK">?</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'/^\d+(?:\.\d{1,'</token>
+        <token name="T_DOT">.</token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_DOT">.</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'})?$/'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'/^\d+$/'</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="13">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_IF">if</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_EXCLAMATION_MARK">!</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">preg_match</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$pattern</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_BOOLEAN_OR">||</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">strlen</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">explode</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'.'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_GT">&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">11</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="14">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_THROW">throw</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">ValidationException</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">withMessages</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'amount'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">__</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'Enter a valid amount with up to :digits decimal places.'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'digits'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="15">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="16">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$parts</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">explode</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'.'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="17">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$minor</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_INT_CAST">(int)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$parts</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_LNUMBER">0</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_MULT">*</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_LNUMBER">10</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_POW">**</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PLUS">+</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_INT_CAST">(int)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">str_pad</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$parts</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_LNUMBER">1</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COALESCE">??</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">''</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'0'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="18">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_IF">if</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$minor</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_GT">&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">100000000000</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="19">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_THROW">throw</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">ValidationException</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">withMessages</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'amount'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">__</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'The amount is too large.'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="20">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="21"/>
+      <line no="22">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_RETURN">return</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$minor</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="23">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="24"/>
+      <line no="25">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">decimal</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$minor</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">string</token>
+      </line>
+      <line no="26">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="27">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$scale</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">10</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_POW">**</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="28"/>
+      <line no="29">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_RETURN">return</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING_CAST">(string)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">intdiv</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$minor</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$scale</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_DOT">.</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_QUESTION_MARK">?</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'.'</token>
+        <token name="T_DOT">.</token>
+        <token name="T_STRING">str_pad</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING_CAST">(string)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$minor</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_PERCENT">%</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$scale</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'0'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">STR_PAD_LEFT</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">''</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="30">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="31"/>
+      <line no="32">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">overpaymentMessage</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$maximum</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">string</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$currency</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">string</token>
+      </line>
+      <line no="33">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="34">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_RETURN">return</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">__</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'Payment exceeds the current balance due. Maximum: :limit.'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'limit'</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">decimal</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$maximum</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_DOT">.</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">' '</token>
+        <token name="T_DOT">.</token>
+        <token name="T_VARIABLE">$currency</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="35">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="36"/>
+      <line no="37">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STATIC">static</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">decode</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_ARRAY">array</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$data</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">int</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ARRAY">array</token>
+      </line>
+      <line no="38">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="39">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_VARIABLE">$result</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="40">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_FOREACH">foreach</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$data</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_AS">as</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$key</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_DOUBLE_ARROW">=&gt;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="41">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_IF">if</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">str_starts_with</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING_CAST">(string)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$key</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'money__'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="42">
+        <token name="T_WHITESPACE">                </token>
+        <token name="T_VARIABLE">$real</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">substr</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$key</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_LNUMBER">7</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="43">
+        <token name="T_WHITESPACE">                </token>
+        <token name="T_IF">if</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_NOT_IDENTICAL">!==</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">null</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_BOOLEAN_AND">&amp;&amp;</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_IS_NOT_IDENTICAL">!==</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">''</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="44">
+        <token name="T_WHITESPACE">                    </token>
+        <token name="T_VARIABLE">$result</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_VARIABLE">$real</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">parse</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING_CAST">(string)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="45">
+        <token name="T_WHITESPACE">                </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="46">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_CLOSE_CURLY">}</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_ELSE">else</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="47">
+        <token name="T_WHITESPACE">                </token>
+        <token name="T_VARIABLE">$result</token>
+        <token name="T_OPEN_SQUARE">[</token>
+        <token name="T_VARIABLE">$key</token>
+        <token name="T_CLOSE_SQUARE">]</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EQUAL">=</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">is_array</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_QUESTION_MARK">?</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">self</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">decode</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$precision</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$value</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="48">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="49">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="50"/>
+      <line no="51">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_RETURN">return</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$result</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="52">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="53">
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="54"/>
+    </source>
+  </file>
+</phpunit>
