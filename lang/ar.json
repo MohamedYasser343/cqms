@@ -418,6 +418,7 @@
     "Complete organization and currency setup first.": "كمّل إعداد المنشأة والعملة الأول.",
     "A named, contactable customer is required.": "لازم تختار عميل مسجّل وله وسيلة تواصل.",
     "Anonymous orders require atomic full immediate checkout.": "طلب العميل العابر لازم يتدفع بالكامل وقت تأكيده.",
+    "Payment exceeds the current balance due. Maximum: :limit.": "الدفعة أكبر من المبلغ المستحق دلوقتي. الحد الأقصى: :limit.",
     "Payment exceeds the current balance due.": "الدفعة أكبر من المبلغ المستحق دلوقتي.",
     "After-payment policy blocks collection until all work completes.": "لو السداد بعد التنفيذ، مينفعش تحصّل قبل ما كل الخدمات تخلص.",
     "Cash tender is below payment.": "النقد المستلم أقل من مبلغ الدفعة.",
