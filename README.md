@@ -1,5 +1,10 @@
 # Cyber Queen Management System · إدارة سايبر كوين
 
+## CSC411 coursework
+
+The [coursework submission guide](docs/CSC411-Submission.md) maps the rubric to requirements, tests and evidence. After the normal setup, run all functional tests with `bash scripts/csc411/test-functional.sh`. [ATDD cases](docs/CSC411-ATDD.md) and the [local performance protocol](docs/CSC411-Performance.md) are included.
+
+
 نظام محلي لإدارة العملاء والخدمات والطلبات والتحصيل والخزنة والورديات والحضور والمخزون والمشتريات ومبيعات المنتجات. **العربية هي اللغة الأساسية، والواجهة من اليمين إلى اليسار.** صُممت الإجراءات اليومية بأسماء واضحة، ومبالغ عادية مثل `150.50`، وخطوة تالية ظاهرة في كل طلب. الإنجليزية اختيارية من زر اللغة.
 
 - الطلب يفصل حالة تنفيذ الخدمة عن حالة السداد. الوديعة تتبع الطلب عبر جلسات الخزنة.
