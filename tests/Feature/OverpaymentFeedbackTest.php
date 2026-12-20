@@ -42,6 +42,15 @@ final class OverpaymentFeedbackTest extends TestCase
         $this->assertDatabaseCount('payments', 0);
     }
 
+    public function test_arabic_overpayment_feedback_preserves_the_exact_limit(): void
+    {
+        $order = $this->postJson('/actions/service-order', $this->checkout('0'))->assertOk()->json('id');
+        $this->withSession(['locale' => 'ar']);
+        $message = 'الدفعة أكبر من المبلغ المستحق دلوقتي. الحد الأقصى: 10.00 EGP.';
+        $this->assertFeedback('/actions/payment/'.$order, $this->payment(), $message);
+        $this->assertFeedback('/actions/service-order', $this->checkout('2'), $message);
+    }
+
     private function checkout(string $collection): array
     {
         return [
