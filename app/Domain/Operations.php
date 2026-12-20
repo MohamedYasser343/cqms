@@ -364,7 +364,7 @@ final class Operations
             $o = $this->issued($orderId);
             $t = Ledger::order($orderId);
             $this->check($o->policy !== 'after' || in_array($t['delivery'], ['completed', 'canceled']), 'After-payment policy blocks collection until all work completes.');
-            $this->check($amount <= $t['due'], 'Payment exceeds the current balance due.');
+            $this->check($amount <= $t['due'], __('Payment exceeds the current balance due. Maximum: :limit.', ['limit' => Money::decimal($t['due'], $o->precision).' '.$o->currency]));
             $method = $this->record('payment_methods', (int) $data['method_id']);
             $this->check((bool) $method->active, 'Payment method is inactive.');
             $session = null;
