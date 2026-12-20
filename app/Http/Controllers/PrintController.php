@@ -22,8 +22,8 @@ final class PrintController
         $rows = [];
         $totals = [];
         if ($kind === 'session') {
-            $record = DB::table('cash_sessions')->find($id);
-            abort_unless($record, 404);
+            $record = DB::table('cash_sessions')->where('id', $id)->first();
+            abort_if($record === null, 404);
             abort_unless($u->canDo('approve') || $u->canDo('reports') || $record->cashier_id === $u->id, 403);
             $drawerName = DB::table('drawers')->where('id', $record->drawer_id)->value('name');
             $review = DB::table('cash_reviews')->where('session_id', $id)->first();
@@ -38,9 +38,9 @@ final class PrintController
             $totals = ['Opening float' => $record->opening_float, 'Expected' => $record->closed_at ? $record->expected : Ledger::expected($id), 'Counted' => $record->counted, 'Variance' => $record->variance];
         } else {
             $table = ['order' => 'orders', 'payment' => 'payments', 'refund' => 'refunds'][$kind];
-            $record = DB::table($table)->find($id);
-            abort_unless($record, 404);
-            $order = $kind === 'order' ? $record : DB::table('orders')->find($kind === 'payment' ? $record->order_id : DB::table('refund_requests')->where('id', $record->request_id)->value('order_id'));
+            $record = DB::table($table)->where('id', $id)->first();
+            abort_if($record === null, 404);
+            $order = $kind === 'order' ? $record : DB::table('orders')->where('id', $kind === 'payment' ? $record->order_id : DB::table('refund_requests')->where('id', $record->request_id)->value('order_id'))->first();
             $ledger = Ledger::order($order->id);
             if ($kind !== 'order' && ! empty($record->receipt_snapshot)) {
                 $ledger = array_replace($ledger, json_decode($record->receipt_snapshot, true));

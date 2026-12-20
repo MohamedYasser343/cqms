@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Domain\Attendance;
+use App\Models\User;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -17,7 +18,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Event::listen(Login::class, static function (Login $event): void {
-            (new Attendance($event->user))->login();
+            if ($event->user instanceof User) {
+                (new Attendance($event->user))->login();
+            }
         });
         View::composer(['components.field', 'components.stock-lines', 'components.commerce-payment'], static function (BladeView $view): void {
             $request = request();

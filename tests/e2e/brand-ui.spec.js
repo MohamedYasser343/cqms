@@ -47,7 +47,9 @@ test('dark entry screens keep selected fields and cash change readable', async (
   expect(item.status).toBe(200);
   const stock = await post(page, 'stock-adjust', item.body.id, {direction: 'in', quantity: '10', unit_cost: 200, reason: 'Layout fixture', request_key: randomUUID()});
   expect(stock.status).toBe(200);
-  await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+  await page.getByRole('button', {name: 'User menu', exact: true}).click();
+  await page.getByRole('menuitemradio', {name: 'Enable dark theme', exact: true}).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
   for (const path of ['/admin/orders', '/admin/product-sales', '/admin/purchasing', '/admin/schedule']) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveClass(/dark/);

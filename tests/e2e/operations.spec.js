@@ -52,18 +52,29 @@ test('AT-44 consistent online snapshot restores into isolated deployment and per
  expect((await post(page,'purchase-receive',purchase.body.id,keyed({line_id:db('select id from purchase_lines')[0].id,quantity:'2'}))).status).toBe(200);
  expect((await post(page,'product-sale',null,keyed({collect_now:'1',lines:[{item_id:stock.body.id,quantity:'1'}],checkout:{amount:1000,method_id:2,external_reference:'RESTORE-COMMERCE'}}))).status).toBe(200);
  const backup=execFileSync('php',['artisan','cqms:backup','--no-ansi'],{env,encoding:'utf8'}).trim();const target=process.cwd()+'/storage/cqms-restored-'+Date.now()+'.sqlite';execFileSync('php',['artisan','cqms:restore',backup,target,'--no-ansi'],{env});const restored=JSON.parse(execFileSync('python3',['-c',"import sqlite3,json,sys\nc=sqlite3.connect(sys.argv[1]);print(json.dumps([c.execute('SELECT COUNT(*) FROM users').fetchone()[0],c.execute('SELECT SUM(amount) FROM payments').fetchone()[0],c.execute('SELECT COUNT(*) FROM attendance_intervals').fetchone()[0],c.execute('SELECT opening_float FROM cash_sessions').fetchone()[0],c.execute('SELECT SUM(direction*amount) FROM cash_movements').fetchone()[0]]))",target],{encoding:'utf8'}));expect(restored).toEqual([7,400,0,200,100]);
- const restorePort=Number(process.env.CQMS_E2E_PORT||8097)+1;
- const restoreUrl=`http://127.0.0.1:${restorePort}`;
- const proc=spawn('php',['artisan','serve','--host=127.0.0.1',`--port=${restorePort}`,'--no-reload','--no-interaction'],{env:{...env,DB_DATABASE:target,APP_URL:restoreUrl},stdio:'ignore',detached:true});
+ // Let PHP bind a free port and use the address reported by this child process.
+ const proc=spawn('php',['-S','127.0.0.1:0','../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'],{
+  cwd:'public',env:{...env,DB_DATABASE:target,PHP_CLI_SERVER_WORKERS:'1'},stdio:['ignore','ignore','pipe'],detached:true,
+ });
+ let startup='',restoreUrl,startError;
+ proc.stderr.setEncoding('utf8');
+ proc.stderr.on('data',chunk=>{
+  if(restoreUrl)return;
+  startup+=chunk;
+  restoreUrl=startup.match(/\((http:\/\/127\.0\.0\.1:\d+)\) started/)?.[1];
+ });
+ proc.on('error',error=>{startError=error;});
  try {
-  let ready=false;
-  for(let i=0;i<30;i++){try{if((await fetch(restoreUrl+'/admin/login')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}
-  expect(ready,'Isolated restored server must start on its own port').toBe(true);
+  await expect.poll(()=>{
+   if(startError)throw startError;
+   if(proc.exitCode!==null)throw new Error(`Restored server exited: ${startup}`);
+   return restoreUrl;
+  },{message:'The restored PHP process must announce its bound address'}).toBeDefined();
   const ctx=await browser.newContext({baseURL:restoreUrl});
   const restoredPage=await ctx.newPage();await login(restoredPage);await restoredPage.goto('/admin/orders?order='+id);await expect(restoredPage.locator('[data-metric="due"]')).toContainText('6.00');
   await restoredPage.goto('/admin/inventory');await expect(restoredPage.getByText('Restored product',{exact:true}).first()).toBeVisible();
   await restoredPage.goto('/admin/reports');await expect(restoredPage.locator('#commerce-records')).toContainText('10.00');
   await restoredPage.goto('/commerce/print/settlement/1');await expect(restoredPage.locator('body')).toContainText('Restored product');await expect(restoredPage.locator('body')).toContainText('10.00');await ctx.close();
- } finally {try{process.kill(-proc.pid,'SIGTERM');}catch(error){if(error.code!=='ESRCH')throw error;}}
+ } finally {if(proc.pid){try{process.kill(-proc.pid,'SIGTERM');}catch(error){if(error.code!=='ESRCH')throw error;}}}
  expect(db(`SELECT SUM(amount) n FROM payments WHERE order_id=${id}`)[0].n).toBe(400);
 });

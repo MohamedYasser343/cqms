@@ -37,8 +37,8 @@ final class Corrections
         validator($data, ['kind' => 'required|in:credit,cancel', 'amount' => 'nullable|integer|min:1|max:100000000000'])->validate();
 
         return WriteTransaction::run(function () use ($lineId, $data) {
-            $line = DB::table('order_lines')->find($lineId);
-            abort_unless($line, 404);
+            $line = DB::table('order_lines')->where('id', $lineId)->first();
+            abort_if($line === null, 404);
             if (! Access::allows($this->actor, 'orders')) {
                 abort_unless($line->employee_id === Access::employee($this->actor)->id, 403);
             }if (DB::table('orders')->where('id', $line->order_id)->value('lifecycle') !== 'issued') {
@@ -56,8 +56,8 @@ final class Corrections
         Access::require($this->actor, 'approve');
 
         return WriteTransaction::run(function () use ($id, $action, $data) {
-            $request = DB::table('financial_requests')->find($id);
-            abort_unless($request, 404);
+            $request = DB::table('financial_requests')->where('id', $id)->first();
+            abort_if($request === null, 404);
             if ($request->status !== 'requested') {
                 throw ValidationException::withMessages(['request' => __('This request has already been reviewed.')]);
             }$reason = $this->reason($data);
@@ -75,8 +75,8 @@ final class Corrections
         Access::require($this->actor, 'orders');
 
         return WriteTransaction::run(function () use ($paymentId, $data) {
-            $payment = DB::table('payments')->find($paymentId);
-            abort_unless($payment, 404);
+            $payment = DB::table('payments')->where('id', $paymentId)->first();
+            abort_if($payment === null, 404);
             $reason = $this->reason($data);
             $id = DB::table('financial_corrections')->insertGetId(['reference' => Operations::reference('COR'), 'order_id' => $payment->order_id, 'payment_id' => $paymentId, 'kind' => 'note', 'reason' => $reason, 'requested_by' => $this->actor->id, 'posted_at' => Operations::now()]);
             $this->audit('correction.note_requested', 'financial_corrections', $id, $reason);
@@ -90,8 +90,8 @@ final class Corrections
         Access::require($this->actor, 'approve');
 
         return WriteTransaction::run(function () use ($id, $action, $data) {
-            $note = DB::table('financial_corrections')->find($id);
-            abort_unless($note, 404);
+            $note = DB::table('financial_corrections')->where('id', $id)->first();
+            abort_if($note === null, 404);
             if ($note->kind !== 'note' || $note->status !== 'requested') {
                 throw ValidationException::withMessages(['correction' => __('Review a pending correction note.')]);
             }$reason = $this->reason($data);

@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Domain\Workspace;
+use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -35,7 +36,9 @@ class ServiceCatalog extends Page
 
     public static function canAccess(): bool
     {
-        return auth()->user()?->active && auth()->user()->canDo('catalog') ?? false;
+        $user = auth()->user();
+
+        return $user instanceof User && $user->active && $user->canDo('catalog');
     }
 
     protected function getViewData(): array

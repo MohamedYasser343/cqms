@@ -43,7 +43,7 @@ final class Administration
 
         return WriteTransaction::run(function () use ($data, $id, $admin) {
             $existing = $id ? User::findOrFail($id) : null;
-            if (! $admin && array_intersect(['admin', 'manager'], array_merge($existing?->roles ?? [], $data['roles']))) {
+            if (! $admin && array_intersect(['admin', 'manager'], array_merge($existing->roles ?? [], $data['roles']))) {
                 abort(403);
             }if (DB::table('users')->where('email', $data['email'])->when($id, fn ($q) => $q->where('id', '!=', $id))->exists()) {
                 throw ValidationException::withMessages(['email' => __('Email already belongs to an account.')]);
@@ -85,8 +85,8 @@ final class Administration
             }if ($id && $table === 'drawers' && ! $data['active'] && DB::table('cash_sessions')->where('drawer_id', $id)->whereNull('closed_at')->exists()) {
                 throw ValidationException::withMessages(['active' => __('Close the drawer session before deactivation.')]);
             }if ($id) {
-                $existing = DB::table($table)->find($id);
-                abort_unless($existing, 404);
+                $existing = DB::table($table)->where('id', $id)->first();
+                abort_if($existing === null, 404);
                 if ($table === 'payment_methods' && $existing->kind !== $data['kind'] && (DB::table('payments')->where('method_id', $id)->exists() || DB::table('refunds')->where('method_id', $id)->exists() || DB::table('commerce_settlements')->where('method_id', $id)->exists())) {
                     throw ValidationException::withMessages(['kind' => __('Payment method kind is locked after the first posting.')]);
                 }

@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Domain\Attendance as AttendanceRecords;
+use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -33,7 +34,9 @@ class Attendance extends Page
 
     public static function canAccess(): bool
     {
-        return auth()->user()?->active && auth()->user()->canDo('view_schedule') ?? false;
+        $user = auth()->user();
+
+        return $user instanceof User && $user->active && $user->canDo('view_schedule');
     }
 
     protected function getViewData(): array

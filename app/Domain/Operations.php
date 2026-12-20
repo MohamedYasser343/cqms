@@ -50,8 +50,8 @@ final class Operations
 
     private function record(string $table, int $id): object
     {
-        $record = DB::table($table)->find($id);
-        abort_unless($record, 404);
+        $record = DB::table($table)->where('id', $id)->first();
+        abort_if($record === null, 404);
 
         return $record;
     }

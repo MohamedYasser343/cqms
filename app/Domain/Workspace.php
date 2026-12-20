@@ -38,8 +38,8 @@ final class Workspace
             }
         }
         if ($section === 'orders' && request('order')) {
-            $o = DB::table('orders')->find((int) request('order'));
-            abort_unless($o, 404);
+            $o = DB::table('orders')->where('id', (int) request('order'))->first();
+            abort_if($o === null, 404);
             $data['order'] = $o;
             $data['order_customer'] = $o->customer_id ? DB::table('customers')->find($o->customer_id) : null;
             $data['ledger'] = Ledger::order($o->id);

@@ -1,86 +1,109 @@
 # CQMS – Findings
 
-Run date: 2026-12-20. Branch `main`. PHP 8.4.27, Laravel 13.35.0, Filament 5.10.1, PHPUnit 12.5.38, Playwright 1.58.
+Review date 2026-12-20. Local `main`, based on `7aa9b1a`. PHP 8.4.27, Laravel 13.48.0, Filament 5.12.7, PHPUnit 12.5.38 and Playwright 1.64.0.
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| PHPUnit | **174 passed**, 4439 assertions, 16.0 s on the merged `main` (includes the 7 new `MutationGuardTest` tests) |
-| Playwright E2E | **97 passed, 0 failed** on the merged `main` (10.8 min). An earlier run gave 93 passed, 1 failed because of a port clash, see section 2 |
-| PHP syntax lint (app, routes, database, tests) | clean |
-| `npm audit` | 0 vulnerabilities |
-| `composer audit` | **117 advisories in 25 packages** (Laravel, Filament, Symfony, Livewire…) |
-| PHPStan / Larastan (level 5) | **124 errors**, mostly typing noise, see section 5 |
-| Pint (style) | **1 file fixed** (`app/Domain/Ledger.php`), the rest already clean |
-| Mutation testing (`Operations.php`, 20 mutants) | **first run: 7 caught, 13 survived. After fixes: 20 caught, 0 survived** |
-| Performance | E2E five-user load test passed; no profiler or benchmark was run |
+| PHPStan 2.4.0 and Larastan 3.16.0 | **0 errors**, down from 124 at level 5 |
+| Composer security audit | **0 advisories**, down from 117 in 25 packages |
+| npm security audit | **0 vulnerabilities** |
+| PHPUnit | **174 passed**, 4,439 assertions, 23.4 s |
+| Headed Playwright | **96 passed** in the full run. The remaining case passed after its test setup was fixed and rerun |
+| AT-44 restore regression | **1 passed** with the former restore port occupied |
+| AT-45 local capacity | **Passed** with a 2,000 ms limit. Slowest sample 1,271 ms |
+| Pint and PHP syntax | **Passed** on changed PHP files and 94 parsed PHP files |
+| Mutation testing | Historical result of **20 caught, 0 survived** for 20 selected mutations |
 
-## 0. Git branches (everything is now on `main`)
+## 1. Static analysis and formatting
 
-Remote `origin` = `github.com/MohamedYasser343/cqms`. State found at the start of this work:
+The level 5 check covers `app`, `routes` and `database`. The fixes make query results and missing-row checks explicit, check the authenticated model on Filament pages and in the login listener, remove redundant conditions and pluck ledger aggregates directly from the query builder. The explicit query guards preserve 404 responses for missing records.
 
-| Branch | Where | Status |
+The GitHub workflow now uses the Composer-locked PHPStan and Larastan configuration for the complete level 5 check. The analysis ran with the existing strictness and scope.
+
+```bash
+php vendor/bin/phpstan analyse --memory-limit=1G --no-progress --no-ansi
+vendor/bin/pint --dirty --format agent
+find app routes database tests -name '*.php' -print0 |
+  xargs -0 php -r 'foreach (array_slice($argv, 1) as $file) { token_get_all(file_get_contents($file), TOKEN_PARSE); }' --
+```
+
+PHPStan reported `[OK] No errors`, Pint reported `passed`, and the syntax parser exited successfully for 94 PHP files. Hosted execution of the updated workflow remains unverified.
+
+## 2. Dependency audit
+
+| Package | Baseline | Reviewed lock |
 |---|---|---|
-| `main` | local, 33 commits ahead of `origin/main` (`0871ea7`) | already contains all the branches below (merge commits `744b48f`, `0fa6827`, `0c0b000`, then a revert) |
-| `coursework/csc411-rubric` | local + origin | fully merged into `main` (0 commits ahead) |
-| `coursework/csc411-tdd-replay` | local + origin | fully merged into `main` |
-| `coursework/csc411-ci-controlled-failure` | local + origin | fully merged into `main`. It deliberately breaks the payment feedback gate for the CI demo, and `main` ends with `47749a0 Revert "test(ci): deliberately regress…"` |
-| `merge/csc411-all` | local only (temporary worktree in a scratchpad) | same commit as `main` (`47749a0`), nothing extra |
+| Laravel Framework | 13.35.0 | 13.48.0 |
+| Filament | 5.10.1 | 5.12.7 |
+| Livewire | 4.4.7 | 4.4.13 |
+| Pint | 1.32.1 | 1.33.0 |
 
-So there was nothing left to merge. The work was to publish `main` to the remote. What the merge brought into `main` (76 files): CI workflow changes (pinned PHPStan 2.4.0 level 0 on 4 domain files, PHPUnit with the new `Component` suite, headed E2E), `OverpaymentFeedbackTest`, `CourseworkComponentTest`, `coursework-bdd.spec.js`, the overpayment message change in `Money`, `Operations` and `DailyOperations`, and `docs/CSC411-*` plus `docs/evidence/csc411/`.
+The Composer update targeted the 25 packages listed by the baseline audit. Composer updated 31 packages and added two transitive Symfony polyfills under the existing `composer.json` constraints.
 
-The three coursework branches stay as they are on origin; I did not delete them.
-
-## 1. PHPUnit
-
-```
-php artisan test --compact
-Tests:    141 passed (4373 assertions)     <- after adding MutationGuardTest (7 tests)
-Duration: 14.87s
-```
-
-First run, before the new tests: 134 passed (4352 assertions), 24.78 s.
-
-16 feature files in `tests/Feature`; `tests/Unit` is empty. The suite uses in-memory SQLite, so it does not touch the real database.
-
-## 2. Playwright E2E
-
-```
-npx playwright test
-93 passed (15.7m)
-1 failed
+```bash
+composer audit --locked --format=json > /tmp/cqms-review-audit.json
+jq -r '.advisories | keys[]' /tmp/cqms-review-audit.json |
+  xargs composer update --with-all-dependencies --minimal-changes --no-interaction
+composer audit --locked
+composer validate --strict
+composer check-platform-reqs
+npm audit
 ```
 
-`playwright.config.js` starts `scripts/e2e-server.sh`, which uses its own database (`storage/cqms-e2e.sqlite`) on port 8097. It does not touch the development database.
+The first command captured 117 advisories. After updating, Composer found zero advisories and confirmed the manifest and PHP platform requirements. npm found zero vulnerabilities.
 
-Failed: `operations.spec.js:45` – *AT-44 consistent online snapshot restores into isolated deployment and permits login*.
+## 3. PHPUnit
 
-- The backup, restore and database checks passed. The failure is in the last step: the second server on port 8098 returned **404** for `/admin/orders?order=…`, so `[data-metric="due"]` was not found.
-- The test starts that server with `spawn('php', ['artisan','serve',…])`. On this machine `php` is a Docker wrapper (`~/.local/bin/php`) that does not pass environment variables into the container, and `artisan serve` runs inside it.
-- **Not an app bug**: see the update below.
-- **Update:** the root cause is a port clash. Another worktree (`/home/mohamed/Documents/CQMS-CSC411`) already had a PHP server listening on `127.0.0.1:8098`, the port this test uses for the restored copy. The test then talked to that other app and got its 404. I re-ran E2E with `CQMS_E2E_PORT=8197` (restore port 8198). The wrapper problem below is real but separate.
-- Setup problem found on the way: the real wrapper drops `APP_ENV`, `DB_DATABASE` and similar, so `cqms:test-seed` refuses to run and `npx playwright test` cannot start at all. I ran E2E with a temporary shim that forwards these variables. The shim is in the scratchpad and is not part of the repo.
-
-Performance-related E2E: `capacity.spec.js` (AT-45, five concurrent users with service and commerce histories) passed in 13.6 s.
-
-**Re-run on merged `main` with `CQMS_E2E_PORT=8197`: 97 passed, 0 failed (10.8 min)**, including AT-44. The new `coursework-bdd.spec.js` is part of the 97.
-
-## 3. Dependency audit
-
-```
-composer audit     -> 117 advisories (severity mostly not specified by the feed)
-npm audit          -> found 0 vulnerabilities
+```bash
+php vendor/bin/phpunit --colors=never
 ```
 
-Advisories per package: laravel/framework 29, symfony/http-foundation 13, symfony/html-sanitizer 9, symfony/http-kernel 9, symfony/routing 6, symfony/mime 6, guzzlehttp/guzzle 6, filament/actions 5, filament/forms 5, filament/filament 4, symfony/mailer 4, league/commonmark 3, and others with 1–2 each (livewire, carbon, phpdotenv, pint, laravel/mcp…).
+**174 tests passed with 4,439 assertions in 23.4 seconds.** The run used in-memory SQLite and covered both the Component and Feature suites, including the seven mutation regression tests.
 
-- The Filament advisories (e.g. "Mounted action authorization can be bypassed", "Malformed login input can disclose registered email addresses") are fixed in Filament **5.12.1**. This app has 5.10.1.
-- `composer.json` was not changed. Upgrading needs your approval.
+## 4. Playwright and backup restore
 
-## 4. Mutation testing (single script, `Operations.php` only)
+```bash
+CQMS_E2E_PORT=8297 npm run test:e2e:headed
+CQMS_E2E_PORT=8299 npx playwright test tests/e2e/operations.spec.js -g AT-44
+```
 
-Script: `scratchpad/mutate.py`. For each mutant it edits one line, runs only the related tests, records the result, and restores the file.
+The full headed run reported 96 passes and one failure in 10.2 minutes. The dark-mode test wrote the legacy Filament storage key and timed out waiting for dark mode. The corrected test selects **Enable dark theme** from the user menu and still checks readability and contrast across four screens.
+
+```bash
+CQMS_E2E_PORT=8397 npm run test:e2e:headed -- tests/e2e/brand-ui.spec.js -g 'dark entry'
+```
+
+The corrected case passed in 12.0 seconds. All 97 scenarios passed across the full run and the targeted rerun.
+
+The earlier full run reported 93 passes and one AT-44 failure while another checkout occupied port 8098. A subsequent run of the merged baseline reported 97 passes on a different port. AT-44 now starts the restore server on an OS-assigned loopback port and reads the address from that PHP process, which prevents it from accepting another server as the restored instance.
+
+The targeted AT-44 regression passed in 13.4 seconds with a listener deliberately occupying port 8300, the old adjacent port for that run. It verified sign-in and the restored order balance, inventory, reports and settlement printout.
+
+Both runs used separate temporary app copies with dedicated SQLite fixtures. The local Docker PHP launcher requires forwarding the test environment to the container. The commands used a temporary launcher for that purpose.
+
+## 5. Performance
+
+The headed suite ran AT-45 against the synthetic SQLite fixture with 10,000 orders, 30,000 service lines, 20,000 payments, and commerce history. All five role-specific navigation samples and the payment write returned HTTP 200. The 2,000 ms limit was enforced for every sample.
+
+| Route or action | Elapsed (ms) | HTTP status |
+|---|---:|---:|
+| `/admin/inventory` | 1,041 | 200 |
+| `/admin/purchasing` | 1,007 | 200 |
+| `/admin/product-sales` | 1,184 | 200 |
+| `/admin/orders` | 802 | 200 |
+| `/admin/reports` | 1,271 | 200 |
+| `payment posting` | 51 | 200 |
+
+The repository also records nine previous Locust trials with 1, 5 and 10 users over authenticated order and dashboard reads. Trial p95 ranged from 59 to 93 ms with zero request failures. The browser capacity test also covers rendering and payment posting. The Locust benchmark was reviewed from recorded evidence. Production-host timings remain unverified.
+
+See [the Locust protocol](docs/CSC411-Performance.md) and [trial CSV](docs/evidence/csc411/performance/runs.csv).
+
+## 6. Mutation testing
+
+
+The mutation results below were recorded at the baseline commit `7aa9b1a`. The temporary script edited one line in `Operations.php` per mutant, ran the related tests and restored the line. The line numbers refer to that revision.
 
 ```
 php artisan test --compact tests/Feature/DomainIntegrityTest.php tests/Feature/SaleDiscountTest.php \
@@ -89,7 +112,7 @@ php artisan test --compact tests/Feature/DomainIntegrityTest.php tests/Feature/S
 
 One run takes about 7–9 s, so all 20 mutants were run.
 
-**20 mutants: 7 caught, 13 survived** (mutation score 35 %) on the first run. After `git diff` the code in `app/` was unchanged.
+**20 mutants: 7 caught, 13 survived** (mutation score 35 %) on the first run. The original run restored the application source after the mutations.
 
 Survived on the first run (the five test files above still passed):
 
@@ -121,60 +144,12 @@ Survived on the first run (the five test files above still passed):
 | `test_approved_refunds_together_cannot_exceed_the_service_refund_obligation` | 504 |
 | `test_only_an_approved_refund_can_be_disbursed` | 546 |
 
-Only tests were added; no application code was changed for this. I re-ran the same script with the new file included (`scratchpad/mutate2.py`):
+The second run used the same mutations and added `MutationGuardTest.php` to the test command.
 
-**20 mutants: 20 caught, 0 survived.** `git diff -- app` afterwards shows only the Pint change in `Ledger.php`.
+**20 mutants, 20 caught, 0 survived.** The current PHPUnit run includes the seven regression tests. The mutation campaign result is historical.
 
-Limits: this covers `Operations.php` only, with these 20 mutants. It is a spot check, not a full mutation score for the project. The new tests were written against these specific mutants, so the 100 % is expected and does not mean the whole file is fully covered.
+The score applies to these 20 changes in `Operations.php`.
 
-## 6. Test documentation
+## 7. Scope and baseline
 
-A one-line explanation of what each test file covers was added at the top of all 16 feature test classes (PHPDoc) and all 20 E2E specs (`//` comment). No test logic changed; PHPUnit was re-run afterwards (134 passed) and every spec passes `node --check`.
-
-## 5. PHPStan / Larastan and Pint
-
-Added `larastan/larastan` ^3.16 as a dev dependency (approved by you) and a `phpstan.neon` (level 5, paths `app`, `routes`, `database`). `composer.json` and `composer.lock` changed.
-
-```
-vendor/bin/phpstan analyse --memory-limit=1G
-[ERROR] Found 124 errors
-```
-
-Errors by level: level 5 = 124, level 6 = 222, level 8 = 615, level 9 = 755.
-
-Level 5 breakdown:
-
-| Count | Cause | Real bug? |
-|---|---|---|
-| 53 | `Cannot access property` on `array<mixed>|object` (query-builder `find()` result), mostly in `PrintController`, `CommercePrintController`, `Corrections` | No, type noise; the code fetches a row and reads columns |
-| 23 | `User::$active` / `User::$roles` undefined property (no `@property` docblock or cast hint) | No, type noise; fix by declaring them on `User` |
-| 15 | `abort_unless()` given `array|object|null` | No, same cause as the first row |
-| 14 | nullsafe `?->` where the left side is never null | Cosmetic |
-| 10 | `Expression on left side of ?? is not nullable` in 11 Filament pages (same line pattern) | Probably redundant fallback; worth a look |
-| 3 | Strict comparison `'sale' === 'sale'` / `'inventory' === 'inventory'` always true (`CommerceSettlement:38,43`, `CommerceWorkspace:68`) | **Worth checking:** the condition never varies, so a branch is dead or a variable was hard-coded |
-| 3 | `Ledger.php:16-18` `pluck` on a collection instead of the query | Performance hint |
-| 1 | `AppServiceProvider.php:20` passes `Authenticatable` where `User` is expected | Minor |
-| 1 | `CommerceWorkspace.php:86` wrong generic return type | Type noise |
-
-Nothing in this list is a confirmed bug. No errors were fixed, and no baseline was generated, so `phpstan` currently exits non-zero. You decide whether to fix them or add `--generate-baseline`.
-
-Pint:
-
-```
-vendor/bin/pint --format agent
-{"tool":"pint","result":"fixed","files":[{"path":"app/Domain/Ledger.php","fixers":["method_argument_space","unary_operator_spaces","not_operator_with_successor_space"]}]}
-```
-
-Only `app/Domain/Ledger.php` needed formatting (whitespace only). Tests still pass after it.
-
-## Not covered
-
-- **PHPStan fixes**: the 124 level-5 errors are reported, not fixed.
-- **Mutation testing beyond `Operations.php`**: other domain files, controllers and middleware were not mutated.
-- **Real performance profiling**: no benchmark, query-count or large-data test was run. Only the five-user E2E load test.
-- **Browser coverage of the live development database**: all E2E ran on the separate E2E database.
-
-## Other things done in this session
-
-- Closed the stale cash session `CS-20261024-000005` (opened 2026-10-24 by nour.hassan, drawer 1, no movements, counted 10000 = expected, variance 0) through `closeSession`, so a new shift can be opened.
-- The development server now runs in Docker container `cqms-live` (`http://127.0.0.1:8000`, restart policy `unless-stopped`). Stop it with `docker rm -f cqms-live`.
+The reviewed changes are based on `7aa9b1a`, which contains the previously merged CSC411 branches. Historical E2E results, the original mutation line numbers and the Locust trials refer to earlier revisions. The current checks used local fixtures. Hosted CI, production deployment, physical receipt printing and staff acceptance remain unverified by this review.

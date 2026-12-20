@@ -35,12 +35,12 @@ final class CommerceSettlement extends CommerceAction
             $session = DB::table('cash_sessions')->where('cashier_id', $this->actor->id)->whereNull('closed_at')->first();
             $this->check((bool) $session, 'Open your own cash session before posting cash.');
             $this->check($direction === 1 || Ledger::expected($session->id) >= $amount, 'The drawer does not contain enough cash for this payment.');
-            if ($type === 'sale' && ! $refund) {
+            if (! $refund) {
                 $tender = (int) ($data['tendered'] ?? $amount);
                 $this->check($tender >= $amount, 'Cash tender is below payment.');
                 $change = $tender - $amount;
             }
-            $movement = DB::table('cash_movements')->insertGetId(['session_id' => $session->id, 'kind' => $direction === 1 ? 'paid_in' : 'paid_out', 'direction' => $direction, 'amount' => $amount, 'category' => $type === 'sale' ? 'product_sales' : 'supplier_payments', 'reason' => $reference, 'actor_id' => $this->actor->id, 'posted_at' => Operations::now()]);
+            $movement = DB::table('cash_movements')->insertGetId(['session_id' => $session->id, 'kind' => $direction === 1 ? 'paid_in' : 'paid_out', 'direction' => $direction, 'amount' => $amount, 'category' => 'product_sales', 'reason' => $reference, 'actor_id' => $this->actor->id, 'posted_at' => Operations::now()]);
         }
         $snapshot = $balance;
         if ($refund) {

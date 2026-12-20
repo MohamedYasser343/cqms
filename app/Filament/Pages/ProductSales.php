@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Domain\CommerceWorkspace;
+use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -35,7 +36,9 @@ class ProductSales extends Page
 
     public static function canAccess(): bool
     {
-        return (bool) (auth()->user()?->active && (auth()->user()?->canDo('product_sales') || auth()->user()?->canDo('read')));
+        $user = auth()->user();
+
+        return $user instanceof User && $user->active && ($user->canDo('product_sales') || $user->canDo('read'));
     }
 
     protected function getViewData(): array

@@ -42,8 +42,8 @@ final class CommerceWorkspace
             if (request()->filled($parameter)) {
                 $id = filter_var(request($parameter), FILTER_VALIDATE_INT);
                 abort_unless($id && $id > 0, 404);
-                $selected = DB::table($table)->find($id);
-                abort_unless($selected, 404);
+                $selected = DB::table($table)->where('id', $id)->first();
+                abort_if($selected === null, 404);
                 $lines = DB::table($purchase ? 'purchase_lines' : 'product_sale_lines')->where($purchase ? 'purchase_id' : 'sale_id', $id)->get();
                 $receiptEvents = $purchase ? DB::table('purchase_receipts')->where('purchase_id', $id)->get() : collect();
                 $events = DB::table($purchase ? 'purchase_returns' : 'product_returns')->where($purchase ? 'purchase_id' : 'sale_id', $id)->get();
@@ -65,7 +65,7 @@ final class CommerceWorkspace
         }
         $methods = DB::table('payment_methods')->where('active', 1)->get();
         $settings = DB::table('settings')->pluck('value', 'key')->all();
-        $consumptions = $section === 'inventory' && ($user->canDo('inventory') || $user->canDo('work') || $user->canDo('read')) ? self::returnableMaterials($user)->when($query !== '' && $section === 'inventory', fn (Builder $q): Builder => $q->where(fn (Builder $search): Builder => $search->where('i.name', 'like', '%'.$query.'%')->orWhere('i.code', 'like', '%'.$query.'%')))->paginate(20, ['*'], 'returns_page')->withQueryString() : collect();
+        $consumptions = $section === 'inventory' && ($user->canDo('inventory') || $user->canDo('work') || $user->canDo('read')) ? self::returnableMaterials($user)->when($query !== '', fn (Builder $q): Builder => $q->where(fn (Builder $search): Builder => $search->where('i.name', 'like', '%'.$query.'%')->orWhere('i.code', 'like', '%'.$query.'%')))->paginate(20, ['*'], 'returns_page')->withQueryString() : collect();
         $openSession = DB::table('cash_sessions')->where('cashier_id', $user->id)->whereNull('closed_at')->first();
         $money = fn (int $amount): string => __($settings['currency'] ?? '').' '.Money::decimal($amount, (int) ($settings['precision'] ?? 2));
         $quantity = fn (int $amount): string => rtrim(rtrim(Money::decimal(abs($amount), 3), '0'), '.');
@@ -80,7 +80,7 @@ final class CommerceWorkspace
         return DB::table('stock_movements as m')->join('stock_items as i', 'i.id', '=', 'm.item_id')->join('order_lines as l', 'l.id', '=', 'm.service_line_id')->join('orders as o', 'o.id', '=', 'l.order_id')->leftJoinSub($returns, 'r', 'r.origin_id', '=', 'm.id')->where('m.kind', 'consumption')->where('o.lifecycle', 'issued')->whereIn('l.state', ['in_progress', 'completed'])->when(! $user->canDo('inventory') && $user->canDo('work'), fn (Builder $q): Builder => $q->where('l.employee_id', DB::table('employees')->where('user_id', $user->id)->where('active', 1)->value('id') ?? 0))->whereRaw('-m.quantity > COALESCE(r.quantity,0)')->select('m.*', 'i.name', 'i.unit', 'o.reference', 'l.name as service_name')->selectRaw('-m.quantity-COALESCE(r.quantity,0) remaining')->orderByDesc('m.id');
     }
 
-    /** @return Collection<int, object> */
+    /** @return Collection<array-key, \stdClass> */
     public static function saleBalances(array $ids): Collection
     {
         return self::documents(false)->whereIn('d.id', $ids)->get()->keyBy('id');

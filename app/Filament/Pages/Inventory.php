@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Domain\CommerceWorkspace;
+use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -33,7 +34,9 @@ class Inventory extends Page
 
     public static function canAccess(): bool
     {
-        return (bool) (auth()->user()?->active && (auth()->user()?->canDo('inventory') || auth()->user()?->canDo('read') || auth()->user()?->canDo('product_sales') || auth()->user()?->canDo('work')));
+        $user = auth()->user();
+
+        return $user instanceof User && $user->active && ($user->canDo('inventory') || $user->canDo('read') || $user->canDo('product_sales') || $user->canDo('work'));
     }
 
     protected function getViewData(): array

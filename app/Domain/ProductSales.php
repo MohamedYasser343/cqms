@@ -38,7 +38,7 @@ final class ProductSales extends CommerceAction
             $discount = SaleDiscount::calculate(array_column($lines, 'amount'), $data['discount'] ?? []);
             $total = $discount['total'];
             $currency = $this->currency();
-            $id = DB::table('product_sales')->insertGetId(['reference' => Operations::reference('PSL'), 'customer_id' => $customer?->id, 'customer_name' => $customer?->name ?? __('Anonymous walk-in'), 'actor_id' => $this->actor->id, 'posted_at' => Operations::now()] + $currency + array_intersect_key($discount, array_flip(['discount_kind', 'discount_value', 'discount_amount'])));
+            $id = DB::table('product_sales')->insertGetId(['reference' => Operations::reference('PSL'), 'customer_id' => $customer?->id, 'customer_name' => $customer->name ?? __('Anonymous walk-in'), 'actor_id' => $this->actor->id, 'posted_at' => Operations::now()] + $currency + array_intersect_key($discount, array_flip(['discount_kind', 'discount_value', 'discount_amount'])));
             foreach ($lines as $index => $input) {
                 $input['discount_amount'] = $discount['allocations'][$index];
                 $input['amount'] -= $input['discount_amount'];

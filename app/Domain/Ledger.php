@@ -13,9 +13,9 @@ final class Ledger
             return [];
         }
         $lineIds = $lines->pluck('id')->all();
-        $credits = DB::table('credits')->whereIn('line_id', $lineIds)->when($cutoff, fn ($q) => $q->where('posted_at', '<=', $cutoff))->groupBy('line_id')->selectRaw('line_id,SUM(amount) amount')->get()->pluck('amount', 'line_id');
-        $receipts = DB::table('payment_allocations as a')->join('payments as p', 'p.id', '=', 'a.payment_id')->whereIn('a.line_id', $lineIds)->when($cutoff, fn ($q) => $q->where('p.posted_at', '<=', $cutoff))->groupBy('a.line_id')->selectRaw('a.line_id,SUM(a.amount) amount')->get()->pluck('amount', 'line_id');
-        $refunds = DB::table('refund_allocations as a')->join('refunds as r', 'r.id', '=', 'a.refund_id')->join('payment_allocations as p', 'p.id', '=', 'a.allocation_id')->whereIn('p.line_id', $lineIds)->when($cutoff, fn ($q) => $q->where('r.posted_at', '<=', $cutoff))->groupBy('p.line_id')->selectRaw('p.line_id,SUM(a.amount) amount')->get()->pluck('amount', 'line_id');
+        $credits = DB::table('credits')->whereIn('line_id', $lineIds)->when($cutoff, fn ($q) => $q->where('posted_at', '<=', $cutoff))->groupBy('line_id')->selectRaw('line_id,SUM(amount) amount')->pluck('amount', 'line_id');
+        $receipts = DB::table('payment_allocations as a')->join('payments as p', 'p.id', '=', 'a.payment_id')->whereIn('a.line_id', $lineIds)->when($cutoff, fn ($q) => $q->where('p.posted_at', '<=', $cutoff))->groupBy('a.line_id')->selectRaw('a.line_id,SUM(a.amount) amount')->pluck('amount', 'line_id');
+        $refunds = DB::table('refund_allocations as a')->join('refunds as r', 'r.id', '=', 'a.refund_id')->join('payment_allocations as p', 'p.id', '=', 'a.allocation_id')->whereIn('p.line_id', $lineIds)->when($cutoff, fn ($q) => $q->where('r.posted_at', '<=', $cutoff))->groupBy('p.line_id')->selectRaw('p.line_id,SUM(a.amount) amount')->pluck('amount', 'line_id');
         $result = [];
         foreach ($lines as $line) {
             if ($cutoff) {
@@ -76,8 +76,8 @@ final class Ledger
 
     public static function expected(int $sessionId): int
     {
-        $session = DB::table('cash_sessions')->find($sessionId);
-        abort_unless($session, 404);
+        $session = DB::table('cash_sessions')->where('id', $sessionId)->first();
+        abort_if($session === null, 404);
 
         return $session->opening_float + (int) DB::table('cash_movements')->where('session_id', $sessionId)->selectRaw('COALESCE(SUM(direction*amount),0) AS net')->value('net');
     }

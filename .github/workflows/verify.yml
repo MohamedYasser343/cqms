@@ -30,10 +30,8 @@ jobs:
       - run: composer install --prefer-dist --no-interaction
       - run: cp .env.example .env && php artisan key:generate && php artisan filament:assets
       - run: npm ci && npx playwright install --with-deps chromium
-      - name: Install pinned PHPStan outside the application
-        run: composer create-project --no-dev --no-scripts --prefer-dist --no-interaction phpstan/phpstan "$RUNNER_TEMP/cqms-phpstan" 2.4.0
       - name: Static analysis
-        run: bash scripts/csc411/static-analysis.sh "$RUNNER_TEMP/cqms-phpstan/phpstan.phar"
+        run: php vendor/bin/phpstan analyse --memory-limit=1G --no-progress --no-ansi
       - name: Component and Laravel feature tests
         run: php vendor/bin/phpunit --colors=never --log-junit cqms-phpunit.xml
       - name: Headed system and acceptance tests

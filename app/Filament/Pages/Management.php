@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Domain\Corrections;
+use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -33,7 +34,9 @@ class Management extends Page
 
     public static function canAccess(): bool
     {
-        return (bool) (auth()->user()?->active && (auth()->user()->canDo('staff') || auth()->user()->canDo('catalog') || auth()->user()->canDo('approve') || auth()->user()->canDo('audit')));
+        $user = auth()->user();
+
+        return $user instanceof User && $user->active && ($user->canDo('staff') || $user->canDo('catalog') || $user->canDo('approve') || $user->canDo('audit'));
     }
 
     protected function getViewData(): array

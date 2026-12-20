@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Domain\DailyWorkspace;
+use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -38,7 +39,9 @@ class Overview extends Page
 
     public static function canAccess(): bool
     {
-        return auth()->user()?->active ?? false;
+        $user = auth()->user();
+
+        return $user instanceof User && $user->active;
     }
 
     protected function getViewData(): array

@@ -19,8 +19,8 @@ final class Staffing
 
     private function record(string $table, int $id): object
     {
-        $r = DB::table($table)->find($id);
-        abort_unless($r, 404);
+        $r = DB::table($table)->where('id', $id)->first();
+        abort_if($r === null, 404);
 
         return $r;
     }

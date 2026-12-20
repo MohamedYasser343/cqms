@@ -16,7 +16,7 @@ final class CustomerWorkspace
         $filters = validator(request()->only('search', 'customer'), ['search' => 'nullable|string|max:160', 'customer' => 'nullable|integer|min:1'])->validate();
         $search = trim($filters['search'] ?? '');
         $customers = DB::table('customers')->when($search !== '', fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', '%'.$search.'%')->orWhere('contact', 'like', '%'.$search.'%')))->orderBy('name')->paginate(20, ['*'], 'customers_page')->withQueryString();
-        $customer = isset($filters['customer']) ? DB::table('customers')->find($filters['customer']) : null;
+        $customer = isset($filters['customer']) ? DB::table('customers')->where('id', $filters['customer'])->first() : null;
         abort_if(isset($filters['customer']) && ! $customer, 404);
         $sales = null;
         $history = null;
