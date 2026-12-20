@@ -75,7 +75,7 @@ The manager override and finished-on-entry shortcut are separate paths, exercise
 
 - **18 component cases** in [CourseworkComponentTest.php](../tests/Unit/CourseworkComponentTest.php) for the public money parser and discount calculator. Component cases exercise pure calculations or validation with framework bootstrap and no persisted fixtures.
 - **15 coursework Laravel integration cases** in [OverpaymentFeedbackTest.php](../tests/Feature/OverpaymentFeedbackTest.php): 3 feedback cases plus 12 parameterized boundary cases. Further existing checks cover transaction rollback and replay in [DailyWorkflowTest.php](../tests/Feature/DailyWorkflowTest.php).
-- **5 system exemplars** in [daily-workflow.spec.js](../tests/e2e/daily-workflow.spec.js): completed cash service, partial and finish, purchase with settlement, product sale and stock, Arabic workflow layout.
+- **5 system exemplars** in [daily-workflow.spec.js](../tests/e2e/daily-workflow.spec.js): completed cash service, partial payment and finish, catalog cards and totals, English/Arabic service and payment interactions, and service choices on compact layouts.
 - **At least 3 acceptance exemplars** in [acceptance.spec.js](../tests/e2e/acceptance.spec.js): AT-03/04, AT-07–10 and AT-11/12/14. These are three automated Playwright cases, each grouping multiple acceptance requirements. AT-16 covers R05 independently.
 - **3 executable Given–When–Then scenarios** in [coursework-bdd.spec.js](../tests/e2e/coursework-bdd.spec.js), mapped to [ATDD-01–03](CSC411-ATDD.md).
 
@@ -105,7 +105,7 @@ New cases target currency limits, precision, zero subtotal and invalid discount 
 | DEF-01 | Medium, historical test defect, fixed | In prior hosted CI open the redesigned print view. Existing specs expected a removed A4/receipt toggle and failed. | Selector and width assertions had drifted. d82496a changed the test interaction; CI 47791588998 passed. |
 | DEF-02 | Medium, R04 usability gap, fixed | In local fixtures, pay more than the due through either payment flow. Expect the allowed maximum; the original response rejected without that amount. | Both guards emitted only generic feedback. Three red/green pairs and the confirmation/BDD runs show the amount, localized copy and unchanged ledger behavior. A separate CI branch restores the original generic message to verify the failure gate. |
 
-Run relevance: PHPUnit includes integration and boundary tests. Playwright covers acceptance, workflows and the three new BDD cases. The intentionally failing branch is independent of the coursework baseline. [The TDD replay branch](https://github.com/MohamedYasser343/cqms/commits/coursework/csc411-tdd-replay/) repeats the three red–green–refactor cycles from the ATDD commit and reaches the same application code.
+The local coursework regression passed 167 PHPUnit tests and 24 headed browser scenarios. PHPUnit includes integration and boundary tests. Playwright covers acceptance, workflows and the three new BDD cases. The intentionally failing branch is independent of the coursework baseline. [The TDD replay branch](https://github.com/MohamedYasser343/cqms/commits/coursework/csc411-tdd-replay/) repeats the three red–green–refactor cycles from the ATDD commit and reaches the same application code.
 
 ## Individual reflections
 
